@@ -156,10 +156,17 @@ test('APIに接続できなくても同梱データで表示する', async ({ pa
 test('位置調整（管理用 #/pos）：ご指摘のお店を選べ、データは変えずに座標を書き出す', async ({ page }) => {
   await page.goto(`/?now=${NOW}#/pos`);
   await expect(page.getByTestId('pos-editor')).toBeVisible();
-  for (const id of ['torisei-shikaoi', 'osakaya', 'soba-kato', 'michinoeki-urimaku', 'roadhouse-nest']) await expect(page.locator(`.pos-pick[data-id="${id}"]`)).toBeVisible();
-  await expect(page.getByTestId('pos-out')).toHaveValue(/まだ調整したお店はありません/);
-  await page.locator('.pos-pick[data-id="osakaya"]').click();
-  await expect(page.locator('.pos-row.is-on')).toContainText('大阪屋');
+  // 全施設が並び、反映済みの施設は確認済みとして数える
+  await expect(page.locator('.pos-pick')).toHaveCount(69);
+  await expect(page.locator('.pos-row.is-done .pos-pick[data-id="osakaya"]')).toBeVisible();
+  await expect(page.getByTestId('pos-progress')).toContainText('確認 10 / 69');
+  await expect(page.getByTestId('pos-out')).toHaveValue(/まだ確認した施設はありません/);
+  await page.locator('.pos-pick[data-id="hananeko-bakery"]').click();
+  await expect(page.locator('.pos-row.is-on')).toContainText('花ねこパン屋');
+  // 「この位置でOK」で確認済みにし、書き出しに含める
+  await page.getByTestId('pos-ok').click();
+  await expect(page.getByTestId('pos-out')).toHaveValue(/hananeko-bakery OK/);
+  await expect(page.getByTestId('pos-progress')).toContainText('確認 11 / 69');
   // 位置調整中はピンを押しても施設詳細へ移らない
   await expect(page).toHaveURL(/#\/pos$/);
 });

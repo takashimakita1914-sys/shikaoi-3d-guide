@@ -638,3 +638,11 @@ a { color: var(--lake); }
 .pos-out textarea { width: 100%; font: 13px/1.5 ui-monospace, Menlo, monospace; padding: 10px; border-radius: var(--radius-xs); border: 1.5px solid var(--line-2); background: #fff; margin-bottom: 10px; resize: vertical; user-select: text; -webkit-user-select: text; }
 .pin.is-dragging .pin-dot { outline: 4px solid var(--route); outline-offset: 2px; animation: pin-pulse 1.2s ease-in-out infinite; }
 @keyframes pin-pulse { 50% { transform: scale(1.12); } }
+.pos-progress { display: grid; gap: 6px; margin: 6px 0 4px; font-size: 14px; }
+.pos-bar { height: 8px; border-radius: 4px; background: var(--cream); overflow: hidden; }
+.pos-bar span { display: block; height: 100%; background: var(--ok); transition: width .3s; }
+.pos-row.is-ok .pos-pick, .pos-row.is-done .pos-pick { background: var(--ok-soft); }
+.pos-row.is-ok .pos-state, .pos-row.is-done .pos-state { color: var(--ok); font-weight: 800; }
+.pos-row.is-moved .pos-state { color: var(--route); }
+.pos-okbtn { flex: none; padding: 0 14px; border-radius: var(--radius-sm); border: 0; background: var(--ok); color: #fff; font-size: 14px; font-weight: 800; }
+.pos-group { margin-bottom: 6px; }
