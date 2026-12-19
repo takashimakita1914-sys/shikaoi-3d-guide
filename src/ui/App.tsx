@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Place, PublicBundle } from '../domain/types.ts';
-import { DICTS, LOCALES, isLocale, pick, intlTag, type Locale, type DictKey } from '../app/i18n.ts';
+import { DICTS, LOCALES, isLocale, pick, intlTag, detectLocale, type Locale, type DictKey } from '../app/i18n.ts';
 import { track, STATIC_TRIAL } from '../app/data.ts';
 import { MapView, type MapHandle } from '../map/MapView.tsx';
 import { webglAvailable, AREAS, type AreaKey, type BaseStyle, type Season } from '../map/style.ts';
@@ -14,6 +14,7 @@ import { RoutePanel } from './panels/RoutePanel.tsx';
 import { EventsList, EventDetail, EventCalendar } from './panels/Events.tsx';
 import { PlaceList, Furusato, UsefulInfo, Courses } from './panels/Explore.tsx';
 import { MobileGo } from './panels/MobileGo.tsx';
+import { MobileMenu } from './panels/MobileMenu.tsx';
 import { Signage } from './Signage.tsx';
 import { QrModal } from './QrModal.tsx';
 
@@ -38,8 +39,14 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
   const url = new URLSearchParams(location.search);
   const isKiosk = STATIC_TRIAL || url.get('kiosk') === '1' || localStorage.getItem('shikaoi.kiosk') === '1';
   const [route, setRouteState] = useState(parseHash());
-  const appMode: AppCtx['mode'] = isKiosk ? 'kiosk' : route.path === '/go' || matchMedia('(max-width: 760px)').matches ? 'mobile' : 'web';
-  const [locale, setLocale] = useState<Locale>(() => { const q = route.query.get('lang') ?? url.get('lang'); return isLocale(q) ? q : (isLocale(bundle.kiosk.default_locale) ? bundle.kiosk.default_locale : 'ja'); });
+  const appMode: AppCtx['mode'] = isKiosk ? 'kiosk' : route.path === '/go' || route.path.startsWith('/m/') || matchMedia('(max-width: 760px)').matches ? 'mobile' : 'web';
+  const [locale, setLocale] = useState<Locale>(() => {
+    const q = route.query.get('lang') ?? url.get('lang');
+    if (isLocale(q)) return q;
+    // 店舗のQRから開いたメニューは、スマートフォンの言語設定に合わせる
+    if (!isKiosk && route.path.startsWith('/m/')) return detectLocale(navigator.languages ?? [navigator.language]);
+    return isLocale(bundle.kiosk.default_locale) ? bundle.kiosk.default_locale : 'ja';
+  });
   const [langOpen, setLangOpen] = useState(false);
   const [now, setNow] = useState(() => (url.get('now') ? new Date(url.get('now')!) : new Date()));
   const [online, setOnline] = useState(navigator.onLine);
@@ -166,6 +173,11 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
   const visiblePlaces = useMemo(() => [...placeById.values()], [placeById]);
   const listFallback = !mapOk;
   const activeBottom = BOTTOM.find((b) => route.path.startsWith(b.path) || (b.key === 'gourmet' && (route.path.startsWith('/results'))))?.key;
+
+  // スマホ用メニュー（店舗のQR）：地図を読み込まず単独の画面で表示
+  if (seg[0] === 'm' && !isKiosk) {
+    return <Ctx.Provider value={ctx}><MobileMenu id={seg[1] ?? ''} locale={locale} setLocale={setLocale} /></Ctx.Provider>;
+  }
 
   const brand = (
     <button type="button" className="brand" onClick={() => { resetSession(); mapRef.current?.flyToArea('all'); }} aria-label={`SHIKAOI 3D GUIDE — ${T.home}`}>

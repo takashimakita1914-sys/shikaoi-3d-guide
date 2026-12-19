@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { detectLocale } from '../../src/app/i18n.ts';
+import { buildMenuUrl } from '../../src/domain/share.ts';
+import { menuText } from '../../src/ui/common.tsx';
+import type { PublicBundle } from '../../src/domain/types.ts';
+
+const pub = JSON.parse(readFileSync('public/data/bundle.json', 'utf8')) as PublicBundle;
+const items = pub.places.flatMap((p) => p.menu);
+
+describe('メニューの多言語訳', () => {
+  it('公開メニューのすべての品目に英・繁・簡・韓の品名があり、下書きであることを持つ', () => {
+    expect(items.length).toBeGreaterThan(90);
+    for (const m of items) {
+      expect(m.name_en, m.id).toBeTruthy();
+      for (const l of ['zh-Hant', 'zh-Hans', 'ko'] as const) expect(m.i18n?.[l]?.name, `${m.id} ${l}`).toBeTruthy();
+      expect(m.tr_status).toBe('draft');
+      if (m.section) expect(m.i18n?.ko?.section, `${m.id} section`).toBeTruthy();
+    }
+  });
+
+  it('表示言語の品名を返し、日本語では原文のまま', () => {
+    const m = items.find((x) => x.id === 'osakaya--nikomi-jingis')!;
+    expect(menuText(m, 'ja')).toMatchObject({ name: '煮込みジンギスカン', tr: false });
+    expect(menuText(m, 'ko').name).toContain('징기스칸');
+    expect(menuText(m, 'en').tr).toBe(true);
+    // 訳がない品目は日本語にフォールバック
+    expect(menuText({ name: 'テスト' }, 'ko')).toMatchObject({ name: 'テスト', tr: false });
+  });
+
+  it('端末の言語設定から表示言語を選ぶ（対応外は英語）', () => {
+    expect(detectLocale(['ko-KR'])).toBe('ko');
+    expect(detectLocale(['zh-TW'])).toBe('zh-Hant');
+    expect(detectLocale(['zh-HK'])).toBe('zh-Hant');
+    expect(detectLocale(['zh-CN'])).toBe('zh-Hans');
+    expect(detectLocale(['ja-JP', 'en'])).toBe('ja');
+    expect(detectLocale(['fr-FR', 'de'])).toBe('en');
+    expect(detectLocale([])).toBe('en');
+  });
+
+  it('メニューURLは施設IDと言語のみを持ち、不正なIDは作らない', () => {
+    const u = buildMenuUrl('https://example.jp/guide', 'osakaya', 'ko');
+    expect(u).toBe('https://example.jp/guide/#/m/osakaya?lang=ko&src=qr');
+    expect(() => buildMenuUrl('https://example.jp/', '<script>')).toThrow();
+  });
+});

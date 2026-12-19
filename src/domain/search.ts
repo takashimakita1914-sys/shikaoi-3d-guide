@@ -1,4 +1,4 @@
-import type { FoodCategory, Place, Tri } from './types.ts';
+import type { FoodCategory, MenuItem, Place, Tri } from './types.ts';
 import { evaluateHours, isOpenish, type HoursResult } from './hours.ts';
 import { haversineM } from './geo.ts';
 
@@ -60,7 +60,7 @@ export interface SearchInput {
 export interface SearchHit {
   place: Place;
   score: number;
-  matchedMenu: { name: string; price_yen: number | null; food: string[] }[];
+  matchedMenu: (Pick<MenuItem, 'name' | 'name_en' | 'i18n'> & { price_yen: number | null; food: string[] })[];
   matchedFood: string[];
   hours: HoursResult;
   straightM: number | null;
@@ -122,7 +122,7 @@ function textScore(p: Place, nq: string, cats: Set<string>, terms: string[]): { 
     const hitCat = m.food.some((f) => cats.has(f));
     const hitText = nq.length > 0 && normalize(m.name).includes(nq);
     if (hitCat || hitText) {
-      menu.push({ name: m.name, price_yen: m.price_yen, food: m.food });
+      menu.push({ name: m.name, name_en: m.name_en, i18n: m.i18n, price_yen: m.price_yen, food: m.food });
       score += hitText ? 12 : 6;
     }
   }

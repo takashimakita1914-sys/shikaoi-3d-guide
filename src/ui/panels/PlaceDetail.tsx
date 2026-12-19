@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../ctx.tsx';
-import { Icon, PanelHeader, Photo, PlaceThumb, SourceNote, StatusBadge, orderedPhotos, pickPhoto } from '../common.tsx';
+import { Icon, PanelHeader, Photo, PlaceThumb, SourceNote, StatusBadge, menuText, orderedPhotos, pickPhoto } from '../common.tsx';
+import { buildMenuUrl } from '../../domain/share.ts';
 import { evaluateHours, formatRanges, rangesForDate, jstParts } from '../../domain/hours.ts';
 import { formatDistance, haversineM } from '../../domain/geo.ts';
 import { areaLabel, attrLabel, kindLabel, tagLabel, kindMeta } from '../meta.ts';
@@ -80,13 +81,14 @@ function MenuSection({ p }: { p: Place }) {
     <section className="section" data-testid="menu">
       <h3 className="section-title">{app.T.menu}<span className="count">{p.menu.length}</span></h3>
       {featured.length > 0 && (
-        <div className={`dish-cards${featured.length === 1 ? ' is-single' : ''}`} lang="ja">
+        <div className={`dish-cards${featured.length === 1 ? ' is-single' : ''}`}>
           {featured.map((m) => (
             <figure key={m.id} className="dish-card">
-              <Photo src={{ url: m.photo_large ?? m.photo!, thumb: m.photo, w: m.photo_w, h: m.photo_h }} className="menu-photo" alt="" onClick={() => setZoom(m)} label={`${m.name}（${app.T.tapToEnlarge}）`} />
+              <Photo src={{ url: m.photo_large ?? m.photo!, thumb: m.photo, w: m.photo_w, h: m.photo_h }} className="menu-photo" alt="" onClick={() => setZoom(m)} label={`${menuText(m, app.locale).name}（${app.T.tapToEnlarge}）`} />
               <figcaption>
-                <span className="menu-name">{m.name}</span>
-                {m.section && <span className="menu-note">{m.section}</span>}
+                <span className="menu-name">{menuText(m, app.locale).name}</span>
+                {menuText(m, app.locale).tr && <span className="menu-ja" lang="ja">{m.name}</span>}
+                {m.section && <span className="menu-note">{menuText(m, app.locale).section}</span>}
                 <span className={`menu-price${m.price_yen == null ? ' is-unknown' : ''}`}>{priceText(m, app)}</span>
               </figcaption>
             </figure>
@@ -96,27 +98,35 @@ function MenuSection({ p }: { p: Place }) {
       {groups.length > 0 && featured.length > 0 && <h4 className="menu-group-title is-head">{app.T.allMenu}</h4>}
       {groups.map((g) => (
         <div key={g.title || '_'} className="menu-group">
-          {g.title && <h4 className="menu-group-title">{g.title}</h4>}
-          <ul className="menu-list" lang="ja">
-            {g.items.map((m) => (
+          {g.title && <h4 className="menu-group-title">{menuText(g.items[0], app.locale).section}</h4>}
+          <ul className="menu-list">
+            {g.items.map((m) => { const t = menuText(m, app.locale); return (
               <li key={m.id}>
                 <div className="menu-main">
-                  <span className="menu-name">{m.name}</span>
-                  {(m.description || m.note) && <span className="menu-note">{[m.description, m.note].filter(Boolean).join('　')}</span>}
+                  <span className="menu-name">{t.name}</span>
+                  {t.tr && <span className="menu-ja" lang="ja">{m.name}</span>}
+                  {(t.description || t.note) && <span className="menu-note">{[t.description, t.note].filter(Boolean).join('　')}</span>}
                 </div>
                 <span className="menu-leader" aria-hidden="true" />
                 <span className={`menu-price${m.price_yen == null ? ' is-unknown' : ''}`}>{priceText(m, app)}</span>
               </li>
-            ))}
+            ); })}
           </ul>
         </div>
       ))}
-      {app.locale !== 'ja' && <p className="hint">{app.T.menuJaOnly}</p>}
+      {app.locale !== 'ja' && <p className="hint">{p.menu.some((m) => menuText(m, app.locale).tr) ? (p.menu.some((m) => m.tr_status === 'draft') ? app.T.menuTrDraft : '') : app.T.menuJaOnly}</p>}
+      {!STATIC_TRIAL && (
+        <button type="button" className="btn btn-ghost btn-block" data-testid="menu-qr" onClick={() => {
+          const url = buildMenuUrl(app.bundle.kiosk.public_base_url || location.origin + location.pathname, p.id, app.locale);
+          track('qr_shown', { place_id: p.id, kind: 'menu' });
+          app.showQr(url, `${app.name(p)}　${app.T.menu}`, app.T.menuQrNote);
+        }}><Icon name="qr" /> {app.T.menuOnPhone}</button>
+      )}
       {official && <p className="hint">{app.T.menuOfficial}{checked ? `（${app.T.verified} ${checked}）` : ''}</p>}
       <p className="hint">{official ? '' : app.T.menuSourceNote}{app.T.menuNote}</p>
       {src && <p className="source-note">{app.T.source}：<a href={src} target="_blank" rel="noopener">{src.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></p>}
       {featured.length > 0 && <p className="photo-credit">{p.media[0]?.credit ?? '写真：鹿追町観光協会'}</p>}
-      {zoom && <Lightbox src={zoom.photo_large ?? zoom.photo ?? ''} caption={`${zoom.name}　${priceText(zoom, app)}`} onClose={() => setZoom(null)} />}
+      {zoom && <Lightbox src={zoom.photo_large ?? zoom.photo ?? ''} caption={`${menuText(zoom, app.locale).name}　${priceText(zoom, app)}`} onClose={() => setZoom(null)} />}
     </section>
   );
 }

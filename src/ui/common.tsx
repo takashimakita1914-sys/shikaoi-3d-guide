@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import type { Place } from '../domain/types.ts';
+import type { Place, MenuItem } from '../domain/types.ts';
+import type { Locale } from '../app/i18n.ts';
 import { evaluateHours, formatRanges, type HoursResult } from '../domain/hours.ts';
 import { formatDistance, haversineM } from '../domain/geo.ts';
 import { ICONS, kindMeta, kindLabel, areaLabel, statusLabel } from './meta.ts';
@@ -8,6 +9,20 @@ import { STATIC_TRIAL } from '../app/data.ts';
 import { DEFAULT_FOOD_CATEGORIES } from '../domain/search.ts';
 import { isBanner, photoFit } from './photo.ts';
 export { isBanner, photoFit };
+
+type MenuLike = Pick<MenuItem, 'name' | 'name_en' | 'i18n'> & Partial<Pick<MenuItem, 'description' | 'description_en' | 'note' | 'note_en' | 'section' | 'section_en'>>;
+/** メニューの表示言語の文字列（訳がなければ日本語）。tr＝訳を使ったか */
+export function menuText(m: MenuLike, locale: Locale) {
+  const ex = locale === 'zh-Hant' || locale === 'zh-Hans' || locale === 'ko' ? m.i18n?.[locale] : undefined;
+  const one = (ja?: string, en?: string, x?: string) => (locale === 'ja' ? ja : (x ?? en ?? ja));
+  const name = one(m.name, m.name_en, ex?.name) ?? m.name;
+  return {
+    name, tr: name !== m.name,
+    description: one(m.description, m.description_en, ex?.description),
+    note: one(m.note, m.note_en, ex?.note),
+    section: one(m.section, m.section_en, ex?.section),
+  };
+}
 
 export const Icon = ({ name, size }: { name: keyof typeof ICONS; size?: number }) => (
   <span className="icon" aria-hidden="true" style={size ? { width: size, height: size } : undefined} dangerouslySetInnerHTML={{ __html: ICONS[name] }} />
@@ -113,7 +128,7 @@ function catchCopy(text: string): string {
   return (m ? m[0] : text).trim();
 }
 
-export function PlaceCard({ p, extra, onClick, menu }: { p: Place; extra?: ReactNode; onClick?: () => void; menu?: { name: string; price_yen: number | null; food?: string[] }[] }) {
+export function PlaceCard({ p, extra, onClick, menu }: { p: Place; extra?: ReactNode; onClick?: () => void; menu?: (MenuLike & { price_yen: number | null; food?: string[] })[] }) {
   const app = useApp();
   const h = evaluateHours(p.hours, app.now);
   const d = haversineM(app.origin, p);
@@ -139,10 +154,10 @@ export function PlaceCard({ p, extra, onClick, menu }: { p: Place; extra?: React
         <span className="dist" title={app.T.straight}>{app.T.straight} {formatDistance(d)}</span>
       </div>
       {dishes.length > 0 && (
-        <div className="card-dishes" lang="ja">
+        <div className="card-dishes">
           {dishes.map((m) => {
             const icon = (m.food ?? []).map((f) => cats.find((c) => c.id === f)?.icon).find(Boolean);
-            return <span key={m.name} className="dish">{icon && <span aria-hidden="true">{icon}</span>}{m.name}{m.price_yen != null && <b>¥{m.price_yen.toLocaleString()}</b>}</span>;
+            return <span key={m.name} className="dish">{icon && <span aria-hidden="true">{icon}</span>}{menuText(m, app.locale).name}{m.price_yen != null && <b>¥{m.price_yen.toLocaleString()}</b>}</span>;
           })}
           {(menu?.length ?? p.menu.length) > 2 && <span className="dish-more">+{(menu?.length ?? p.menu.length) - 2}</span>}
         </div>

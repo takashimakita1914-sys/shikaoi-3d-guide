@@ -65,6 +65,15 @@
 - 主なファイル：src/ui/App.tsx, src/styles.css（全面書き直し）, src/ui/panels/{Home,Food,PlaceDetail,Events,Explore,RoutePanel}.tsx, tests/e2e/1-kiosk.spec.ts（ナビの選択子）。
 - 未検証：実機タブレットでの見え方・タッチ操作（ローカルのソフトウェアGLで撮影確認のみ）。
 
+## 2026-12-19 追記：スマホ用多言語メニュー（試作）
+- URL：`<公開URL>/#/m/<施設ID>?lang=<言語>&src=qr`（施設IDと言語のみ。個人情報・鍵なし）。`lang` がなければ端末の言語設定（ko→韓国語、zh-TW/HK→繁体字、zh→簡体字、ja→日本語、その他→英語）。
+- 画面：店名（訳＋日本語）、本日の営業、訳が下書きである注意、区分の見出しへのジャンプ、品目（写真・訳名・日本語名・説明・料理の種類・価格）、品目をタップで「お店の人に見せる」（日本語の品名と「この料理をお願いします。」）、出典・確認日、道案内・観光案内へのリンク。地図は読み込まない。
+- 案内端末：施設詳細のメニュー欄に「スマホでメニューを見る」（QR）。料理名は表示言語で出し、日本語を併記。
+- 訳データ：`data/curation/menu-translations.mjs`（下書き）。`scripts/build-seed.mjs` で品目に `name_en`・`i18n`・`tr_status` を付与。訳のない品目は警告、存在しない品目の訳はエラー。
+- 主なファイル：src/ui/panels/MobileMenu.tsx（新規）、src/ui/App.tsx、src/ui/common.tsx（menuText）、src/ui/panels/PlaceDetail.tsx、src/domain/share.ts（buildMenuUrl）、src/app/i18n.ts（detectLocale・文言）、src/domain/types.ts、server/app.ts（分析種別 menu_view／menu_show_staff）、tests/unit/menu-i18n.test.ts、tests/e2e/3-mobile.spec.ts。
+- 未検証：実機スマートフォン（iPhone／Android）での表示。訳の店舗・ネイティブ確認。
+- 次：店舗からのメニュー収集の依頼書と入力表、訳の確認フロー（管理画面で reviewed にする）、店舗モード（店舗設置端末）。
+
 ## ブロッカー・承認待ち
 
 1. **公開先と公開URL**（本番公開・サーバー契約は承認事項）— QR連携の実機確認に必要

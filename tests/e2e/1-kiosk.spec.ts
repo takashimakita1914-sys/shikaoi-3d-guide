@@ -90,6 +90,9 @@ test('繁体字・簡体字・韓国語に切り替えられ、施設名・メ�
     await expect(page.locator('nav.nav')).not.toContainText('グルメ');
     void findByDish;
   }
+  // 料理名も訳され、日本語の品名を併記する
+  await expect(page.getByTestId('menu')).toContainText('야마베 프라이 정식');
+  await expect(page.getByTestId('menu')).toContainText('やまべフライ定食');
   await shot(page, '08b-korean-detail');
   await page.goto(`/?now=${NOW}&lang=zh-Hant#/`);
   await expect(page.getByRole('button', { name: /依料理搜尋/ })).toBeVisible();
@@ -109,6 +112,10 @@ test('施設詳細に許諾済みの写真とメニュー（価格・確認日�
   await expect(page.locator('.lightbox img')).toBeVisible();
   await shot(page, '09-menu-photo');
   await page.locator('.lightbox .btn').click();
+  // スマホでメニューを見るQR（施設IDと言語のみ）
+  await menu.getByTestId('menu-qr').click();
+  await expect(page.getByTestId('qr-url')).toContainText('#/m/yamabe-en?lang=ja&src=qr');
+  await page.keyboard.press('Escape');
   // 価格が公式サイトにない店は「価格は店舗へ」と表示する（推測の価格を出さない）
   await page.goto(`/?now=${NOW}#/place/country-papa`);
   await expect(page.getByTestId('menu')).toContainText('価格は店舗へ');

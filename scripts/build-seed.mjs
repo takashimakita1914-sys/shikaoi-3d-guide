@@ -7,6 +7,7 @@ import { CURATION, EXCLUDE, EXTRA_PLACES } from '../data/curation/places.curatio
 import { EVENTS, GIFTS, SIGNAGE, ALERTS, RESTRICTIONS, KIOSK } from '../data/curation/content.curation.mjs';
 import { toPublicBundle } from '../src/domain/publish.ts';
 import { DEFAULT_FOOD_CATEGORIES } from '../src/domain/search.ts';
+import { ITEM_TR, SECTION_TR, MENU_TR_META } from '../data/curation/menu-translations.mjs';
 
 const extract = JSON.parse(fs.readFileSync('data/import/shikaoi-net-extract.json', 'utf8'));
 // 観光協会サイトの写真（scripts/import-photos.py で取得。使用許諾済み）
@@ -25,7 +26,24 @@ const withPhoto = (pid, items) => items.map((it) => {
   if (ph && ph.w && ph.h && ph.w / ph.h >= 2.2) return it;
   return ph ? { ...it, photo: ph.thumb, photo_large: ph.file, photo_w: ph.w, photo_h: ph.h } : it;
 });
-const menuOf = (id, base) => withPhoto(id, menuRaw(id, base));
+// メニューの多言語訳（下書き）。[en, zh-Hant, zh-Hans, ko]
+const usedTr = new Set();
+const withTr = (items) => items.map((it) => {
+  const t = ITEM_TR[it.id];
+  const st = it.section ? SECTION_TR[it.section] : null;
+  if (it.section && !st) warn.push(`区分の訳なし ${it.section}`);
+  if (!t) { warn.push(`メニューの訳なし ${it.id}`); return it; }
+  usedTr.add(it.id);
+  const out = { ...it, name_en: t.name[0], tr_status: MENU_TR_META.status };
+  if (t.description) out.description_en = t.description[0];
+  if (t.note) out.note_en = t.note[0];
+  if (st) out.section_en = st[0];
+  out.i18n = Object.fromEntries(LOCS.map((l, i) => [l, Object.fromEntries([
+    ['name', t.name[i + 1]], ['description', t.description?.[i + 1]], ['note', t.note?.[i + 1]], ['section', st?.[i + 1]],
+  ].filter(([, v]) => v))]));
+  return out;
+});
+const menuOf = (id, base) => withTr(withPhoto(id, menuRaw(id, base)));
 const menuRaw = (id, base) => {
   const mm = MENUS[id];
   if (!mm) return base;
@@ -135,6 +153,7 @@ for (const p of places) {
 for (const ev of EVENTS) if (ev.place_id && !ids.has(ev.place_id)) errors.push(`イベントの施設ID不明 ${ev.id} -> ${ev.place_id}`);
 for (const s of SIGNAGE) { const m = s.target?.match(/^#\/place\/(.+)$/); if (m && !ids.has(m[1])) errors.push(`サイネージ遷移先不明 ${s.id}`); }
 
+for (const k of Object.keys(ITEM_TR)) if (!usedTr.has(k)) errors.push(`メニュー訳の品目が存在しない ${k}`);
 if (errors.length) { console.error('検証エラー:\n' + errors.join('\n')); process.exit(1); }
 
 const bundle = {

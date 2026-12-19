@@ -26,7 +26,7 @@ const SEC_HEADERS: Record<string, string> = {
 };
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 
-const ANALYTICS_TYPES = new Set(['session_start', 'search', 'category_search', 'search_zero', 'place_view', 'event_view', 'route_generated', 'qr_shown', 'qr_access', 'nav_handoff', 'gift_link', 'language', 'error', 'signage_touch', 'idle_reset']);
+const ANALYTICS_TYPES = new Set(['session_start', 'search', 'category_search', 'search_zero', 'place_view', 'event_view', 'route_generated', 'qr_shown', 'qr_access', 'nav_handoff', 'gift_link', 'language', 'error', 'signage_touch', 'idle_reset', 'menu_view', 'menu_show_staff']);
 const clip = (v: unknown, n = 64) => (v == null ? null : String(v).replace(/[\u0000-\u001f]/g, '').slice(0, n));
 
 function cookies(req: IncomingMessage): Record<string, string> {

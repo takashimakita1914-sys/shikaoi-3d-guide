@@ -132,6 +132,14 @@ const M = {
   menuSourceNote: ['出典に掲載されている料理です。', 'Items listed by the source.', '為資料來源刊登的料理。', '为资料来源刊登的料理。', '출처에 게재된 요리입니다.'],
   menuOfficial: ['店舗公式サイト掲載のメニュー', 'Menu as listed on the shop’s website', '店家官網刊登的菜單', '店铺官网刊登的菜单', '가게 공식 사이트 게재 메뉴'],
   priceFrom: ['〜', '+', '起', '起', '~'],
+  menuTrDraft: ['料理名の訳は店舗の確認前です。注文のときは日本語の品名をお店の人に見せてください。', 'Translations are drafts not yet checked by the shop. When ordering, show the Japanese name to the staff.', '菜名翻譯尚未經店家確認。點餐時請向店員出示日文菜名。', '菜名翻译尚未经店铺确认。点餐时请向店员出示日文菜名。', '메뉴 번역은 가게 확인 전 초안입니다. 주문할 때는 일본어 메뉴명을 직원에게 보여 주세요.'],
+  showStaff: ['お店の人に見せる', 'Show to staff', '出示給店員', '出示给店员', '직원에게 보여 주기'],
+  showStaffNote: ['この画面をお店の人に見せてください。', 'Please show this screen to the staff.', '請將此畫面出示給店員。', '请将此画面出示给店员。', '이 화면을 직원에게 보여 주세요.'],
+  noMenu: ['このお店のメニューはまだ登録されていません。', 'This shop’s menu has not been added yet.', '此店家的菜單尚未登錄。', '此店铺的菜单尚未登录。', '이 가게의 메뉴는 아직 등록되지 않았습니다.'],
+  menuOnPhone: ['スマホでメニューを見る', 'Menu on your phone', '用手機看菜單', '用手机看菜单', '스마트폰으로 메뉴 보기'],
+  menuQrNote: ['読み取ると、このお店のメニューを選んだ言語でスマートフォンに表示します。', 'Scan to open this shop’s menu on your phone in your language.', '掃描後即可在手機上以所選語言查看此店菜單。', '扫描后即可在手机上以所选语言查看此店菜单。', '스캔하면 이 가게 메뉴를 선택한 언어로 스마트폰에서 볼 수 있습니다.'],
+  exploreShikaoi: ['鹿追の観光・グルメを見る', 'Explore Shikaoi', '探索鹿追觀光與美食', '探索鹿追观光与美食', '시카오이 관광・맛집 보기'],
+  jaName: ['日本語', 'Japanese', '日文', '日文', '일본어'],
   menuJaOnly: ['メニュー名は日本語表記です。', 'Menu items are shown in Japanese.', '菜名以日文標示。', '菜名以日文标示。', '메뉴명은 일본어로 표기됩니다.'],
   photos: ['写真', 'Photos', '照片', '照片', '사진'],
   irregular: ['不定休があります。来店前に電話でご確認ください。', 'Irregular closures — please call ahead.', '有不定期公休，請事先電話確認。', '有不定期休息，请事先电话确认。', '부정기 휴무가 있으니 방문 전 전화로 확인하세요.'],
@@ -283,6 +291,18 @@ export function pick(locale: Locale, ja: string, en: string | undefined, extra?:
   if (locale === 'ja') return ja;
   if (locale !== 'en' && extra?.[locale]) return extra[locale]!;
   return en || ja;
+}
+
+/** 端末の言語設定から表示言語を選ぶ（スマホ用メニューなど）。対応外は英語 */
+export function detectLocale(langs: readonly string[]): Locale {
+  for (const raw of langs) {
+    const l = raw.toLowerCase();
+    if (l.startsWith('ja')) return 'ja';
+    if (l.startsWith('ko')) return 'ko';
+    if (l.startsWith('zh')) return /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans';
+    if (l.startsWith('en')) return 'en';
+  }
+  return 'en';
 }
 
 /** 日付・数値の書式に使う BCP47 タグ */

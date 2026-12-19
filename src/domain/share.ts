@@ -19,6 +19,19 @@ export function buildShareUrl(baseUrl: string, p: ShareParams): string {
   return `${u.toString()}#/go?${q.toString()}`;
 }
 
+/** スマホ用メニューURL。施設ID・言語のみ（個人情報・トークンは含めない） */
+export function buildMenuUrl(baseUrl: string, placeId: string, lang?: Locale): string {
+  if (!ID_RE.test(placeId)) throw new Error('invalid place id');
+  const u = new URL(baseUrl.replace(/\/+$/, '') + '/');
+  u.hash = '';
+  const q = new URLSearchParams();
+  if (lang && isLocale(lang)) q.set('lang', lang);
+  q.set('src', 'qr');
+  return `${u.toString()}#/m/${placeId}?${q.toString()}`;
+}
+
+export const isPlaceId = (v: string | undefined): v is string => !!v && ID_RE.test(v);
+
 /** 共有URL（hash 部分）を検証つきで復元 */
 export function parseShareHash(hash: string): ShareParams | null {
   const m = hash.match(/^#\/go\?(.*)$/);

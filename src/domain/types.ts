@@ -67,6 +67,13 @@ export interface MenuItem {
   photo_w?: number | null;
   photo_h?: number | null;
   name_en?: string;
+  description_en?: string;
+  note_en?: string;
+  section_en?: string;
+  /** 繁体字・簡体字・韓国語の訳 */
+  i18n?: I18nText<'name' | 'description' | 'note' | 'section'>;
+  /** 訳の確認状況。draft＝店舗・ネイティブ確認前（画面で明示し、日本語を併記） */
+  tr_status?: 'draft' | 'reviewed';
   source_url?: string | null; // 価格・品名の出典
   tax?: 'included' | 'excluded' | null;
   price_from?: boolean;      // 「〜」（最低価格）

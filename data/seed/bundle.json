@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T08:30:26.366Z",
+ "generated_at": "2026-12-19T09:14:17.941Z",
  "data_version": 1,
  "places": [
   {
@@ -165,7 +165,20 @@
      "photo": "photos/daisougen-no-chiisana-ie/5-s.jpg",
      "photo_large": "photos/daisougen-no-chiisana-ie/5.jpg",
      "photo_w": 640,
-     "photo_h": 426
+     "photo_h": 426,
+     "name_en": "All-you-can-eat plan (local side dishes, meat dishes, homemade sweets)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "吃到飽方案（在地食材小菜・肉料理・自製甜點）"
+      },
+      "zh-Hans": {
+       "name": "自助餐方案（本地食材小菜・肉料理・自制甜点）"
+      },
+      "ko": {
+       "name": "뷔페 플랜 (지역 식재료 반찬・고기 요리・수제 디저트)"
+      }
+     }
     }
    ],
    "tags": [
@@ -337,7 +350,28 @@
      "photo": "photos/shikaoi-roku/4-s.jpg",
      "photo_large": "photos/shikaoi-roku/4.jpg",
      "photo_w": 640,
-     "photo_h": 427
+     "photo_h": 427,
+     "name_en": "Cake slices (about 25 kinds)",
+     "tr_status": "draft",
+     "note_en": "About 25 kinds at 10:00 opening; until sold out",
+     "section_en": "Desserts",
+     "i18n": {
+      "zh-Hant": {
+       "name": "切片蛋糕（約25種）",
+       "note": "10點開店時約有25種，售完為止",
+       "section": "甜點"
+      },
+      "zh-Hans": {
+       "name": "切块蛋糕（约25种）",
+       "note": "10点开店时约有25种，售完为止",
+       "section": "甜点"
+      },
+      "ko": {
+       "name": "조각 케이크 (약 25종)",
+       "note": "10시 개점 시 약 25종, 품절 시 종료",
+       "section": "디저트"
+      }
+     }
     },
     {
      "id": "shikaoi-roku--roll-cake",
@@ -349,7 +383,24 @@
       "cake"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://sikaoi-roku.com/menu"
+     "source_url": "https://sikaoi-roku.com/menu",
+     "name_en": "Roll cake",
+     "tr_status": "draft",
+     "section_en": "Desserts",
+     "i18n": {
+      "zh-Hant": {
+       "name": "蛋糕捲",
+       "section": "甜點"
+      },
+      "zh-Hans": {
+       "name": "蛋糕卷",
+       "section": "甜点"
+      },
+      "ko": {
+       "name": "롤케이크",
+       "section": "디저트"
+      }
+     }
     },
     {
      "id": "shikaoi-roku--macaron",
@@ -361,7 +412,28 @@
      ],
      "note": "ギフト5個入り 1,050円・10個入り 1,980円",
      "price_checked_at": "2026-12-19",
-     "source_url": "https://sikaoi-roku.com/menu"
+     "source_url": "https://sikaoi-roku.com/menu",
+     "name_en": "Macarons (10 kinds)",
+     "tr_status": "draft",
+     "note_en": "Gift box of 5: ¥1,050 / 10: ¥1,980",
+     "section_en": "Desserts",
+     "i18n": {
+      "zh-Hant": {
+       "name": "馬卡龍（10種）",
+       "note": "禮盒5入 1,050日圓・10入 1,980日圓",
+       "section": "甜點"
+      },
+      "zh-Hans": {
+       "name": "马卡龙（10种）",
+       "note": "礼盒5个装 1,050日元・10个装 1,980日元",
+       "section": "甜点"
+      },
+      "ko": {
+       "name": "마카롱 (10종)",
+       "note": "선물용 5개입 1,050엔・10개입 1,980엔",
+       "section": "디저트"
+      }
+     }
     },
     {
      "id": "shikaoi-roku--caramel",
@@ -372,7 +444,24 @@
       "cake"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://sikaoi-roku.com/menu"
+     "source_url": "https://sikaoi-roku.com/menu",
+     "name_en": "Caramels (vanilla, salt, chocolate, strawberry, raspberry)",
+     "tr_status": "draft",
+     "section_en": "Desserts",
+     "i18n": {
+      "zh-Hant": {
+       "name": "牛奶糖（香草・鹽味・巧克力・草莓・覆盆子）",
+       "section": "甜點"
+      },
+      "zh-Hans": {
+       "name": "牛奶糖（香草・盐味・巧克力・草莓・覆盆子）",
+       "section": "甜点"
+      },
+      "ko": {
+       "name": "캐러멜 (바닐라・소금・초콜릿・딸기・라즈베리)",
+       "section": "디저트"
+      }
+     }
     },
     {
      "id": "shikaoi-roku--roku-gift",
@@ -384,7 +473,28 @@
      ],
      "note": "10個入り 2,000円／15個入り 3,000円／18個入り 3,500円／20個入り 4,000円。予約可",
      "price_checked_at": "2026-12-19",
-     "source_url": "https://sikaoi-roku.com/menu"
+     "source_url": "https://sikaoi-roku.com/menu",
+     "name_en": "Roku Gift (baked sweets and cookies), 7 pieces",
+     "tr_status": "draft",
+     "note_en": "10 pcs ¥2,000 / 15 pcs ¥3,000 / 18 pcs ¥3,500 / 20 pcs ¥4,000. Reservations accepted",
+     "section_en": "Gifts",
+     "i18n": {
+      "zh-Hant": {
+       "name": "Roku禮盒（烘焙點心與餅乾組合）7入",
+       "note": "10入 2,000日圓／15入 3,000日圓／18入 3,500日圓／20入 4,000日圓。可預約",
+       "section": "禮盒"
+      },
+      "zh-Hans": {
+       "name": "Roku礼盒（烘焙点心与饼干组合）7个装",
+       "note": "10个装 2,000日元／15个装 3,000日元／18个装 3,500日元／20个装 4,000日元。可预约",
+       "section": "礼盒"
+      },
+      "ko": {
+       "name": "로쿠 기프트 (구움과자・쿠키 세트) 7개입",
+       "note": "10개입 2,000엔／15개입 3,000엔／18개입 3,500엔／20개입 4,000엔. 예약 가능",
+       "section": "선물 세트"
+      }
+     }
     },
     {
      "id": "shikaoi-roku--cookie-gift",
@@ -396,7 +506,28 @@
      ],
      "note": "3個入り 460円・680円／5個入り 1,000円／7個入り 1,350円",
      "price_checked_at": "2026-12-19",
-     "source_url": "https://sikaoi-roku.com/menu"
+     "source_url": "https://sikaoi-roku.com/menu",
+     "name_en": "Cookie gift, 2 pieces",
+     "tr_status": "draft",
+     "note_en": "3 pcs ¥460 / ¥680, 5 pcs ¥1,000, 7 pcs ¥1,350",
+     "section_en": "Gifts",
+     "i18n": {
+      "zh-Hant": {
+       "name": "餅乾禮盒 2入",
+       "note": "3入 460日圓・680日圓／5入 1,000日圓／7入 1,350日圓",
+       "section": "禮盒"
+      },
+      "zh-Hans": {
+       "name": "饼干礼盒 2个装",
+       "note": "3个装 460日元・680日元／5个装 1,000日元／7个装 1,350日元",
+       "section": "礼盒"
+      },
+      "ko": {
+       "name": "쿠키 기프트 2개입",
+       "note": "3개입 460엔・680엔／5개입 1,000엔／7개입 1,350엔",
+       "section": "선물 세트"
+      }
+     }
     },
     {
      "meal": [
@@ -411,7 +542,24 @@
       "cafe"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://sikaoi-roku.com/menu"
+     "source_url": "https://sikaoi-roku.com/menu",
+     "name_en": "Pancakes",
+     "tr_status": "draft",
+     "section_en": "Café space (reservation by the day before)",
+     "i18n": {
+      "zh-Hant": {
+       "name": "鬆餅",
+       "section": "咖啡空間（需前一天預約）"
+      },
+      "zh-Hans": {
+       "name": "松饼",
+       "section": "咖啡空间（需前一天预约）"
+      },
+      "ko": {
+       "name": "팬케이크",
+       "section": "카페 공간 (전날까지 예약제)"
+      }
+     }
     },
     {
      "meal": [
@@ -426,7 +574,24 @@
       "cafe"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://sikaoi-roku.com/menu"
+     "source_url": "https://sikaoi-roku.com/menu",
+     "name_en": "Pancakes with whipped cream",
+     "tr_status": "draft",
+     "section_en": "Café space (reservation by the day before)",
+     "i18n": {
+      "zh-Hant": {
+       "name": "鬆餅（附鮮奶油）",
+       "section": "咖啡空間（需前一天預約）"
+      },
+      "zh-Hans": {
+       "name": "松饼（配鲜奶油）",
+       "section": "咖啡空间（需前一天预约）"
+      },
+      "ko": {
+       "name": "팬케이크 (생크림 포함)",
+       "section": "카페 공간 (전날까지 예약제)"
+      }
+     }
     }
    ],
    "tags": [
@@ -706,7 +871,20 @@
      "meal": [
       "dinner"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Charcoal-grilled chicken yakitori",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "炭烤嫩雞串燒"
+      },
+      "zh-Hans": {
+       "name": "炭烤嫩鸡串烧"
+      },
+      "ko": {
+       "name": "영계 숯불 꼬치구이"
+      }
+     }
     },
     {
      "id": "torisei-shikaoi--karaage",
@@ -718,7 +896,20 @@
      "meal": [
       "dinner"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Fried chicken (karaage)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "日式炸雞"
+      },
+      "zh-Hans": {
+       "name": "日式炸鸡"
+      },
+      "ko": {
+       "name": "가라아게 (닭튀김)"
+      }
+     }
     }
    ],
    "tags": [],
@@ -853,7 +1044,20 @@
       "sushi"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Nigiri sushi",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "握壽司"
+      },
+      "zh-Hans": {
+       "name": "握寿司"
+      },
+      "ko": {
+       "name": "니기리 초밥"
+      }
+     }
     },
     {
      "id": "bikkuri-sushi--chirashi",
@@ -867,7 +1071,20 @@
      "photo": "photos/bikkuri-sushi/4-s.jpg",
      "photo_large": "photos/bikkuri-sushi/4.jpg",
      "photo_w": 640,
-     "photo_h": 427
+     "photo_h": 427,
+     "name_en": "Raw fish chirashi sushi",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "生魚散壽司"
+      },
+      "zh-Hans": {
+       "name": "生鱼散寿司"
+      },
+      "ko": {
+       "name": "나마 지라시 (회덮밥 초밥)"
+      }
+     }
     }
    ],
    "tags": [],
@@ -1043,7 +1260,20 @@
      "photo": "photos/osakaya/4-s.jpg",
      "photo_large": "photos/osakaya/4.jpg",
      "photo_w": 750,
-     "photo_h": 500
+     "photo_h": 500,
+     "name_en": "Simmered Genghis Khan (lamb hot pot)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "燉煮成吉思汗烤羊肉"
+      },
+      "zh-Hans": {
+       "name": "炖煮成吉思汗烤羊肉"
+      },
+      "ko": {
+       "name": "니코미 징기스칸 (양고기 전골)"
+      }
+     }
     }
    ],
    "tags": [
@@ -1204,7 +1434,20 @@
       "meat"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Venison Genghis Khan (“Shika-jin”)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "鹿肉成吉思汗烤肉（鹿Jin）"
+      },
+      "zh-Hans": {
+       "name": "鹿肉成吉思汗烤肉（鹿Jin）"
+      },
+      "ko": {
+       "name": "사슴고기 징기스칸 (시카진)"
+      }
+     }
     }
    ],
    "tags": [],
@@ -1331,7 +1574,20 @@
      "photo": "photos/shokujidokoro-spot/6-s.jpg",
      "photo_large": "photos/shokujidokoro-spot/6.jpg",
      "photo_w": 640,
-     "photo_h": 427
+     "photo_h": 427,
+     "name_en": "Katsudon (Shikaoi pork loin cutlet on rice)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "豬排丼（鹿追產豬里肌）"
+      },
+      "zh-Hans": {
+       "name": "猪排盖饭（鹿追产猪里脊）"
+      },
+      "ko": {
+       "name": "가쓰동 (시카오이산 돼지 등심)"
+      }
+     }
     },
     {
      "id": "shokujidokoro-spot--misoyaki",
@@ -1340,7 +1596,20 @@
       "teishoku"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Miso-grilled pork",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "味噌燒"
+      },
+      "zh-Hans": {
+       "name": "味噌烧"
+      },
+      "ko": {
+       "name": "된장구이"
+      }
+     }
     },
     {
      "id": "shokujidokoro-spot--butadon",
@@ -1349,7 +1618,20 @@
       "don"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Butadon (grilled pork on rice)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "豬肉丼"
+      },
+      "zh-Hans": {
+       "name": "猪肉盖饭"
+      },
+      "ko": {
+       "name": "부타동 (돼지고기 덮밥)"
+      }
+     }
     },
     {
      "id": "shokujidokoro-spot--tonkatsu",
@@ -1358,7 +1640,20 @@
       "teishoku"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Tonkatsu (pork cutlet)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "炸豬排"
+      },
+      "zh-Hans": {
+       "name": "炸猪排"
+      },
+      "ko": {
+       "name": "돈가스"
+      }
+     }
     },
     {
      "id": "shokujidokoro-spot--shogayaki",
@@ -1367,7 +1662,20 @@
       "teishoku"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Ginger pork",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "薑燒豬肉"
+      },
+      "zh-Hans": {
+       "name": "姜烧猪肉"
+      },
+      "ko": {
+       "name": "생강구이 (쇼가야키)"
+      }
+     }
     }
    ],
    "tags": [
@@ -1537,7 +1845,24 @@
      "photo": "photos/yamabe-en/6-s.jpg",
      "photo_large": "photos/yamabe-en/6.jpg",
      "photo_w": 643,
-     "photo_h": 429
+     "photo_h": 429,
+     "name_en": "5-dish set meal",
+     "tr_status": "draft",
+     "section_en": "Set meals",
+     "i18n": {
+      "zh-Hant": {
+       "name": "5品定食",
+       "section": "定食套餐"
+      },
+      "zh-Hans": {
+       "name": "5品定食",
+       "section": "定食套餐"
+      },
+      "ko": {
+       "name": "5품 정식",
+       "section": "정식"
+      }
+     }
     },
     {
      "meal": [
@@ -1552,7 +1877,24 @@
       "teishoku"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "4-dish set meal",
+     "tr_status": "draft",
+     "section_en": "Set meals",
+     "i18n": {
+      "zh-Hant": {
+       "name": "4品定食",
+       "section": "定食套餐"
+      },
+      "zh-Hans": {
+       "name": "4品定食",
+       "section": "定食套餐"
+      },
+      "ko": {
+       "name": "4품 정식",
+       "section": "정식"
+      }
+     }
     },
     {
      "meal": [
@@ -1567,7 +1909,24 @@
       "teishoku"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "3-dish set meal",
+     "tr_status": "draft",
+     "section_en": "Set meals",
+     "i18n": {
+      "zh-Hant": {
+       "name": "3品定食",
+       "section": "定食套餐"
+      },
+      "zh-Hans": {
+       "name": "3品定食",
+       "section": "定食套餐"
+      },
+      "ko": {
+       "name": "3품 정식",
+       "section": "정식"
+      }
+     }
     },
     {
      "meal": [
@@ -1582,7 +1941,24 @@
       "teishoku"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Fried Shikaribetsu salmon set meal",
+     "tr_status": "draft",
+     "section_en": "Single-dish set meals",
+     "i18n": {
+      "zh-Hant": {
+       "name": "炸然別鮭魚定食",
+       "section": "單品定食"
+      },
+      "zh-Hans": {
+       "name": "炸然别鲑鱼定食",
+       "section": "单品定食"
+      },
+      "ko": {
+       "name": "시카리베쓰 연어 가라아게 정식",
+       "section": "단품 정식"
+      }
+     }
     },
     {
      "meal": [
@@ -1597,7 +1973,24 @@
       "teishoku"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Breaded yamabe trout set meal",
+     "tr_status": "draft",
+     "section_en": "Single-dish set meals",
+     "i18n": {
+      "zh-Hant": {
+       "name": "酥炸Yamabe鱒定食",
+       "section": "單品定食"
+      },
+      "zh-Hans": {
+       "name": "酥炸Yamabe鳟定食",
+       "section": "单品定食"
+      },
+      "ko": {
+       "name": "야마베 프라이 정식",
+       "section": "단품 정식"
+      }
+     }
     },
     {
      "meal": [
@@ -1612,7 +2005,24 @@
       "teishoku"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Sashimi set meal",
+     "tr_status": "draft",
+     "section_en": "Single-dish set meals",
+     "i18n": {
+      "zh-Hant": {
+       "name": "生魚片定食",
+       "section": "單品定食"
+      },
+      "zh-Hans": {
+       "name": "生鱼片定食",
+       "section": "单品定食"
+      },
+      "ko": {
+       "name": "회 정식",
+       "section": "단품 정식"
+      }
+     }
     },
     {
      "id": "yamabe-en--yamabe-fry",
@@ -1623,7 +2033,24 @@
       "fish"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Breaded yamabe trout",
+     "tr_status": "draft",
+     "section_en": "Yamabe (masu trout) dishes",
+     "i18n": {
+      "zh-Hant": {
+       "name": "酥炸Yamabe鱒",
+       "section": "Yamabe（山女鱒）料理"
+      },
+      "zh-Hans": {
+       "name": "酥炸Yamabe鳟",
+       "section": "Yamabe（山女鳟）料理"
+      },
+      "ko": {
+       "name": "야마베 프라이",
+       "section": "야마베(산천어) 요리"
+      }
+     }
     },
     {
      "id": "yamabe-en--yamabe-karaage",
@@ -1634,7 +2061,24 @@
       "fish"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Fried yamabe trout (karaage)",
+     "tr_status": "draft",
+     "section_en": "Yamabe (masu trout) dishes",
+     "i18n": {
+      "zh-Hant": {
+       "name": "炸Yamabe鱒",
+       "section": "Yamabe（山女鱒）料理"
+      },
+      "zh-Hans": {
+       "name": "炸Yamabe鳟",
+       "section": "Yamabe（山女鳟）料理"
+      },
+      "ko": {
+       "name": "야마베 가라아게",
+       "section": "야마베(산천어) 요리"
+      }
+     }
     },
     {
      "id": "yamabe-en--yamabe-shioyaki",
@@ -1645,7 +2089,24 @@
       "fish"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Salt-grilled yamabe trout",
+     "tr_status": "draft",
+     "section_en": "Yamabe (masu trout) dishes",
+     "i18n": {
+      "zh-Hant": {
+       "name": "鹽烤Yamabe鱒",
+       "section": "Yamabe（山女鱒）料理"
+      },
+      "zh-Hans": {
+       "name": "盐烤Yamabe鳟",
+       "section": "Yamabe（山女鳟）料理"
+      },
+      "ko": {
+       "name": "야마베 소금구이",
+       "section": "야마베(산천어) 요리"
+      }
+     }
     },
     {
      "id": "yamabe-en--oshorokoma-shioyaki",
@@ -1656,7 +2117,24 @@
       "fish"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Salt-grilled oshorokoma char",
+     "tr_status": "draft",
+     "section_en": "Oshorokoma (Dolly Varden char) from Lake Shikaribetsu",
+     "i18n": {
+      "zh-Hant": {
+       "name": "鹽烤花羔紅點鮭",
+       "section": "然別湖產花羔紅點鮭（岩魚）料理"
+      },
+      "zh-Hans": {
+       "name": "盐烤花羔红点鲑",
+       "section": "然别湖产花羔红点鲑（岩鱼）料理"
+      },
+      "ko": {
+       "name": "오쇼로코마 소금구이",
+       "section": "시카리베쓰호산 오쇼로코마(곤들매기) 요리"
+      }
+     }
     },
     {
      "id": "yamabe-en--oshorokoma-karaage",
@@ -1667,7 +2145,24 @@
       "fish"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Fried oshorokoma char (karaage)",
+     "tr_status": "draft",
+     "section_en": "Oshorokoma (Dolly Varden char) from Lake Shikaribetsu",
+     "i18n": {
+      "zh-Hant": {
+       "name": "炸花羔紅點鮭",
+       "section": "然別湖產花羔紅點鮭（岩魚）料理"
+      },
+      "zh-Hans": {
+       "name": "炸花羔红点鲑",
+       "section": "然别湖产花羔红点鲑（岩鱼）料理"
+      },
+      "ko": {
+       "name": "오쇼로코마 가라아게",
+       "section": "시카리베쓰호산 오쇼로코마(곤들매기) 요리"
+      }
+     }
     },
     {
      "id": "yamabe-en--salmon-sashimi",
@@ -1678,7 +2173,24 @@
       "fish"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Shikaribetsu salmon sashimi",
+     "tr_status": "draft",
+     "section_en": "Shikaribetsu salmon (rainbow trout) dishes",
+     "i18n": {
+      "zh-Hant": {
+       "name": "然別鮭魚生魚片",
+       "section": "然別鮭魚（虹鱒）料理"
+      },
+      "zh-Hans": {
+       "name": "然别鲑鱼生鱼片",
+       "section": "然别鲑鱼（虹鳟）料理"
+      },
+      "ko": {
+       "name": "시카리베쓰 연어 회",
+       "section": "시카리베쓰 연어(무지개송어) 요리"
+      }
+     }
     },
     {
      "id": "yamabe-en--salmon-shioyaki",
@@ -1689,7 +2201,24 @@
       "fish"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Salt-grilled Shikaribetsu salmon (medium)",
+     "tr_status": "draft",
+     "section_en": "Shikaribetsu salmon (rainbow trout) dishes",
+     "i18n": {
+      "zh-Hant": {
+       "name": "鹽烤然別鮭魚（中）",
+       "section": "然別鮭魚（虹鱒）料理"
+      },
+      "zh-Hans": {
+       "name": "盐烤然别鲑鱼（中）",
+       "section": "然别鲑鱼（虹鳟）料理"
+      },
+      "ko": {
+       "name": "시카리베쓰 연어 소금구이 (중)",
+       "section": "시카리베쓰 연어(무지개송어) 요리"
+      }
+     }
     },
     {
      "id": "yamabe-en--salmon-karaage",
@@ -1700,7 +2229,24 @@
       "fish"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Fried Shikaribetsu salmon (medium)",
+     "tr_status": "draft",
+     "section_en": "Shikaribetsu salmon (rainbow trout) dishes",
+     "i18n": {
+      "zh-Hant": {
+       "name": "炸然別鮭魚（中）",
+       "section": "然別鮭魚（虹鱒）料理"
+      },
+      "zh-Hans": {
+       "name": "炸然别鲑鱼（中）",
+       "section": "然别鲑鱼（虹鳟）料理"
+      },
+      "ko": {
+       "name": "시카리베쓰 연어 가라아게 (중)",
+       "section": "시카리베쓰 연어(무지개송어) 요리"
+      }
+     }
     },
     {
      "id": "yamabe-en--salmon-fry",
@@ -1711,7 +2257,24 @@
       "fish"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Breaded Shikaribetsu salmon",
+     "tr_status": "draft",
+     "section_en": "Shikaribetsu salmon (rainbow trout) dishes",
+     "i18n": {
+      "zh-Hant": {
+       "name": "酥炸然別鮭魚",
+       "section": "然別鮭魚（虹鱒）料理"
+      },
+      "zh-Hans": {
+       "name": "酥炸然别鲑鱼",
+       "section": "然别鲑鱼（虹鳟）料理"
+      },
+      "ko": {
+       "name": "시카리베쓰 연어 프라이",
+       "section": "시카리베쓰 연어(무지개송어) 요리"
+      }
+     }
     },
     {
      "id": "yamabe-en--onigiri",
@@ -1720,7 +2283,24 @@
      "price_yen": 250,
      "food": [],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Rice balls (bonito / pickled plum)",
+     "tr_status": "draft",
+     "section_en": "Others",
+     "i18n": {
+      "zh-Hant": {
+       "name": "飯糰（柴魚・梅子）",
+       "section": "其他"
+      },
+      "zh-Hans": {
+       "name": "饭团（木鱼花・梅子）",
+       "section": "其他"
+      },
+      "ko": {
+       "name": "오니기리 (가쓰오・매실)",
+       "section": "기타"
+      }
+     }
     },
     {
      "id": "yamabe-en--rice",
@@ -1729,7 +2309,24 @@
      "price_yen": 220,
      "food": [],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Rice",
+     "tr_status": "draft",
+     "section_en": "Others",
+     "i18n": {
+      "zh-Hant": {
+       "name": "白飯",
+       "section": "其他"
+      },
+      "zh-Hans": {
+       "name": "米饭",
+       "section": "其他"
+      },
+      "ko": {
+       "name": "공깃밥",
+       "section": "기타"
+      }
+     }
     },
     {
      "id": "yamabe-en--dashi",
@@ -1738,7 +2335,24 @@
      "price_yen": 170,
      "food": [],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Dashi broth",
+     "tr_status": "draft",
+     "section_en": "Others",
+     "i18n": {
+      "zh-Hant": {
+       "name": "高湯",
+       "section": "其他"
+      },
+      "zh-Hans": {
+       "name": "高汤",
+       "section": "其他"
+      },
+      "ko": {
+       "name": "다시 국물",
+       "section": "기타"
+      }
+     }
     },
     {
      "id": "yamabe-en--fishing",
@@ -1748,7 +2362,28 @@
      "food": [],
      "note": "釣った魚の持ち帰りは やまべ 250円/100g・虹鱒 200円/100g、調理代 250円/100g",
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Fishing pond (rod and bait included, per person)",
+     "tr_status": "draft",
+     "note_en": "Take your catch home: yamabe ¥250/100g, rainbow trout ¥200/100g; cooking ¥250/100g",
+     "section_en": "Fishing pond",
+     "i18n": {
+      "zh-Hant": {
+       "name": "釣魚池（附釣竿・魚餌，每人）",
+       "note": "釣到的魚可帶回：Yamabe鱒 每100g 250日圓・虹鱒 每100g 200日圓，代客料理 每100g 250日圓",
+       "section": "釣魚池"
+      },
+      "zh-Hans": {
+       "name": "钓鱼池（含钓竿・鱼饵，每人）",
+       "note": "钓到的鱼可带走：Yamabe鳟 每100g 250日元・虹鳟 每100g 200日元，代客烹调 每100g 250日元",
+       "section": "钓鱼池"
+      },
+      "ko": {
+       "name": "낚시터 (낚싯대・미끼 포함, 1인)",
+       "note": "잡은 물고기 포장: 야마베 100g당 250엔・무지개송어 100g당 200엔, 조리비 100g당 250엔",
+       "section": "낚시터"
+      }
+     }
     },
     {
      "id": "yamabe-en--fishing-plan",
@@ -1760,7 +2395,28 @@
      ],
      "note": "お一人様2,000円前後（釣った魚の重さで変わります）",
      "price_checked_at": null,
-     "source_url": "https://www.yamabe-en.com/"
+     "source_url": "https://www.yamabe-en.com/",
+     "name_en": "Fishing + meal plan (approx.)",
+     "tr_status": "draft",
+     "note_en": "Around ¥2,000 per person (depends on the weight of your catch)",
+     "section_en": "Fishing pond",
+     "i18n": {
+      "zh-Hant": {
+       "name": "釣魚＋用餐方案（參考）",
+       "note": "每人約2,000日圓（依釣到的魚重量而異）",
+       "section": "釣魚池"
+      },
+      "zh-Hans": {
+       "name": "钓鱼＋用餐方案（参考）",
+       "note": "每人约2,000日元（视钓到的鱼重量而定）",
+       "section": "钓鱼池"
+      },
+      "ko": {
+       "name": "낚시와 식사 플랜 (기준)",
+       "note": "1인 2,000엔 전후 (잡은 물고기 무게에 따라 다름)",
+       "section": "낚시터"
+      }
+     }
     }
    ],
    "tags": [
@@ -1924,7 +2580,20 @@
      "meal": [
       "cafe"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Soft-serve ice cream (low-temperature pasteurized milk)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "霜淇淋（低溫殺菌牛奶）"
+      },
+      "zh-Hans": {
+       "name": "软冰淇淋（低温杀菌牛奶）"
+      },
+      "ko": {
+       "name": "소프트아이스크림 (저온살균 우유)"
+      }
+     }
     },
     {
      "id": "country-home-fukei--pudding",
@@ -1934,7 +2603,20 @@
       "dairy"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Pudding",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "布丁"
+      },
+      "zh-Hans": {
+       "name": "布丁"
+      },
+      "ko": {
+       "name": "푸딩"
+      }
+     }
     },
     {
      "id": "country-home-fukei--burger",
@@ -1946,7 +2628,20 @@
      "meal": [
       "lunch"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Special hamburger",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "特製漢堡"
+      },
+      "zh-Hans": {
+       "name": "特制汉堡"
+      },
+      "ko": {
+       "name": "특제 햄버거"
+      }
+     }
     },
     {
      "id": "country-home-fukei--ham",
@@ -1955,7 +2650,20 @@
       "meat"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Handmade ham and sausages",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "手工火腿・香腸"
+      },
+      "zh-Hans": {
+       "name": "手工火腿・香肠"
+      },
+      "ko": {
+       "name": "수제 햄・소시지"
+      }
+     }
     }
    ],
    "tags": [
@@ -2130,7 +2838,20 @@
      "photo": "photos/mori-no-kitchen-kawai/4-s.jpg",
      "photo_large": "photos/mori-no-kitchen-kawai/4.jpg",
      "photo_w": 640,
-     "photo_h": 427
+     "photo_h": 427,
+     "name_en": "Tokachi beef steak",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "十勝牛排"
+      },
+      "zh-Hans": {
+       "name": "十胜牛排"
+      },
+      "ko": {
+       "name": "도카치 소고기 스테이크"
+      }
+     }
     },
     {
      "id": "mori-no-kitchen-kawai--hamburg",
@@ -2139,7 +2860,20 @@
       "hamburg"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Hamburg steak",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "漢堡排"
+      },
+      "zh-Hans": {
+       "name": "汉堡排"
+      },
+      "ko": {
+       "name": "함박스테이크"
+      }
+     }
     }
    ],
    "tags": [
@@ -2269,7 +3003,20 @@
       "western"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Handmade pizza (Shikaoi mozzarella)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "手工披薩（鹿追產莫札瑞拉起司）"
+      },
+      "zh-Hans": {
+       "name": "手工披萨（鹿追产马苏里拉奶酪）"
+      },
+      "ko": {
+       "name": "수제 피자 (시카오이산 모차렐라)"
+      }
+     }
     }
    ],
    "tags": [
@@ -2576,7 +3323,20 @@
      "photo": "photos/michinoeki-urimaku/5-s.jpg",
      "photo_large": "photos/michinoeki-urimaku/5.jpg",
      "photo_w": 640,
-     "photo_h": 427
+     "photo_h": 427,
+     "name_en": "Soft-serve ice cream",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "霜淇淋"
+      },
+      "zh-Hans": {
+       "name": "软冰淇淋"
+      },
+      "ko": {
+       "name": "소프트아이스크림"
+      }
+     }
     },
     {
      "id": "michinoeki-urimaku--nikujaga-manju",
@@ -2585,7 +3345,20 @@
       "takeout"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Nikujaga bun (meat and potato)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "馬鈴薯燉肉包"
+      },
+      "zh-Hans": {
+       "name": "土豆炖肉包"
+      },
+      "ko": {
+       "name": "니쿠자가 만쥬 (고기감자조림 찐빵)"
+      }
+     }
     }
    ],
    "tags": [
@@ -2872,7 +3645,20 @@
      "photo": "photos/tokachi-shikaoi-soba/4-s.jpg",
      "photo_large": "photos/tokachi-shikaoi-soba/4.jpg",
      "photo_w": 640,
-     "photo_h": 427
+     "photo_h": 427,
+     "name_en": "Soba with burdock tempura",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "牛蒡天婦羅蕎麥麵"
+      },
+      "zh-Hans": {
+       "name": "牛蒡天妇罗荞麦面"
+      },
+      "ko": {
+       "name": "우엉튀김 소바"
+      }
+     }
     },
     {
      "id": "tokachi-shikaoi-soba--nihachi",
@@ -2888,7 +3674,20 @@
      "photo": "photos/tokachi-shikaoi-soba/5-s.jpg",
      "photo_large": "photos/tokachi-shikaoi-soba/5.jpg",
      "photo_w": 750,
-     "photo_h": 500
+     "photo_h": 500,
+     "name_en": "Nihachi soba (80% buckwheat)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "二八蕎麥麵"
+      },
+      "zh-Hans": {
+       "name": "二八荞麦面"
+      },
+      "ko": {
+       "name": "니하치 소바 (메밀 80%)"
+      }
+     }
     }
    ],
    "tags": [
@@ -4697,7 +5496,20 @@
      "photo": "photos/shinki-itten/4-s.jpg",
      "photo_large": "photos/shinki-itten/4.jpg",
      "photo_w": 643,
-     "photo_h": 492
+     "photo_h": 492,
+     "name_en": "Kakiage tempura on rice",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "什錦炸天婦羅丼"
+      },
+      "zh-Hans": {
+       "name": "什锦炸天妇罗盖饭"
+      },
+      "ko": {
+       "name": "가키아게 덮밥"
+      }
+     }
     },
     {
      "id": "shinki-itten--tempura",
@@ -4710,7 +5522,20 @@
      "photo": "photos/shinki-itten/5-s.jpg",
      "photo_large": "photos/shinki-itten/5.jpg",
      "photo_w": 643,
-     "photo_h": 492
+     "photo_h": 492,
+     "name_en": "Tempura",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "天婦羅"
+      },
+      "zh-Hans": {
+       "name": "天妇罗"
+      },
+      "ko": {
+       "name": "덴푸라 (튀김)"
+      }
+     }
     },
     {
      "id": "shinki-itten--butadon",
@@ -4719,7 +5544,20 @@
       "don"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Butadon (grilled pork on rice)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "豬肉丼"
+      },
+      "zh-Hans": {
+       "name": "猪肉盖饭"
+      },
+      "ko": {
+       "name": "부타동 (돼지고기 덮밥)"
+      }
+     }
     },
     {
      "id": "shinki-itten--katsudon",
@@ -4728,7 +5566,20 @@
       "don"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Katsudon (pork cutlet on rice)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "豬排丼"
+      },
+      "zh-Hans": {
+       "name": "猪排盖饭"
+      },
+      "ko": {
+       "name": "가쓰동"
+      }
+     }
     }
    ],
    "tags": [],
@@ -4900,7 +5751,20 @@
      "photo": "photos/hananeko-bakery/6-s.jpg",
      "photo_large": "photos/hananeko-bakery/6.jpg",
      "photo_w": 640,
-     "photo_h": 427
+     "photo_h": 427,
+     "name_en": "Sliced bread, sweet breads, crusty breads (Tokachi wheat)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "吐司・甜麵包・硬式麵包（十勝產小麥）"
+      },
+      "zh-Hans": {
+       "name": "吐司・甜面包・硬式面包（十胜产小麦）"
+      },
+      "ko": {
+       "name": "식빵・단과자빵・하드 계열 빵 (도카치산 밀)"
+      }
+     }
     }
    ],
    "tags": [
@@ -5275,7 +6139,20 @@
       "lunch",
       "dinner"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Seasonal pasta",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "季節義大利麵"
+      },
+      "zh-Hans": {
+       "name": "季节意大利面"
+      },
+      "ko": {
+       "name": "계절 파스타"
+      }
+     }
     },
     {
      "id": "cafe-mahalo--pizza",
@@ -5284,7 +6161,20 @@
       "western"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Pizza",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "披薩"
+      },
+      "zh-Hans": {
+       "name": "披萨"
+      },
+      "ko": {
+       "name": "피자"
+      }
+     }
     },
     {
      "id": "cafe-mahalo--parfait",
@@ -5296,7 +6186,20 @@
      "meal": [
       "cafe"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Monthly parfait",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "每月限定聖代"
+      },
+      "zh-Hans": {
+       "name": "每月限定芭菲"
+      },
+      "ko": {
+       "name": "이달의 파르페"
+      }
+     }
     },
     {
      "id": "cafe-mahalo--bento",
@@ -5306,7 +6209,20 @@
       "meat"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Takeout bento (Shikaoi beef and pork)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "外帶便當（鹿追產牛肉・豬肉）"
+      },
+      "zh-Hans": {
+       "name": "外带便当（鹿追产牛肉・猪肉）"
+      },
+      "ko": {
+       "name": "테이크아웃 도시락 (시카오이산 소고기・돼지고기)"
+      }
+     }
     }
    ],
    "tags": [
@@ -5496,7 +6412,20 @@
       "dairy"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Mozzarella cheese",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "莫札瑞拉起司"
+      },
+      "zh-Hans": {
+       "name": "马苏里拉奶酪"
+      },
+      "ko": {
+       "name": "모차렐라 치즈"
+      }
+     }
     },
     {
      "id": "shikaoi-cheese--cheddar",
@@ -5505,7 +6434,20 @@
       "dairy"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Cheddar cheese",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "切達起司"
+      },
+      "zh-Hans": {
+       "name": "切达奶酪"
+      },
+      "ko": {
+       "name": "체다 치즈"
+      }
+     }
     },
     {
      "id": "shikaoi-cheese--gouda",
@@ -5514,7 +6456,20 @@
       "dairy"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Gouda cheese",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "高達起司"
+      },
+      "zh-Hans": {
+       "name": "高达奶酪"
+      },
+      "ko": {
+       "name": "고다 치즈"
+      }
+     }
     }
    ],
    "tags": [
@@ -5927,7 +6882,20 @@
      "photo": "photos/cafe-enju/3-s.jpg",
      "photo_large": "photos/cafe-enju/3.jpg",
      "photo_w": 640,
-     "photo_h": 427
+     "photo_h": 427,
+     "name_en": "Italian pasta",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "義大利麵"
+      },
+      "zh-Hans": {
+       "name": "意大利面"
+      },
+      "ko": {
+       "name": "이탈리안 파스타"
+      }
+     }
     },
     {
      "id": "cafe-enju--cake-set",
@@ -5940,7 +6908,20 @@
      "meal": [
       "cafe"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Homemade cake set",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "手作蛋糕套餐"
+      },
+      "zh-Hans": {
+       "name": "手工蛋糕套餐"
+      },
+      "ko": {
+       "name": "수제 케이크 세트"
+      }
+     }
     },
     {
      "id": "cafe-enju--lunch-set",
@@ -5952,7 +6933,20 @@
      "meal": [
       "lunch"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Lunch set (with salad and drink)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "午間套餐（附沙拉・飲料）"
+      },
+      "zh-Hans": {
+       "name": "午市套餐（含沙拉・饮料）"
+      },
+      "ko": {
+       "name": "런치 세트 (샐러드・음료 포함)"
+      }
+     }
     }
    ],
    "tags": [
@@ -6600,7 +7594,20 @@
      "photo": "photos/kamokudo/3-s.jpg",
      "photo_large": "photos/kamokudo/3.jpg",
      "photo_w": 640,
-     "photo_h": 427
+     "photo_h": 427,
+     "name_en": "Natural-yeast bread",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "自製酵母麵包"
+      },
+      "zh-Hans": {
+       "name": "自制酵母面包"
+      },
+      "ko": {
+       "name": "자가제 효모빵"
+      }
+     }
     }
    ],
    "tags": [
@@ -7121,7 +8128,20 @@
      "meal": [
       "cafe"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "French toast (maple syrup and soft-serve)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "法式吐司（附楓糖漿・霜淇淋）"
+      },
+      "zh-Hans": {
+       "name": "法式吐司（配枫糖浆・软冰淇淋）"
+      },
+      "ko": {
+       "name": "프렌치토스트 (메이플시럽・소프트아이스크림)"
+      }
+     }
     },
     {
      "id": "cafe-mubanchi--yaki-curry",
@@ -7133,7 +8153,20 @@
      "meal": [
       "lunch"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Original baked curry",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "原創焗烤咖哩"
+      },
+      "zh-Hans": {
+       "name": "原创焗烤咖喱"
+      },
+      "ko": {
+       "name": "오리지널 야키카레 (구운 카레)"
+      }
+     }
     }
    ],
    "tags": [
@@ -7496,7 +8529,28 @@
      ],
      "description": "北あかりのカレーコロッケ、煮物、和え物、野菜など10種類",
      "price_checked_at": null,
-     "source_url": "https://www.countrypapa.com/c/restaurant/"
+     "source_url": "https://www.countrypapa.com/c/restaurant/",
+     "name_en": "Farm set (limited quantity)",
+     "tr_status": "draft",
+     "description_en": "About 10 items incl. Kitaakari potato curry croquette, simmered dishes, dressed vegetables",
+     "section_en": "Recommended",
+     "i18n": {
+      "zh-Hant": {
+       "name": "農園套餐（數量限定）",
+       "description": "北明馬鈴薯咖哩可樂餅、燉菜、涼拌菜、蔬菜等約10種",
+       "section": "推薦"
+      },
+      "zh-Hans": {
+       "name": "农园套餐（数量限定）",
+       "description": "北明土豆咖喱可乐饼、炖菜、凉拌菜、蔬菜等约10种",
+       "section": "推荐"
+      },
+      "ko": {
+       "name": "농원 세트 (수량 한정)",
+       "description": "기타아카리 감자 카레 고로케, 조림, 무침, 채소 등 10종",
+       "section": "추천"
+      }
+     }
     },
     {
      "meal": [
@@ -7511,7 +8565,28 @@
      ],
      "description": "鹿追産のプレミアム卵を使用",
      "price_checked_at": null,
-     "source_url": "https://www.countrypapa.com/c/restaurant/"
+     "source_url": "https://www.countrypapa.com/c/restaurant/",
+     "name_en": "Omurice (omelette rice)",
+     "tr_status": "draft",
+     "description_en": "Made with premium Shikaoi eggs",
+     "section_en": "Recommended",
+     "i18n": {
+      "zh-Hant": {
+       "name": "蛋包飯",
+       "description": "使用鹿追產高級雞蛋",
+       "section": "推薦"
+      },
+      "zh-Hans": {
+       "name": "蛋包饭",
+       "description": "使用鹿追产优质鸡蛋",
+       "section": "推荐"
+      },
+      "ko": {
+       "name": "오므라이스",
+       "description": "시카오이산 프리미엄 달걀 사용",
+       "section": "추천"
+      }
+     }
     },
     {
      "meal": [
@@ -7526,7 +8601,24 @@
       "hamburg"
      ],
      "price_checked_at": null,
-     "source_url": "https://www.countrypapa.com/c/restaurant/"
+     "source_url": "https://www.countrypapa.com/c/restaurant/",
+     "name_en": "Omurice & hamburg steak",
+     "tr_status": "draft",
+     "section_en": "Recommended",
+     "i18n": {
+      "zh-Hant": {
+       "name": "蛋包飯＆漢堡排",
+       "section": "推薦"
+      },
+      "zh-Hans": {
+       "name": "蛋包饭＆汉堡排",
+       "section": "推荐"
+      },
+      "ko": {
+       "name": "오므라이스 & 함박스테이크",
+       "section": "추천"
+      }
+     }
     },
     {
      "meal": [
@@ -7541,7 +8633,28 @@
      ],
      "description": "醤油ベースの甘辛い秘伝のタレ",
      "price_checked_at": null,
-     "source_url": "https://www.countrypapa.com/c/restaurant/"
+     "source_url": "https://www.countrypapa.com/c/restaurant/",
+     "name_en": "Piri-piri chicken",
+     "tr_status": "draft",
+     "description_en": "Secret sweet-and-spicy soy-based sauce",
+     "section_en": "Recommended",
+     "i18n": {
+      "zh-Hant": {
+       "name": "辣味雞（Piripiri Chicken）",
+       "description": "醬油基底的甜辣秘傳醬汁",
+       "section": "推薦"
+      },
+      "zh-Hans": {
+       "name": "辣味鸡（Piripiri Chicken）",
+       "description": "酱油基底的甜辣秘传酱汁",
+       "section": "推荐"
+      },
+      "ko": {
+       "name": "피리피리 치킨",
+       "description": "간장 베이스의 달콤 매콤한 비법 소스",
+       "section": "추천"
+      }
+     }
     },
     {
      "meal": [
@@ -7556,7 +8669,28 @@
      ],
      "description": "牛豚合挽き。付け合わせの野菜も鹿追産",
      "price_checked_at": null,
-     "source_url": "https://www.countrypapa.com/c/restaurant/"
+     "source_url": "https://www.countrypapa.com/c/restaurant/",
+     "name_en": "Cheese hamburg steak",
+     "tr_status": "draft",
+     "description_en": "Beef and pork blend; side vegetables also from Shikaoi",
+     "section_en": "Recommended",
+     "i18n": {
+      "zh-Hant": {
+       "name": "起司漢堡排",
+       "description": "牛豬混合絞肉，配菜蔬菜也產自鹿追",
+       "section": "推薦"
+      },
+      "zh-Hans": {
+       "name": "芝士汉堡排",
+       "description": "牛猪混合肉馅，配菜蔬菜也产自鹿追",
+       "section": "推荐"
+      },
+      "ko": {
+       "name": "치즈 함박스테이크",
+       "description": "소・돼지 혼합 다짐육. 곁들임 채소도 시카오이산",
+       "section": "추천"
+      }
+     }
     },
     {
      "meal": [
@@ -7571,7 +8705,28 @@
      ],
      "description": "醤油とガーリックの和風ソース、大根おろし添え",
      "price_checked_at": null,
-     "source_url": "https://www.countrypapa.com/c/restaurant/"
+     "source_url": "https://www.countrypapa.com/c/restaurant/",
+     "name_en": "Japanese-style hamburg steak",
+     "tr_status": "draft",
+     "description_en": "Soy-garlic sauce with grated daikon",
+     "section_en": "Recommended",
+     "i18n": {
+      "zh-Hant": {
+       "name": "和風漢堡排",
+       "description": "醬油蒜味和風醬汁，附白蘿蔔泥",
+       "section": "推薦"
+      },
+      "zh-Hans": {
+       "name": "和风汉堡排",
+       "description": "酱油蒜香和风酱汁，配白萝卜泥",
+       "section": "推荐"
+      },
+      "ko": {
+       "name": "일본식 함박스테이크",
+       "description": "간장・마늘 일본식 소스, 무즙 곁들임",
+       "section": "추천"
+      }
+     }
     },
     {
      "meal": [
@@ -7586,7 +8741,28 @@
      ],
      "description": "鹿追産の豚ロース使用",
      "price_checked_at": null,
-     "source_url": "https://www.countrypapa.com/c/restaurant/"
+     "source_url": "https://www.countrypapa.com/c/restaurant/",
+     "name_en": "Cheese cutlet",
+     "tr_status": "draft",
+     "description_en": "Shikaoi pork loin",
+     "section_en": "Recommended",
+     "i18n": {
+      "zh-Hant": {
+       "name": "起司炸豬排",
+       "description": "使用鹿追產豬里肌",
+       "section": "推薦"
+      },
+      "zh-Hans": {
+       "name": "芝士炸猪排",
+       "description": "使用鹿追产猪里脊",
+       "section": "推荐"
+      },
+      "ko": {
+       "name": "치즈 커틀릿",
+       "description": "시카오이산 돼지 등심 사용",
+       "section": "추천"
+      }
+     }
     },
     {
      "meal": [
@@ -7600,7 +8776,24 @@
       "western"
      ],
      "price_checked_at": null,
-     "source_url": "https://www.countrypapa.com/c/restaurant/"
+     "source_url": "https://www.countrypapa.com/c/restaurant/",
+     "name_en": "Herb-grilled chicken",
+     "tr_status": "draft",
+     "section_en": "Recommended",
+     "i18n": {
+      "zh-Hant": {
+       "name": "香草烤雞",
+       "section": "推薦"
+      },
+      "zh-Hans": {
+       "name": "香草烤鸡",
+       "section": "推荐"
+      },
+      "ko": {
+       "name": "허브 치킨구이",
+       "section": "추천"
+      }
+     }
     },
     {
      "meal": [
@@ -7615,7 +8808,28 @@
      ],
      "description": "大きなエビが3本",
      "price_checked_at": null,
-     "source_url": "https://www.countrypapa.com/c/restaurant/"
+     "source_url": "https://www.countrypapa.com/c/restaurant/",
+     "name_en": "Fried prawns",
+     "tr_status": "draft",
+     "description_en": "Three large prawns",
+     "section_en": "Recommended",
+     "i18n": {
+      "zh-Hant": {
+       "name": "炸蝦",
+       "description": "3尾大蝦",
+       "section": "推薦"
+      },
+      "zh-Hans": {
+       "name": "炸虾",
+       "description": "3只大虾",
+       "section": "推荐"
+      },
+      "ko": {
+       "name": "새우튀김",
+       "description": "큰 새우 3마리",
+       "section": "추천"
+      }
+     }
     },
     {
      "meal": [
@@ -7631,7 +8845,28 @@
      ],
      "description": "厚切りの鹿追産豚ロース",
      "price_checked_at": null,
-     "source_url": "https://www.countrypapa.com/c/restaurant/"
+     "source_url": "https://www.countrypapa.com/c/restaurant/",
+     "name_en": "Pork steak",
+     "tr_status": "draft",
+     "description_en": "Thick-cut Shikaoi pork loin",
+     "section_en": "Recommended",
+     "i18n": {
+      "zh-Hant": {
+       "name": "豬排（煎）",
+       "description": "厚切鹿追產豬里肌",
+       "section": "推薦"
+      },
+      "zh-Hans": {
+       "name": "猪排（煎）",
+       "description": "厚切鹿追产猪里脊",
+       "section": "推荐"
+      },
+      "ko": {
+       "name": "포크 스테이크",
+       "description": "두툼하게 썬 시카오이산 돼지 등심",
+       "section": "추천"
+      }
+     }
     }
    ],
    "tags": [
@@ -7830,7 +9065,20 @@
      "meal": [
       "lunch"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Homemade lunch",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "手作午餐"
+      },
+      "zh-Hans": {
+       "name": "手工午餐"
+      },
+      "ko": {
+       "name": "수제 런치"
+      }
+     }
     }
    ],
    "tags": [],
@@ -8004,7 +9252,20 @@
      "photo": "photos/yakiniku-maruyoshi/5-s.jpg",
      "photo_large": "photos/yakiniku-maruyoshi/5.jpg",
      "photo_w": 640,
-     "photo_h": 427
+     "photo_h": 427,
+     "name_en": "Beef tongue",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "牛舌"
+      },
+      "zh-Hans": {
+       "name": "牛舌"
+      },
+      "ko": {
+       "name": "우설 (소 혀)"
+      }
+     }
     },
     {
      "id": "yakiniku-maruyoshi--sagari",
@@ -8016,7 +9277,20 @@
      "meal": [
       "dinner"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Sagari (beef skirt)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "橫膈膜（Sagari）"
+      },
+      "zh-Hans": {
+       "name": "横膈膜（Sagari）"
+      },
+      "ko": {
+       "name": "사가리 (안창살)"
+      }
+     }
     },
     {
      "id": "yakiniku-maruyoshi--kalbi",
@@ -8032,7 +9306,20 @@
      "photo": "photos/yakiniku-maruyoshi/4-s.jpg",
      "photo_large": "photos/yakiniku-maruyoshi/4.jpg",
      "photo_w": 640,
-     "photo_h": 427
+     "photo_h": 427,
+     "name_en": "Kalbi (short rib)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "牛五花（Kalbi）"
+      },
+      "zh-Hans": {
+       "name": "牛五花（Kalbi）"
+      },
+      "ko": {
+       "name": "갈비"
+      }
+     }
     },
     {
      "id": "yakiniku-maruyoshi--mino",
@@ -8044,7 +9331,20 @@
      "meal": [
       "dinner"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Mino (beef tripe)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "牛肚（Mino）"
+      },
+      "zh-Hans": {
+       "name": "牛肚（Mino）"
+      },
+      "ko": {
+       "name": "미노 (양)"
+      }
+     }
     }
    ],
    "tags": [],
@@ -8470,7 +9770,20 @@
      "photo": "photos/izakaya-shinmachi/4-s.jpg",
      "photo_large": "photos/izakaya-shinmachi/4.jpg",
      "photo_w": 640,
-     "photo_h": 425
+     "photo_h": 425,
+     "name_en": "Thick rolled omelette",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "厚煎玉子燒"
+      },
+      "zh-Hans": {
+       "name": "厚煎玉子烧"
+      },
+      "ko": {
+       "name": "두툼한 달걀말이"
+      }
+     }
     },
     {
      "id": "izakaya-shinmachi--okonomiyaki",
@@ -8486,7 +9799,20 @@
      "photo": "photos/izakaya-shinmachi/3-s.jpg",
      "photo_large": "photos/izakaya-shinmachi/3.jpg",
      "photo_w": 640,
-     "photo_h": 425
+     "photo_h": 425,
+     "name_en": "Okonomiyaki (savory pancake)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "大阪燒"
+      },
+      "zh-Hans": {
+       "name": "大阪烧"
+      },
+      "ko": {
+       "name": "오코노미야키"
+      }
+     }
     },
     {
      "id": "izakaya-shinmachi--butakushi",
@@ -8503,7 +9829,20 @@
      "photo": "photos/izakaya-shinmachi/2-s.jpg",
      "photo_large": "photos/izakaya-shinmachi/2.jpg",
      "photo_w": 640,
-     "photo_h": 425
+     "photo_h": 425,
+     "name_en": "Pork skewers",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "豬肉串"
+      },
+      "zh-Hans": {
+       "name": "猪肉串"
+      },
+      "ko": {
+       "name": "돼지고기 꼬치"
+      }
+     }
     },
     {
      "id": "izakaya-shinmachi--gyoza",
@@ -8515,7 +9854,20 @@
      "meal": [
       "dinner"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Gyoza dumplings",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "煎餃"
+      },
+      "zh-Hans": {
+       "name": "煎饺"
+      },
+      "ko": {
+       "name": "교자 (만두)"
+      }
+     }
     }
    ],
    "tags": [],
@@ -8768,7 +10120,20 @@
      "photo": "photos/soba-kato/4-s.jpg",
      "photo_large": "photos/soba-kato/4.jpg",
      "photo_w": 1280,
-     "photo_h": 852
+     "photo_h": 852,
+     "name_en": "Botan buckwheat soba (handmade, “soto-nihachi”)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "牡丹蕎麥麵（外二八・手打）"
+      },
+      "zh-Hans": {
+       "name": "牡丹荞麦面（外二八・手打）"
+      },
+      "ko": {
+       "name": "보탄 소바 (소토니하치・수타)"
+      }
+     }
     }
    ],
    "tags": [
@@ -8946,7 +10311,20 @@
      "photo": "photos/bouzuyama/6-s.jpg",
      "photo_large": "photos/bouzuyama/6.jpg",
      "photo_w": 488,
-     "photo_h": 328
+     "photo_h": 328,
+     "name_en": "Pork belly ramen",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "豬五花拉麵"
+      },
+      "zh-Hans": {
+       "name": "猪五花拉面"
+      },
+      "ko": {
+       "name": "삼겹살 라멘"
+      }
+     }
     },
     {
      "id": "bouzuyama--butadon",
@@ -8958,7 +10336,20 @@
      "meal": [
       "lunch"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Butadon (Hokkaido pork on rice)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "豬肉丼（北海道產豬肉）"
+      },
+      "zh-Hans": {
+       "name": "猪肉盖饭（北海道产猪肉）"
+      },
+      "ko": {
+       "name": "부타동 (홋카이도산 돼지고기)"
+      }
+     }
     }
    ],
    "tags": [],
@@ -9129,7 +10520,20 @@
      "photo": "photos/hareruya/6-s.jpg",
      "photo_large": "photos/hareruya/6.jpg",
      "photo_w": 488,
-     "photo_h": 328
+     "photo_h": 328,
+     "name_en": "Cheesecake",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "起司蛋糕"
+      },
+      "zh-Hans": {
+       "name": "芝士蛋糕"
+      },
+      "ko": {
+       "name": "치즈케이크"
+      }
+     }
     },
     {
      "id": "hareruya--pudding",
@@ -9141,7 +10545,20 @@
      "meal": [
       "cafe"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Pudding (eggs from a local poultry farm)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "布丁（在地養雞場雞蛋）"
+      },
+      "zh-Hans": {
+       "name": "布丁（本地养鸡场鸡蛋）"
+      },
+      "ko": {
+       "name": "푸딩 (지역 양계장 달걀)"
+      }
+     }
     },
     {
      "id": "hareruya--bread",
@@ -9150,7 +10567,20 @@
       "bread"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Homemade bread",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "手作麵包"
+      },
+      "zh-Hans": {
+       "name": "手工面包"
+      },
+      "ko": {
+       "name": "수제 빵"
+      }
+     }
     },
     {
      "id": "hareruya--pizza",
@@ -9159,7 +10589,20 @@
       "western"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Pizza",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "披薩"
+      },
+      "zh-Hans": {
+       "name": "披萨"
+      },
+      "ko": {
+       "name": "피자"
+      }
+     }
     },
     {
      "id": "hareruya--hotdog",
@@ -9168,7 +10611,20 @@
       "western"
      ],
      "price_yen": null,
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Hot dog",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "熱狗"
+      },
+      "zh-Hans": {
+       "name": "热狗"
+      },
+      "ko": {
+       "name": "핫도그"
+      }
+     }
     }
    ],
    "tags": [],
@@ -9321,7 +10777,20 @@
      "meal": [
       "dinner"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Fried chicken (karaage)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "日式炸雞"
+      },
+      "zh-Hans": {
+       "name": "日式炸鸡"
+      },
+      "ko": {
+       "name": "닭 가라아게"
+      }
+     }
     },
     {
      "id": "kuma-sakaba--gyopao",
@@ -9333,7 +10802,20 @@
      "meal": [
       "dinner"
      ],
-     "price_checked_at": null
+     "price_checked_at": null,
+     "name_en": "Gyopao (gyoza-style steamed bun)",
+     "tr_status": "draft",
+     "i18n": {
+      "zh-Hant": {
+       "name": "餃包（Gyopao）"
+      },
+      "zh-Hans": {
+       "name": "饺包（Gyopao）"
+      },
+      "ko": {
+       "name": "교파오 (교자 찐빵)"
+      }
+     }
     }
    ],
    "tags": [],
