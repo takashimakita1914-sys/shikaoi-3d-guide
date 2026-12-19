@@ -18,8 +18,8 @@ export function Signage({ onStart }: { onStart(target: string | null): void }) {
         body: `${g.provider_name}${g.amount_yen != null ? `・寄附額 ${g.amount_yen.toLocaleString()}円` : ''}`,
         target: `#/furusato?gift=${g.id}`, qr_url: g.links[0]?.url ?? null, seconds: 12, weight: 0.6, priority: 0,
         visual: 'image', image_url: g.media.find((m) => m.rights === 'approved' || m.rights === 'licensed_open')?.url ?? null, publication_status: 'published',
-        gift_amount: g.amount_yen,
-      } as SignageItem & { gift_amount: number | null }));
+        gift_amount: g.amount_yen, credit: g.media[0]?.credit,
+      } as SignageItem & { gift_amount: number | null; credit?: string }));
     return buildPlaylist([...app.bundle.signage, ...gifts], app.bundle.kiosk.signage_mix, app.now, { online: app.online, alerts: app.bundle.alerts });
   }, [app.bundle, app.online]);
   const [i, setI] = useState(0);
@@ -55,7 +55,7 @@ export function Signage({ onStart }: { onStart(target: string | null): void }) {
       </div>
       {item && (
         <div key={item.id + i} className={`slide slide-${item.kind}`}>
-          {image && <div className="slide-photo"><img src={image} alt="" draggable={false} /><span className="photo-credit">{isGift ? '写真：鹿追町観光協会（事業者紹介写真）' : '写真：鹿追町観光協会'}</span></div>}
+          {image && <div className="slide-photo"><img src={image} alt="" draggable={false} /><span className="photo-credit">{isGift ? (item as { credit?: string }).credit ?? '' : '写真：鹿追町観光協会'}</span></div>}
           <span className="slide-kind">{app.T[({ furusato: 'kindFurusato', tourism: 'kindTourism', gourmet: 'kindGourmet', event: 'kindEvent', alert: 'kindAlert' } as const)[item.kind]]}{item.id.startsWith('gift-') ? `｜${app.T.recommendedGifts}` : ''}</span>
           <h2 className="slide-title">{title}</h2>
           <p className="slide-body">{body}</p>

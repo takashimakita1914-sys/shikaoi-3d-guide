@@ -161,7 +161,7 @@ export interface ReturnGift {
   id: string;
   ref_no?: string;           // 町の整理番号（例：SKB002）
   name: string;
-  category?: 'meat' | 'dairy' | 'sweets' | 'experience' | 'other';
+  category?: 'meat' | 'dairy' | 'sweets' | 'vegetable' | 'experience' | 'other';
   featured?: boolean;        // おすすめとして表示
   provider_place_id: string | null;
   provider_name: string;

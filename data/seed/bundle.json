@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T06:30:25.543Z",
+ "generated_at": "2026-12-19T07:10:52.230Z",
  "data_version": 1,
  "places": [
   {
@@ -10508,288 +10508,523 @@
  ],
  "gifts": [
   {
-   "id": "skb002",
-   "ref_no": "SKB002",
-   "name": "牧場手づくりセット「サーラ」",
-   "provider_place_id": "country-home-fukei",
-   "provider_name": "カントリーホーム風景",
-   "category": "dairy",
-   "description": "",
-   "amount_yen": 15300,
+   "id": "beef-loin-steak",
+   "name": "とかち鹿追牛 ロースステーキ 225g×2",
+   "provider_place_id": null,
+   "provider_name": "JA鹿追町（とかち鹿追牛）",
+   "category": "meat",
+   "description": "赤身の旨みと脂のコクを、シンプルなステーキで。",
+   "amount_yen": null,
    "contents": null,
    "accepting": true,
    "featured": true,
-   "supervision": "pending",
+   "supervision": "approved",
    "links": [
     {
-     "portal": "choice",
-     "url": "https://www.furusato-tax.jp/product/detail/01634/5474018"
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/tokachi-shikaoi-beef/"
     }
    ],
    "media": [
     {
-     "id": "skb002--provider",
-     "url": "photos/country-home-fukei/2.jpg",
-     "thumb": "photos/country-home-fukei/2-s.jpg",
-     "alt": "カントリーホーム風景の写真",
-     "credit": "写真：鹿追町観光協会（事業者紹介写真）",
+     "id": "beef-loin-steak--photo",
+     "url": "gift-photos/beef-loin-steak.jpg",
+     "thumb": "gift-photos/beef-loin-steak-s.jpg",
+     "alt": "とかち鹿追牛 ロースステーキ 225g×2",
+     "credit": "写真：鹿追町ふるさと納税サイト",
      "rights": "approved",
-     "w": 1600,
-     "h": 500
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/S__45219884.jpg",
+     "w": 1590,
+     "h": 989
     }
    ],
    "source": {
-    "id": "gift-sheet",
-    "url": null,
-    "publisher": "鹿追町 返礼品・様式2-2 管理",
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/tokachi-shikaoi-beef/",
+    "publisher": "鹿追町ふるさと納税サイト",
     "retrieved_at": "2026-12-19"
    },
-   "publication_status": "draft"
+   "publication_status": "published"
   },
   {
-   "id": "skb147",
-   "ref_no": "SKB147",
-   "name": "プレーン 草原のヨーグルト でーでーぽっぽ 1kg ×2",
-   "provider_place_id": "country-home-fukei",
-   "provider_name": "カントリーホーム風景",
-   "category": "dairy",
-   "description": "",
-   "amount_yen": 12600,
+   "id": "beef-hamburg",
+   "name": "鹿追牛ハンバーグ 200g×6",
+   "provider_place_id": null,
+   "provider_name": "JA鹿追町（とかち鹿追牛）",
+   "category": "meat",
+   "description": "鹿追産牛肉を100％使用。",
+   "amount_yen": null,
    "contents": null,
    "accepting": true,
    "featured": true,
-   "supervision": "pending",
+   "supervision": "approved",
    "links": [
     {
-     "portal": "choice",
-     "url": "https://www.furusato-tax.jp/product/detail/01634/6991840"
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/tokachi-shikaoi-beef/"
     }
    ],
    "media": [
     {
-     "id": "skb147--provider",
-     "url": "photos/country-home-fukei/2.jpg",
-     "thumb": "photos/country-home-fukei/2-s.jpg",
-     "alt": "カントリーホーム風景の写真",
-     "credit": "写真：鹿追町観光協会（事業者紹介写真）",
+     "id": "beef-hamburg--photo",
+     "url": "gift-photos/beef-hamburg.jpg",
+     "thumb": "gift-photos/beef-hamburg-s.jpg",
+     "alt": "鹿追牛ハンバーグ 200g×6",
+     "credit": "写真：鹿追町ふるさと納税サイト",
      "rights": "approved",
-     "w": 1600,
-     "h": 500
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/SKA007_3.jpg",
+     "w": 520,
+     "h": 323
     }
    ],
    "source": {
-    "id": "gift-sheet",
-    "url": null,
-    "publisher": "鹿追町 返礼品・様式2-2 管理",
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/tokachi-shikaoi-beef/",
+    "publisher": "鹿追町ふるさと納税サイト",
     "retrieved_at": "2026-12-19"
    },
-   "publication_status": "draft"
+   "publication_status": "published"
   },
   {
-   "id": "skd002",
-   "ref_no": "SKD002",
-   "name": "十勝の5種ソーセージ・ハムセット",
+   "id": "pork-butadon",
+   "name": "とかち鹿追豚豚丼 Dセット",
+   "provider_place_id": null,
+   "provider_name": "JA鹿追町（とかち鹿追豚）",
+   "category": "meat",
+   "description": "ロース、肩ロース、バラ、モモ、ウデのうち4種類を各400g、合計1.6kg。",
+   "amount_yen": null,
+   "contents": null,
+   "accepting": true,
+   "featured": true,
+   "supervision": "approved",
+   "links": [
+    {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/shikaoi_pork/"
+    }
+   ],
+   "media": [
+    {
+     "id": "pork-butadon--photo",
+     "url": "gift-photos/pork-butadon.jpg",
+     "thumb": "gift-photos/pork-butadon-s.jpg",
+     "alt": "とかち鹿追豚豚丼 Dセット",
+     "credit": "写真：鹿追町ふるさと納税サイト",
+     "rights": "approved",
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/SKA009_2.jpg",
+     "w": 520,
+     "h": 323
+    }
+   ],
+   "source": {
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/shikaoi_pork/",
+    "publisher": "鹿追町ふるさと納税サイト",
+    "retrieved_at": "2026-12-19"
+   },
+   "publication_status": "published"
+  },
+  {
+   "id": "kurobuta-hamburg-raclette",
+   "name": "黒豚無添加ハンバーグ＆十勝産ラクレットチーズ",
+   "provider_place_id": "yukiakari-kurobuta",
+   "provider_name": "雪あかり（十勝放牧黒豚）",
+   "category": "meat",
+   "description": "十勝放牧黒豚のハンバーグに、十勝産ラクレットチーズを合わせて楽しむ一品。",
+   "amount_yen": null,
+   "contents": null,
+   "accepting": true,
+   "featured": true,
+   "supervision": "approved",
+   "links": [
+    {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/tokachi_grazing_pork/"
+    }
+   ],
+   "media": [
+    {
+     "id": "kurobuta-hamburg-raclette--photo",
+     "url": "gift-photos/kurobuta-hamburg-raclette.jpg",
+     "thumb": "gift-photos/kurobuta-hamburg-raclette-s.jpg",
+     "alt": "黒豚無添加ハンバーグ＆十勝産ラクレットチーズ",
+     "credit": "写真：鹿追町ふるさと納税サイト",
+     "rights": "approved",
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/黒豚無添加ハンバーグ＆十勝産ラクレットチーズ-14.jpg",
+     "w": 2400,
+     "h": 1600
+    }
+   ],
+   "source": {
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/tokachi_grazing_pork/",
+    "publisher": "鹿追町ふるさと納税サイト",
+    "retrieved_at": "2026-12-19"
+   },
+   "publication_status": "published"
+  },
+  {
+   "id": "sausage-3",
+   "name": "十勝の3種ソーセージセット",
    "provider_place_id": "shikaoi-sausage-factory",
    "provider_name": "鹿追ソーセージファクトリー",
    "category": "meat",
-   "description": "",
-   "amount_yen": 17300,
+   "description": "しっかりとした歯ごたえと肉の旨みを楽しむ「ポーク」、行者にんにくの自然な甘みと独特の香りが広がる「行者にんにく」、十勝産マッシュルームの豊かな風味とぷりぷりし…",
+   "amount_yen": null,
    "contents": null,
    "accepting": true,
    "featured": true,
-   "supervision": "pending",
+   "supervision": "approved",
    "links": [
     {
-     "portal": "choice",
-     "url": "https://www.furusato-tax.jp/product/detail/01634/4666389"
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/shikaoi-sausage-factory/"
     }
    ],
    "media": [
     {
-     "id": "skd002--provider",
-     "url": "photos/shikaoi-sausage-factory/1.jpg",
-     "thumb": "photos/shikaoi-sausage-factory/1-s.jpg",
-     "alt": "鹿追ソーセージファクトリーの写真",
-     "credit": "写真：鹿追町観光協会（事業者紹介写真）",
+     "id": "sausage-3--photo",
+     "url": "gift-photos/sausage-3.jpg",
+     "thumb": "gift-photos/sausage-3-s.jpg",
+     "alt": "十勝の3種ソーセージセット",
+     "credit": "写真：鹿追町ふるさと納税サイト",
      "rights": "approved",
-     "w": 1600,
-     "h": 500
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/SKD001_1.webp",
+     "w": 480,
+     "h": 480
     }
    ],
    "source": {
-    "id": "gift-sheet",
-    "url": null,
-    "publisher": "鹿追町 返礼品・様式2-2 管理",
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/shikaoi-sausage-factory/",
+    "publisher": "鹿追町ふるさと納税サイト",
     "retrieved_at": "2026-12-19"
    },
-   "publication_status": "draft"
+   "publication_status": "published"
   },
   {
-   "id": "skf001",
-   "ref_no": "SKF001",
+   "id": "hayakawa-trio-b",
    "name": "「はやかわ」のトリオでジンギスカンB",
    "provider_place_id": "hayakawa",
    "provider_name": "ファミリーレストランはやかわ",
    "category": "meat",
-   "description": "",
-   "amount_yen": 18200,
+   "description": "エゾ鹿・北海道産豚・ラムの3種類を食べ比べられるスタンダードセット。",
+   "amount_yen": null,
    "contents": null,
    "accepting": true,
    "featured": true,
-   "supervision": "pending",
+   "supervision": "approved",
    "links": [
     {
-     "portal": "choice",
-     "url": "https://www.furusato-tax.jp/product/detail/01634/339218"
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/family_restaurant_hayakawa/"
     }
    ],
    "media": [
     {
-     "id": "skf001--provider",
-     "url": "photos/hayakawa/1.jpg",
-     "thumb": "photos/hayakawa/1-s.jpg",
-     "alt": "ファミリーレストランはやかわの写真",
-     "credit": "写真：鹿追町観光協会（事業者紹介写真）",
+     "id": "hayakawa-trio-b--photo",
+     "url": "gift-photos/hayakawa-trio-b.jpg",
+     "thumb": "gift-photos/hayakawa-trio-b-s.jpg",
+     "alt": "「はやかわ」のトリオでジンギスカンB",
+     "credit": "写真：鹿追町ふるさと納税サイト",
      "rights": "approved",
-     "w": 640,
-     "h": 427
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/SKF001_3.jpg",
+     "w": 520,
+     "h": 323
     }
    ],
    "source": {
-    "id": "gift-sheet",
-    "url": null,
-    "publisher": "鹿追町 返礼品・様式2-2 管理",
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/family_restaurant_hayakawa/",
+    "publisher": "鹿追町ふるさと納税サイト",
     "retrieved_at": "2026-12-19"
    },
-   "publication_status": "draft"
+   "publication_status": "published"
   },
   {
-   "id": "skn002",
-   "ref_no": "SKN002",
-   "name": "鹿追産 自然放牧黒豚ジンギスカンセット",
-   "provider_place_id": "yukiakari-kurobuta",
-   "provider_name": "雪あかり",
+   "id": "gyutan-500",
+   "name": "牛タン 500g",
+   "provider_place_id": null,
+   "provider_name": "肉の大雪",
    "category": "meat",
-   "description": "",
-   "amount_yen": 17400,
+   "description": "少人数の食卓や、まずは一度試してみたい方に選びやすい500g。",
+   "amount_yen": null,
    "contents": null,
    "accepting": true,
    "featured": true,
-   "supervision": "pending",
+   "supervision": "approved",
    "links": [
     {
-     "portal": "choice",
-     "url": "https://www.furusato-tax.jp/product/detail/01634/5283935"
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/nikunotaisetsu/"
     }
    ],
    "media": [
     {
-     "id": "skn002--provider",
-     "url": "photos/yukiakari-kurobuta/1.jpg",
-     "thumb": "photos/yukiakari-kurobuta/1-s.jpg",
-     "alt": "雪あかりの写真",
-     "credit": "写真：鹿追町観光協会（事業者紹介写真）",
+     "id": "gyutan-500--photo",
+     "url": "gift-photos/gyutan-500.jpg",
+     "thumb": "gift-photos/gyutan-500-s.jpg",
+     "alt": "牛タン 500g",
+     "credit": "写真：鹿追町ふるさと納税サイト",
      "rights": "approved",
-     "w": 1600,
-     "h": 500
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/写真-2026-08-02-14-47-38.png",
+     "w": 1254,
+     "h": 1254
     }
    ],
    "source": {
-    "id": "gift-sheet",
-    "url": null,
-    "publisher": "鹿追町 返礼品・様式2-2 管理",
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/nikunotaisetsu/",
+    "publisher": "鹿追町ふるさと納税サイト",
     "retrieved_at": "2026-12-19"
    },
-   "publication_status": "draft"
+   "publication_status": "published"
   },
   {
-   "id": "skm008",
-   "ref_no": "SKM008",
-   "name": "十勝ジャージーカタラーナ＆カッサータ",
-   "provider_place_id": null,
-   "provider_name": "十勝髙田牧場",
-   "category": "sweets",
-   "description": "",
-   "amount_yen": 17300,
-   "contents": null,
-   "accepting": true,
-   "featured": true,
-   "supervision": "pending",
-   "links": [
-    {
-     "portal": "choice",
-     "url": "https://www.furusato-tax.jp/product/detail/01634/5620351"
-    }
-   ],
-   "media": [],
-   "source": {
-    "id": "gift-sheet",
-    "url": null,
-    "publisher": "鹿追町 返礼品・様式2-2 管理",
-    "retrieved_at": "2026-12-19"
-   },
-   "publication_status": "draft"
-  },
-  {
-   "id": "ska007",
-   "ref_no": "SKA007",
-   "name": "とかち鹿追牛ハンバーグセット 200g×6個",
-   "provider_place_id": null,
-   "provider_name": "鹿追町農業協同組合",
-   "category": "meat",
-   "description": "",
-   "amount_yen": 20700,
-   "contents": null,
-   "accepting": true,
-   "featured": true,
-   "supervision": "pending",
-   "links": [
-    {
-     "portal": "choice",
-     "url": "https://www.furusato-tax.jp/product/detail/01634/339201"
-    }
-   ],
-   "media": [],
-   "source": {
-    "id": "gift-sheet",
-    "url": null,
-    "publisher": "鹿追町 返礼品・様式2-2 管理",
-    "retrieved_at": "2026-12-19"
-   },
-   "publication_status": "draft"
-  },
-  {
-   "id": "ska022",
-   "ref_no": "SKA022",
-   "name": "鹿追よつ葉バター＆チーズAセット",
-   "provider_place_id": null,
-   "provider_name": "鹿追町農業協同組合",
+   "id": "fukei-yogurt-plain",
+   "name": "プレーン 草原のヨーグルト でーでーぽっぽ",
+   "provider_place_id": "country-home-fukei",
+   "provider_name": "カントリーホーム風景",
    "category": "dairy",
    "description": "",
-   "amount_yen": 14500,
+   "amount_yen": 12800,
    "contents": null,
    "accepting": true,
    "featured": true,
-   "supervision": "pending",
+   "supervision": "approved",
    "links": [
     {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/country-home-fukei/"
+    },
+    {
      "portal": "choice",
-     "url": "https://www.furusato-tax.jp/product/detail/01634/6321088"
+     "url": "https://www.furusato-tax.jp/product/detail/01634/6991873"
     }
    ],
-   "media": [],
+   "media": [
+    {
+     "id": "fukei-yogurt-plain--photo",
+     "url": "gift-photos/fukei-yogurt-plain.jpg",
+     "thumb": "gift-photos/fukei-yogurt-plain-s.jpg",
+     "alt": "プレーン 草原のヨーグルト でーでーぽっぽ",
+     "credit": "写真：鹿追町ふるさと納税サイト",
+     "rights": "approved",
+     "source_url": "https://shikaoi-furusato.jp/gift-photos/e3fb3f358d28882d-43663ce662.webp",
+     "w": 640,
+     "h": 640
+    }
+   ],
    "source": {
-    "id": "gift-sheet",
-    "url": null,
-    "publisher": "鹿追町 返礼品・様式2-2 管理",
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/country-home-fukei/",
+    "publisher": "鹿追町ふるさと納税サイト",
     "retrieved_at": "2026-12-19"
    },
-   "publication_status": "draft"
+   "publication_status": "published"
   },
   {
-   "id": "ski001",
-   "ref_no": "SKI001",
-   "name": "とかち産ライ麦全粒粉ブレンド・パンドカンパーニュセット",
+   "id": "fukei-milk",
+   "name": "風景の牛乳",
+   "provider_place_id": "country-home-fukei",
+   "provider_name": "カントリーホーム風景",
+   "category": "dairy",
+   "description": "",
+   "amount_yen": 17900,
+   "contents": null,
+   "accepting": true,
+   "featured": true,
+   "supervision": "approved",
+   "links": [
+    {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/country-home-fukei/"
+    },
+    {
+     "portal": "choice",
+     "url": "https://www.furusato-tax.jp/product/detail/01634/7003790"
+    }
+   ],
+   "media": [
+    {
+     "id": "fukei-milk--photo",
+     "url": "gift-photos/fukei-milk.jpg",
+     "thumb": "gift-photos/fukei-milk-s.jpg",
+     "alt": "風景の牛乳",
+     "credit": "写真：鹿追町ふるさと納税サイト",
+     "rights": "approved",
+     "source_url": "https://shikaoi-furusato.jp/gift-photos/c650d9bb38cbd24c-5c7139a397.webp",
+     "w": 640,
+     "h": 640
+    }
+   ],
+   "source": {
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/country-home-fukei/",
+    "publisher": "鹿追町ふるさと納税サイト",
+    "retrieved_at": "2026-12-19"
+   },
+   "publication_status": "published"
+  },
+  {
+   "id": "cheese-sausage",
+   "name": "チーズ・ソーセージセット",
+   "provider_place_id": "shikaoi-cheese",
+   "provider_name": "鹿追チーズ工房",
+   "category": "dairy",
+   "description": "鹿追チェダー、柚子こしょう、青のり、ペッパーなど個性豊かなチーズとソーセージを詰め合わせた、食べ比べを楽しめるセットです。",
+   "amount_yen": null,
+   "contents": null,
+   "accepting": true,
+   "featured": true,
+   "supervision": "approved",
+   "links": [
+    {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/shikaoi_cheese_factory/"
+    }
+   ],
+   "media": [
+    {
+     "id": "cheese-sausage--photo",
+     "url": "gift-photos/cheese-sausage.jpg",
+     "thumb": "gift-photos/cheese-sausage-s.jpg",
+     "alt": "チーズ・ソーセージセット",
+     "credit": "写真：鹿追町ふるさと納税サイト",
+     "rights": "approved",
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/チーズ・ソーセージギフト-04.jpg",
+     "w": 2400,
+     "h": 1600
+    }
+   ],
+   "source": {
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/shikaoi_cheese_factory/",
+    "publisher": "鹿追町ふるさと納税サイト",
+    "retrieved_at": "2026-12-19"
+   },
+   "publication_status": "published"
+  },
+  {
+   "id": "yotsuba-butter-cheese-a",
+   "name": "鹿追よつ葉バター＆チーズAセット",
+   "provider_place_id": null,
+   "provider_name": "JA鹿追町・よつ葉乳業",
+   "category": "dairy",
+   "description": "バター、チーズペースト、料理に使いやすい3種のチーズ、おつまみチーズまで。",
+   "amount_yen": null,
+   "contents": null,
+   "accepting": true,
+   "featured": true,
+   "supervision": "approved",
+   "links": [
+    {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/yotsuba/"
+    }
+   ],
+   "media": [
+    {
+     "id": "yotsuba-butter-cheese-a--photo",
+     "url": "gift-photos/yotsuba-butter-cheese-a.jpg",
+     "thumb": "gift-photos/yotsuba-butter-cheese-a-s.jpg",
+     "alt": "鹿追よつ葉バター＆チーズAセット",
+     "credit": "写真：鹿追町ふるさと納税サイト",
+     "rights": "approved",
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/ChatGPT-Image-2026年8月10日-16_44_35.png",
+     "w": 1254,
+     "h": 1254
+    }
+   ],
+   "source": {
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/yotsuba/",
+    "publisher": "鹿追町ふるさと納税サイト",
+    "retrieved_at": "2026-12-19"
+   },
+   "publication_status": "published"
+  },
+  {
+   "id": "takada-jersey-milk",
+   "name": "ジャージー牛乳",
+   "provider_place_id": null,
+   "provider_name": "十勝髙田牧場",
+   "category": "dairy",
+   "description": "朝食やくつろぎの時間におすすめです。",
+   "amount_yen": null,
+   "contents": null,
+   "accepting": true,
+   "featured": true,
+   "supervision": "approved",
+   "links": [
+    {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/tokachi_takada_farm/"
+    }
+   ],
+   "media": [
+    {
+     "id": "takada-jersey-milk--photo",
+     "url": "gift-photos/takada-jersey-milk.jpg",
+     "thumb": "gift-photos/takada-jersey-milk-s.jpg",
+     "alt": "ジャージー牛乳",
+     "credit": "写真：鹿追町ふるさと納税サイト",
+     "rights": "approved",
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/07/IMG_8926.webp",
+     "w": 1000,
+     "h": 616
+    }
+   ],
+   "source": {
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/tokachi_takada_farm/",
+    "publisher": "鹿追町ふるさと納税サイト",
+    "retrieved_at": "2026-12-19"
+   },
+   "publication_status": "published"
+  },
+  {
+   "id": "tiramisu",
+   "name": "牧場のとろふわ贅沢ティラミス",
+   "provider_place_id": null,
+   "provider_name": "菅原牧場 Latte e cucina",
+   "category": "sweets",
+   "description": "110g×4個セット。",
+   "amount_yen": null,
+   "contents": null,
+   "accepting": true,
+   "featured": true,
+   "supervision": "approved",
+   "links": [
+    {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/latte-e-cucina/"
+    }
+   ],
+   "media": [
+    {
+     "id": "tiramisu--photo",
+     "url": "gift-photos/tiramisu.jpg",
+     "thumb": "gift-photos/tiramisu-s.jpg",
+     "alt": "牧場のとろふわ贅沢ティラミス",
+     "credit": "写真：鹿追町ふるさと納税サイト",
+     "rights": "approved",
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/image6.jpeg",
+     "w": 1568,
+     "h": 1046
+    }
+   ],
+   "source": {
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/latte-e-cucina/",
+    "publisher": "鹿追町ふるさと納税サイト",
+    "retrieved_at": "2026-12-19"
+   },
+   "publication_status": "published"
+  },
+  {
+   "id": "kamokudo-fusuma-campagne",
+   "name": "とかち産有機「焙煎ふすま」のカンパーニュ",
    "provider_place_id": "kamokudo",
    "provider_name": "自家製酵母パン カモク堂",
    "category": "sweets",
@@ -10798,71 +11033,193 @@
    "contents": null,
    "accepting": true,
    "featured": true,
-   "supervision": "pending",
+   "supervision": "approved",
    "links": [
     {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/kamokudo/"
+    },
+    {
      "portal": "choice",
-     "url": "https://www.furusato-tax.jp/product/detail/01634/339229"
+     "url": "https://www.furusato-tax.jp/product/detail/01634/4802793"
     }
    ],
    "media": [
     {
-     "id": "ski001--provider",
-     "url": "photos/kamokudo/3.jpg",
-     "thumb": "photos/kamokudo/3-s.jpg",
-     "alt": "自家製酵母パン カモク堂の写真",
-     "credit": "写真：鹿追町観光協会（事業者紹介写真）",
+     "id": "kamokudo-fusuma-campagne--photo",
+     "url": "gift-photos/kamokudo-fusuma-campagne.jpg",
+     "thumb": "gift-photos/kamokudo-fusuma-campagne-s.jpg",
+     "alt": "とかち産有機「焙煎ふすま」のカンパーニュ",
+     "credit": "写真：鹿追町ふるさと納税サイト",
      "rights": "approved",
-     "w": 640,
-     "h": 427
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/1216_焙煎ふすまカンパーニュ大きさ（全体）.jpg",
+     "w": 456,
+     "h": 305
     }
    ],
    "source": {
-    "id": "gift-sheet",
-    "url": null,
-    "publisher": "鹿追町 返礼品・様式2-2 管理",
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/kamokudo/",
+    "publisher": "鹿追町ふるさと納税サイト",
     "retrieved_at": "2026-12-19"
    },
-   "publication_status": "draft"
+   "publication_status": "published"
   },
   {
-   "id": "skj001",
-   "ref_no": "SKJ001",
-   "name": "グレートフィッシング然別湖遊漁券（１名）",
-   "provider_place_id": "great-fishing-shikaribetsu",
-   "provider_name": "グレートフィッシング然別湖事務局",
-   "category": "experience",
-   "description": "",
-   "amount_yen": 30700,
+   "id": "asparagus-l-1kg",
+   "name": "鹿追産アスパラ（Lサイズ）1kg",
+   "provider_place_id": null,
+   "provider_name": "鹿追町産アスパラガス",
+   "category": "vegetable",
+   "description": "春から初夏に旬を迎える鹿追町産グリーンアスパラ。",
+   "amount_yen": null,
    "contents": null,
    "accepting": true,
    "featured": true,
-   "supervision": "pending",
+   "supervision": "approved",
    "links": [
     {
-     "portal": "choice",
-     "url": "https://www.furusato-tax.jp/product/detail/01634/339232"
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/shikaoi_asparagus/"
     }
    ],
    "media": [
     {
-     "id": "skj001--provider",
-     "url": "photos/great-fishing-shikaribetsu/4.jpg",
-     "thumb": "photos/great-fishing-shikaribetsu/4-s.jpg",
-     "alt": "グレートフィッシング然別湖事務局の写真",
-     "credit": "写真：鹿追町観光協会（事業者紹介写真）",
+     "id": "asparagus-l-1kg--photo",
+     "url": "gift-photos/asparagus-l-1kg.jpg",
+     "thumb": "gift-photos/asparagus-l-1kg-s.jpg",
+     "alt": "鹿追産アスパラ（Lサイズ）1kg",
+     "credit": "写真：鹿追町ふるさと納税サイト",
      "rights": "approved",
-     "w": 640,
-     "h": 426
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/2C14F6B7-741F-4D9F-92EB-0232F1DF1F45-scaled.jpeg",
+     "w": 2560,
+     "h": 1920
     }
    ],
    "source": {
-    "id": "gift-sheet",
-    "url": null,
-    "publisher": "鹿追町 返礼品・様式2-2 管理",
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/shikaoi_asparagus/",
+    "publisher": "鹿追町ふるさと納税サイト",
     "retrieved_at": "2026-12-19"
    },
-   "publication_status": "draft"
+   "publication_status": "published"
+  },
+  {
+   "id": "kiriboshi-daikon",
+   "name": "切干大根「だいこんはえらい」",
+   "provider_place_id": "nishikami-keiei-kumiai",
+   "provider_name": "西上経営組合",
+   "category": "vegetable",
+   "description": "自社生産の大根を太めにカットして乾燥。",
+   "amount_yen": null,
+   "contents": null,
+   "accepting": true,
+   "featured": true,
+   "supervision": "approved",
+   "links": [
+    {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/nishikami/"
+    }
+   ],
+   "media": [
+    {
+     "id": "kiriboshi-daikon--photo",
+     "url": "gift-photos/kiriboshi-daikon.jpg",
+     "thumb": "gift-photos/kiriboshi-daikon-s.jpg",
+     "alt": "切干大根「だいこんはえらい」",
+     "credit": "写真：鹿追町ふるさと納税サイト",
+     "rights": "approved",
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/SKE002_1.webp",
+     "w": 480,
+     "h": 480
+    }
+   ],
+   "source": {
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/nishikami/",
+    "publisher": "鹿追町ふるさと納税サイト",
+    "retrieved_at": "2026-12-19"
+   },
+   "publication_status": "published"
+  },
+  {
+   "id": "salmon-ruibe",
+   "name": "しかりべつ湧き水育成のサーモンルイベ",
+   "provider_place_id": "yamabe-en",
+   "provider_name": "鹿追やまべ園",
+   "category": "other",
+   "description": "然別山麓の湧き水で育てた鱒をルイベに。",
+   "amount_yen": null,
+   "contents": null,
+   "accepting": true,
+   "featured": true,
+   "supervision": "approved",
+   "links": [
+    {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/shikaoi-yamabeen/"
+    }
+   ],
+   "media": [
+    {
+     "id": "salmon-ruibe--photo",
+     "url": "gift-photos/salmon-ruibe.jpg",
+     "thumb": "gift-photos/salmon-ruibe-s.jpg",
+     "alt": "しかりべつ湧き水育成のサーモンルイベ",
+     "credit": "写真：鹿追町ふるさと納税サイト",
+     "rights": "approved",
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/SKC003_6.jpg",
+     "w": 520,
+     "h": 323
+    }
+   ],
+   "source": {
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/shikaoi-yamabeen/",
+    "publisher": "鹿追町ふるさと納税サイト",
+    "retrieved_at": "2026-12-19"
+   },
+   "publication_status": "published"
+  },
+  {
+   "id": "caviar-10g",
+   "name": "鹿追キャビア 10g×1",
+   "provider_place_id": null,
+   "provider_name": "鹿追町（鹿追キャビア）",
+   "category": "other",
+   "description": "少人数の食卓や、初めて鹿追キャビアを味わう方にちょうどよい10gサイズ。",
+   "amount_yen": null,
+   "contents": null,
+   "accepting": true,
+   "featured": true,
+   "supervision": "approved",
+   "links": [
+    {
+     "portal": "town",
+     "url": "https://shikaoi-furusato.jp/gift/shikaoi-caviar/"
+    }
+   ],
+   "media": [
+    {
+     "id": "caviar-10g--photo",
+     "url": "gift-photos/caviar-10g.jpg",
+     "thumb": "gift-photos/caviar-10g-s.jpg",
+     "alt": "鹿追キャビア 10g×1",
+     "credit": "写真：鹿追町ふるさと納税サイト",
+     "rights": "approved",
+     "source_url": "https://shikaoi-furusato.jp/wp-content/uploads/2026/08/①外箱と瓶-scaled.jpg",
+     "w": 2560,
+     "h": 1707
+    }
+   ],
+   "source": {
+    "id": "shikaoi-furusato",
+    "url": "https://shikaoi-furusato.jp/gift/shikaoi-caviar/",
+    "publisher": "鹿追町ふるさと納税サイト",
+    "retrieved_at": "2026-12-19"
+   },
+   "publication_status": "published"
   }
  ],
  "food_categories": [

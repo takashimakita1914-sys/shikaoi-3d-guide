@@ -57,7 +57,13 @@ describe('公開データ：写真・メニュー・返礼品', () => {
     const approved = JSON.parse(readFileSync('data/curation/gifts.json', 'utf8')).approved === true;
     expect(seed.gifts.length).toBeGreaterThan(0);
     if (!approved) expect(pub.gifts).toHaveLength(0);
-    for (const g of pub.gifts) { expect(g.supervision).not.toBe('pending'); expect(g.links[0]?.url).toMatch(/^https:\/\/www\.furusato-tax\.jp\//); }
+    for (const g of pub.gifts) {
+      expect(g.supervision).not.toBe('pending');
+      expect(g.links[0]?.url).toMatch(/^https:\/\/shikaoi-furusato\.jp\/gift\//);
+      for (const l of g.links.slice(1)) expect(l.url).toMatch(/^https:\/\/www\.furusato-tax\.jp\/product\/detail\/01634\/\d+$/);
+      expect(g.media[0]?.credit).toBe('写真：鹿追町ふるさと納税サイト');
+      expect(g.media[0]?.source_url).toMatch(/^https:\/\/shikaoi-furusato\.jp\//);
+    }
     // 個人情報・内部の原価情報を持ち込まない
     const raw = JSON.stringify(seed.gifts);
     expect(raw).not.toMatch(/原価|仕入|手数料|送料内訳/);

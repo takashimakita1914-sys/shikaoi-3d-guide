@@ -211,12 +211,15 @@ a { color: var(--lake); }
 .gift-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .gift-card { display: grid; grid-template-rows: auto 1fr; padding: 0; overflow: hidden; text-align: left; }
 .gift-card.is-selected { outline: 3px solid var(--route); }
-.gift-photo { position: relative; height: 140px; background: linear-gradient(135deg, #f2e6d8, #e6efe7); display: grid; place-items: center; }
+.gift-photo { position: relative; height: 150px; overflow: hidden; background: linear-gradient(135deg, #f2e6d8, #e6efe7); display: grid; place-items: center; }
+.gift-photo img { position: absolute; inset: 0; }
 .gift-emoji { font-size: 54px; }
 .gift-cat { position: absolute; left: 8px; top: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.92); font-size: 12px; font-weight: 700; color: var(--ink); }
 .gift-body { display: grid; gap: 6px; padding: 12px 14px 14px; align-content: start; }
 .gift-amount { font-size: 13px; color: var(--ink-2); }
 .gift-amount strong { font-size: 20px; color: var(--red); }
+.gift-amount.is-ask { font-size: 12px; color: var(--ink-3); }
+.gift-desc { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
 .gift-actions { display: grid; gap: 8px; margin-top: 4px; }
 .gift-actions .btn { min-height: 48px; }
 .week { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); font-size: 14px; }

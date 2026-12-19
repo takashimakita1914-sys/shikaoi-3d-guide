@@ -92,20 +92,19 @@ for (const e of EXTRA_PLACES) {
 }
 for (const ev of EVENTS) { const t = i18nOf(TR.events[ev.id]); if (t) ev.i18n = t; }
 for (const sg of SIGNAGE) { const t = i18nOf(TR.signage[sg.id]); if (t) sg.i18n = t; }
-// おすすめ返礼品（data/curation/gifts.json。approved になるまでは下書き＝非公開）
+// おすすめ返礼品（data/curation/gifts.json：鹿追町ふるさと納税サイトの特集ページから作成。approved でなければ下書き＝非公開）
 const GIFT_SRC = JSON.parse(fs.readFileSync('data/curation/gifts.json', 'utf8'));
 const CHOICE = (id) => `https://www.furusato-tax.jp/product/detail/01634/${id}`;
 for (const g of GIFT_SRC.gifts) {
-  const photos = g.provider_place_id ? PHOTOS.places[g.provider_place_id] ?? [] : [];
-  const idx = g.provider_photo ?? (photos.findIndex((x) => x.w / x.h < 2) + 1);
-  const ph = idx > 0 ? photos[idx - 1] : null;
+  const ph = g.photo;
+  for (const f of [ph.file, ph.thumb]) if (!fs.existsSync(`public/${f}`)) throw new Error(`gift photo missing: ${f}`);
   GIFTS.push({
-    id: g.id, ref_no: g.ref_no, name: g.name, provider_place_id: g.provider_place_id, provider_name: g.provider_name, category: g.category,
-    description: '', amount_yen: g.amount_yen, contents: null, accepting: true, featured: true,
+    id: g.id, name: g.name, provider_place_id: g.provider_place_id, provider_name: g.provider_name, category: g.category,
+    description: g.description ?? '', amount_yen: g.amount_yen ?? null, contents: null, accepting: true, featured: true,
     supervision: GIFT_SRC.approved ? 'approved' : 'pending',
-    links: g.choice_id ? [{ portal: 'choice', url: CHOICE(g.choice_id) }] : [],
-    media: ph ? [{ id: `${g.id}--provider`, url: ph.file, thumb: ph.thumb, alt: `${g.provider_name}の写真`, credit: `写真：鹿追町観光協会（事業者紹介写真）`, rights: PHOTOS.rights ?? 'pending', w: ph.w, h: ph.h }] : [],
-    source: { id: 'gift-sheet', url: null, publisher: '鹿追町 返礼品・様式2-2 管理', retrieved_at: GIFT_SRC.retrieved_at },
+    links: [{ portal: 'town', url: g.page_url }, ...(g.choice_id ? [{ portal: 'choice', url: CHOICE(g.choice_id) }] : [])],
+    media: [{ id: `${g.id}--photo`, url: ph.file, thumb: ph.thumb, alt: g.name, credit: GIFT_SRC.photo_credit, rights: GIFT_SRC.approved ? 'approved' : 'pending', source_url: ph.source_url, w: ph.w, h: ph.h }],
+    source: { id: 'shikaoi-furusato', url: g.page_url, publisher: GIFT_SRC.source.publisher, retrieved_at: GIFT_SRC.source.retrieved_at },
     publication_status: GIFT_SRC.approved ? 'published' : 'draft',
   });
 }

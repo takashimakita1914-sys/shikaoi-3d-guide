@@ -75,7 +75,7 @@ self.addEventListener('fetch', (e) => {
     if (url.pathname.startsWith('/api/admin') || url.pathname.startsWith('/admin') || url.pathname === '/api/analytics') return;
     if (url.pathname === '/api/public/bundle') return e.respondWith(networkFirst(req, '/api/public/bundle'));
     if (req.mode === 'navigate') return e.respondWith(networkFirst(req, BASE + 'index.html'));
-    if (url.pathname.startsWith(BASE + 'photos/')) return e.respondWith(photoCacheFirst(req).catch(() => Response.error()));
+    if (url.pathname.startsWith(BASE + 'photos/') || url.pathname.startsWith(BASE + 'gift-photos/')) return e.respondWith(photoCacheFirst(req).catch(() => Response.error()));
     return e.respondWith(networkFirst(req));
   }
   if (url.hostname === 'cyberjapandata.gsi.go.jp') return e.respondWith(tileCacheFirst(req).catch(() => Response.error()));

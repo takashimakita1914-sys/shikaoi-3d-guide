@@ -34,7 +34,7 @@ export function PlaceList({ listKey }: { listKey: keyof typeof LISTS }) {
   );
 }
 
-const GIFT_CAT = { meat: ['catMeat', '🥩'], dairy: ['catDairy', '🧀'], sweets: ['catSweets', '🍰'], experience: ['catExperience', '🎣'], other: ['catOther', '🎁'] } as const;
+const GIFT_CAT = { meat: ['catMeat', '🥩'], dairy: ['catDairy', '🧀'], sweets: ['catSweets', '🍰'], vegetable: ['catVegetable', '🥬'], experience: ['catExperience', '🎣'], other: ['catOther', '🎁'] } as const;
 
 function GiftCard({ g, focus }: { g: ReturnGift; focus: boolean }) {
   const app = useApp();
@@ -53,11 +53,14 @@ function GiftCard({ g, focus }: { g: ReturnGift; focus: boolean }) {
       <div className="gift-body">
         <div className="card-title" lang="ja">{g.name}</div>
         <div className="card-menu">{g.provider_name}</div>
-        {g.amount_yen != null && <div className="gift-amount">{T.donation} <strong>{g.amount_yen.toLocaleString()}</strong> {T.yen}</div>}
+        {g.description && app.locale === 'ja' && <p className="gift-desc">{g.description}</p>}
+        {g.amount_yen != null
+          ? <div className="gift-amount">{T.donation} <strong>{g.amount_yen.toLocaleString()}</strong> {T.yen}</div>
+          : <div className="gift-amount is-ask">{T.giftAmountAsk}</div>}
         <div className="gift-actions">
-          {g.links.map((l) => (
-            <button type="button" key={l.portal} className="btn btn-primary" data-testid="gift-qr" onClick={() => { track('gift_link', { gift_id: g.id, portal: l.portal }); app.showQr(l.url, g.name, T.giftQrNote); }}>
-              <Icon name="qr" /> {l.portal === 'choice' ? T.giftOpenChoice : l.portal}
+          {g.links.map((l, k) => (
+            <button type="button" key={l.portal} className={`btn ${k === 0 ? 'btn-primary' : 'btn-ghost'}`} data-testid="gift-qr" onClick={() => { track('gift_link', { gift_id: g.id, portal: l.portal }); app.showQr(l.url, g.name, T.giftQrNote); }}>
+              <Icon name="qr" /> {l.portal === 'choice' ? T.giftOpenChoice : l.portal === 'town' ? T.giftOpenTown : l.portal}
             </button>
           ))}
           {provider && <button type="button" className="btn btn-ghost" onClick={() => app.go(`/place/${provider.id}`)}><Icon name="pin" /> {app.name(provider)}</button>}
