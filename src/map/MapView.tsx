@@ -23,6 +23,12 @@ export interface MapHandle {
   stopRoute(): void;
   startOrbit(center?: [number, number]): void;
   stopOrbit(): void;
+  /** 位置調整：指定したピンだけをドラッグで動かせるようにする（null で解除） */
+  setDraggable(id: string | null, onMove?: (id: string, lng: number, lat: number) => void): void;
+  /** 真上から建物が見える距離まで寄る（位置調整用） */
+  topDown(p: { lng: number; lat: number }): void;
+  /** ピンの表示位置を変える（データは変えない） */
+  movePin(id: string, lng: number, lat: number): void;
 }
 
 interface Props {
@@ -220,7 +226,9 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     const pts = [...markers.current.entries()].map(([id, mk]) => ({ id, mk, p: m.project(mk.m.getLngLat()) }));
     const R = 46;
     const used = new Set<string>();
-    const priority = (id: string) => (id === selectedId ? 2 : highlightIds?.has(id) ? 1 : 0);
+    // 道の駅は目印として、まとめ表示（+N）の代表に優先して出す
+    const landmark = new Set(propsRef.current.places.filter((p) => p.kinds.includes('roadside_station')).map((p) => p.id));
+    const priority = (id: string) => (id === selectedId ? 2 : highlightIds?.has(id) ? 1 : landmark.has(id) && !highlightIds ? 1 : 0);
     pts.sort((a, b) => priority(b.id) - priority(a.id));
     for (const a of pts) {
       if (used.has(a.id)) continue;
@@ -322,6 +330,21 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
       orbit.current = requestAnimationFrame(step);
     },
     stopOrbit() { if (orbit.current) cancelAnimationFrame(orbit.current); orbit.current = null; },
+    setDraggable(id, onMove) {
+      for (const [pid, mk] of markers.current) {
+        const on = pid === id;
+        mk.m.setDraggable(on);
+        mk.m.off('dragend', (mk as { onDrag?: () => void }).onDrag ?? (() => {}));
+        mk.el.classList.toggle('is-dragging', on);
+        if (on && onMove) {
+          const f = () => { const ll = mk.m.getLngLat(); onMove(pid, ll.lng, ll.lat); };
+          (mk as { onDrag?: () => void }).onDrag = f;
+          mk.m.on('dragend', f);
+        }
+      }
+    },
+    topDown(p) { map.current?.flyTo({ center: [p.lng, p.lat], zoom: 18.6, pitch: 0, bearing: 0, duration: prefersReducedMotion() ? 0 : 1600 }); },
+    movePin(id, lng, lat) { markers.current.get(id)?.m.setLngLat([lng, lat]); },
   }), []);
 
   return <div ref={el} className="map" role="region" aria-label={DICTS[props.locale].map3d} />;

@@ -15,6 +15,7 @@ import { EventsList, EventDetail, EventCalendar } from './panels/Events.tsx';
 import { PlaceList, Furusato, UsefulInfo, Courses } from './panels/Explore.tsx';
 import { MobileGo } from './panels/MobileGo.tsx';
 import { MobileMenu } from './panels/MobileMenu.tsx';
+import { PositionEditor } from './panels/PositionEditor.tsx';
 import { Signage } from './Signage.tsx';
 import { QrModal } from './QrModal.tsx';
 
@@ -197,6 +198,7 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
     case 'info': panel = <UsefulInfo />; break;
     case 'courses': panel = <Courses />; break;
     case 'go': panel = <MobileGo />; break;
+    case 'pos': panel = <PositionEditor />; break; // 管理用：ピンの位置調整（リンクなし）
     default: panel = <Home />;
   }
   const visiblePlaces = useMemo(() => [...placeById.values()], [placeById]);
@@ -270,7 +272,7 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
             {mapOk ? (
               <MapView ref={mapRef} places={visiblePlaces} highlightIds={highlightIds} selectedId={selectedId} origin={origin} route={routeState?.result?.ok ? routeState.result.geometry : null}
                 baseStyle={baseStyle} season={season} terrain={terrain} locale={locale}
-                onSelect={(id) => go(`/place/${id}`)}
+                onSelect={(id) => { if (route.path !== '/pos') go(`/place/${id}`); }}
                 onError={(k) => { if (k === 'lost') onContextLost(); else if (k === 'webgl') { setMapOk(false); track('error', { kind: 'webgl' }); } else setTileWarn(true); }} />
             ) : (
               <div className="map-fallback" data-testid="map-fallback">

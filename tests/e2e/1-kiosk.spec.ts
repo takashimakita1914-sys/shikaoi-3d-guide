@@ -152,3 +152,14 @@ test('APIに接続できなくても同梱データで表示する', async ({ pa
   await page.goto(`/?now=${NOW}`);
   await expect(page.getByRole('button', { name: '食べたい料理から探す' })).toBeVisible();
 });
+
+test('位置調整（管理用 #/pos）：ご指摘のお店を選べ、データは変えずに座標を書き出す', async ({ page }) => {
+  await page.goto(`/?now=${NOW}#/pos`);
+  await expect(page.getByTestId('pos-editor')).toBeVisible();
+  for (const id of ['torisei-shikaoi', 'osakaya', 'soba-kato', 'michinoeki-urimaku', 'roadhouse-nest']) await expect(page.locator(`.pos-pick[data-id="${id}"]`)).toBeVisible();
+  await expect(page.getByTestId('pos-out')).toHaveValue(/まだ調整したお店はありません/);
+  await page.locator('.pos-pick[data-id="osakaya"]').click();
+  await expect(page.locator('.pos-row.is-on')).toContainText('大阪屋');
+  // 位置調整中はピンを押しても施設詳細へ移らない
+  await expect(page).toHaveURL(/#\/pos$/);
+});

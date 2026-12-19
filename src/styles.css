@@ -622,3 +622,19 @@ a { color: var(--lake); }
 .mm-staff-local { margin: 0; font-size: 15px; color: var(--ink-3); }
 .mm-staff-price { margin: 0; font-size: 22px; font-weight: 900; color: var(--food); }
 .mm-staff-price.is-unknown { font-size: 14px; font-weight: 700; color: var(--ink-3); }
+
+/* ---------- 位置調整（#/pos、管理用） ---------- */
+.pos-steps { margin: 0 0 10px; padding-left: 22px; display: grid; gap: 6px; font-size: 14px; line-height: 1.55; }
+.pos-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.pos-row { display: flex; gap: 8px; align-items: stretch; }
+.pos-pick { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border-radius: var(--radius-sm); border: 1.5px solid var(--line-2); background: #fff; text-align: left; }
+.pos-row.is-on .pos-pick { border-color: var(--route); box-shadow: 0 0 0 3px rgba(47,111,228,.18); }
+.pos-row.is-moved .pos-pick { background: var(--ok-soft); }
+.pos-name { font-weight: 800; }
+.pos-state { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+.pos-row.is-moved .pos-state { color: var(--ok); font-weight: 800; }
+.pos-reset { flex: none; padding: 0 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--line-2); background: #fff; font-size: 13px; font-weight: 700; }
+.pos-more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 800; color: var(--forest); }
+.pos-out textarea { width: 100%; font: 13px/1.5 ui-monospace, Menlo, monospace; padding: 10px; border-radius: var(--radius-xs); border: 1.5px solid var(--line-2); background: #fff; margin-bottom: 10px; resize: vertical; user-select: text; -webkit-user-select: text; }
+.pin.is-dragging .pin-dot { outline: 4px solid var(--route); outline-offset: 2px; animation: pin-pulse 1.2s ease-in-out infinite; }
+@keyframes pin-pulse { 50% { transform: scale(1.12); } }

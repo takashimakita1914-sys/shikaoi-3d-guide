@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T09:42:45.134Z",
+ "generated_at": "2026-12-19T09:58:10.557Z",
  "data_version": 1,
  "places": [
   {
@@ -3169,10 +3169,10 @@
     "info"
    ],
    "area": "town",
-   "lng": 142.988863,
-   "lat": 43.098977,
+   "lng": 142.988518,
+   "lat": 43.098054,
    "location_role": "center",
-   "location_accuracy": "source_pin",
+   "location_accuracy": "estimated",
    "address": "北海道河東郡鹿追町東町３丁目２",
    "phone": "0156-66-1125",
    "url": "http://www.michinoeki-shikaoi.com/",
@@ -3295,10 +3295,10 @@
     "eat"
    ],
    "area": "urimaku",
-   "lng": 143.025427,
-   "lat": 43.17132,
+   "lng": 143.025023,
+   "lat": 43.169746,
    "location_role": "center",
-   "location_accuracy": "source_pin",
+   "location_accuracy": "estimated",
    "address": "北海道河東郡鹿追町瓜幕西３丁目",
    "phone": "0156-67-2626",
    "url": "http://www.urimaku.net/",
@@ -13556,10 +13556,10 @@
  "kiosk": {
   "location_name": "鹿追町観光インフォメーションデスク（道の駅しかおい）",
   "origin": {
-   "lng": 142.988863,
-   "lat": 43.098977,
+   "lng": 142.988518,
+   "lat": 43.098054,
    "accuracy": "source_pin",
-   "note": "道の駅しかおいの掲載座標。デスク入口の座標は現地確認後に管理画面で更新してください。"
+   "note": "道の駅しかおいの建物（国土地理院の注記位置。旧掲載座標は役場の建物上だったため 2026-12-19 補正）。デスク入口の座標は現地確認後に管理画面で更新してください。"
   },
   "idle_seconds": 90,
   "idle_warning_seconds": 15,

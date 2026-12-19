@@ -110,7 +110,7 @@ export const RESTRICTIONS = [];
 
 export const KIOSK = {
   location_name: '鹿追町観光インフォメーションデスク（道の駅しかおい）',
-  origin: { lng: 142.988863, lat: 43.098977, accuracy: 'source_pin', note: '道の駅しかおいの掲載座標。デスク入口の座標は現地確認後に管理画面で更新してください。' },
+  origin: { lng: 142.988518, lat: 43.098054, accuracy: 'source_pin', note: '道の駅しかおいの建物（国土地理院の注記位置。旧掲載座標は役場の建物上だったため 2026-12-19 補正）。デスク入口の座標は現地確認後に管理画面で更新してください。' },
   idle_seconds: 90,
   idle_warning_seconds: 15,
   default_locale: 'ja',
