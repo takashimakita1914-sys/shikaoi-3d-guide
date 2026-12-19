@@ -9,6 +9,31 @@ import { toPublicBundle } from '../src/domain/publish.ts';
 import { DEFAULT_FOOD_CATEGORIES } from '../src/domain/search.ts';
 
 const extract = JSON.parse(fs.readFileSync('data/import/shikaoi-net-extract.json', 'utf8'));
+// 観光協会サイトの写真（scripts/import-photos.py で取得。使用許諾済み）
+const PHOTOS = fs.existsSync('data/import/photos.json') ? JSON.parse(fs.readFileSync('data/import/photos.json', 'utf8')) : { places: {} };
+// 多言語訳（繁体字・簡体字・韓国語）
+const TR = JSON.parse(fs.readFileSync('data/curation/translations.json', 'utf8'));
+const LOCS = ['zh-Hant', 'zh-Hans', 'ko'];
+// 店舗公式サイトのメニュー（品名・価格・出典・確認日）
+const MENUS = JSON.parse(fs.readFileSync('data/curation/menus.json', 'utf8')).places;
+const MENU_PHOTOS = JSON.parse(fs.readFileSync('data/curation/menu-photos.json', 'utf8'));
+const withPhoto = (pid, items) => items.map((it) => {
+  const n = MENU_PHOTOS[pid]?.[it.id.slice(pid.length + 2)];
+  const ph = n ? PHOTOS.places[pid]?.[n - 1] : null;
+  if (n && !ph) errors.push(`メニュー写真が見つからない ${it.id} #${n}`);
+  return ph ? { ...it, photo: ph.thumb, photo_large: ph.file } : it;
+});
+const menuOf = (id, base) => withPhoto(id, menuRaw(id, base));
+const menuRaw = (id, base) => {
+  const mm = MENUS[id];
+  if (!mm) return base;
+  return mm.items.map((it) => ({ meal: undefined, ...it, id: `${id}--${it.id}`, price_checked_at: it.price_yen != null ? mm.checked_at : null, source_url: mm.source_url }));
+};
+const i18nOf = (entry) => entry ? Object.fromEntries(LOCS.filter((l) => entry[l]).map((l) => [l, entry[l]])) : undefined;
+const mediaOf = (id, name) => (PHOTOS.places[id] ?? []).map((ph, i) => ({
+  id: `${id}--photo${i + 1}`, url: ph.file, thumb: ph.thumb, alt: `${name}の写真${i + 1}`,
+  credit: PHOTOS.credit ?? '写真：鹿追町観光協会', rights: PHOTOS.rights ?? 'pending', source_url: ph.source_url, w: ph.w, h: ph.h,
+}));
 const errors = [];
 const warn = [];
 
@@ -41,8 +66,8 @@ for (const it of extract.items) {
     url: it.official_url,
     summary: c.summary,
     summary_en: c.summary_en,
-    food: c.food ?? [],
-    menu: (c.menu ?? []).map((m) => ({ ...m, id: `${c.id}--${m.id}`, price_checked_at: null })),
+    food: [...new Set([...(c.food ?? []), ...(MENUS[c.id]?.items ?? []).flatMap((x) => x.food)])],
+    menu: menuOf(c.id, (c.menu ?? []).map((m) => ({ ...m, id: `${c.id}--${m.id}`, price_checked_at: null }))),
     tags: c.tags ?? [],
     hours: c.hours ? { special: [], closed: [], ...c.hours } : null,
     attributes: {},
@@ -51,7 +76,8 @@ for (const it of extract.items) {
     furusato_listed: it.furusato_listed,
     stay_minutes: c.stay_minutes,
     notice: c.notice ?? null,
-    media: [],
+    media: mediaOf(c.id, it.name),
+    i18n: i18nOf(TR.places[c.id]),
     source: { id: it.source_id, url: it.source_url, publisher: '鹿追町観光協会', retrieved_at: it.retrieved_at },
     verified_at: it.retrieved_at,
     field_verified_at: null,
@@ -62,7 +88,29 @@ for (const it of extract.items) {
   places.push(p);
 }
 for (const e of EXTRA_PLACES) {
-  places.push({ food: [], menu: [], attributes: {}, furusato_listed: false, media: [], fees: null, walk_only: false, notice: null, publication_status: 'published', version: 1, verified_at: e.source.retrieved_at, field_verified_at: null, ...e, area: areaOf(e.lat, e.lng) });
+  places.push({ food: [], menu: [], attributes: {}, furusato_listed: false, media: mediaOf(e.id, e.name), i18n: i18nOf(TR.places[e.id]), fees: null, walk_only: false, notice: null, publication_status: 'published', version: 1, verified_at: e.source.retrieved_at, field_verified_at: null, ...e, area: areaOf(e.lat, e.lng) });
+}
+for (const ev of EVENTS) { const t = i18nOf(TR.events[ev.id]); if (t) ev.i18n = t; }
+for (const sg of SIGNAGE) { const t = i18nOf(TR.signage[sg.id]); if (t) sg.i18n = t; }
+// おすすめ返礼品（data/curation/gifts.json。approved になるまでは下書き＝非公開）
+const GIFT_SRC = JSON.parse(fs.readFileSync('data/curation/gifts.json', 'utf8'));
+const CHOICE = (id) => `https://www.furusato-tax.jp/product/detail/01634/${id}`;
+for (const g of GIFT_SRC.gifts) {
+  const photos = g.provider_place_id ? PHOTOS.places[g.provider_place_id] ?? [] : [];
+  const idx = g.provider_photo ?? (photos.findIndex((x) => x.w / x.h < 2) + 1);
+  const ph = idx > 0 ? photos[idx - 1] : null;
+  GIFTS.push({
+    id: g.id, ref_no: g.ref_no, name: g.name, provider_place_id: g.provider_place_id, provider_name: g.provider_name, category: g.category,
+    description: '', amount_yen: g.amount_yen, contents: null, accepting: true, featured: true,
+    supervision: GIFT_SRC.approved ? 'approved' : 'pending',
+    links: g.choice_id ? [{ portal: 'choice', url: CHOICE(g.choice_id) }] : [],
+    media: ph ? [{ id: `${g.id}--provider`, url: ph.file, thumb: ph.thumb, alt: `${g.provider_name}の写真`, credit: `写真：鹿追町観光協会（事業者紹介写真）`, rights: PHOTOS.rights ?? 'pending', w: ph.w, h: ph.h }] : [],
+    source: { id: 'gift-sheet', url: null, publisher: '鹿追町 返礼品・様式2-2 管理', retrieved_at: GIFT_SRC.retrieved_at },
+    publication_status: GIFT_SRC.approved ? 'published' : 'draft',
+  });
+}
+const FOOD_CATEGORIES = DEFAULT_FOOD_CATEGORIES.map((f) => (TR.food_categories[f.id] ? { ...f, label_i18n: TR.food_categories[f.id] } : f));
+{
 }
 
 // ---- 検証 ----
@@ -91,7 +139,7 @@ if (errors.length) { console.error('検証エラー:\n' + errors.join('\n')); pr
 const bundle = {
   generated_at: new Date().toISOString(),
   data_version: 1,
-  places, events: EVENTS, gifts: GIFTS, signage: SIGNAGE, alerts: ALERTS, restrictions: RESTRICTIONS, kiosk: KIOSK,
+  places, events: EVENTS, gifts: GIFTS, food_categories: FOOD_CATEGORIES, signage: SIGNAGE, alerts: ALERTS, restrictions: RESTRICTIONS, kiosk: KIOSK,
   sources: [
     { id: 'shikaoi-net', url: 'https://www.shikaoi.net/', publisher: '鹿追町観光協会', retrieved_at: extract.retrieved_at },
     { id: 'gsi', url: 'https://maps.gsi.go.jp/development/ichiran.html', publisher: '国土地理院', retrieved_at: '2026-12-19' },
@@ -101,7 +149,7 @@ fs.mkdirSync('data/seed', { recursive: true });
 fs.writeFileSync('data/seed/bundle.json', JSON.stringify(bundle, null, 1));
 fs.mkdirSync('public/data', { recursive: true });
 // 静的スナップショット（API停止時のフォールバック）。公開フィルタを必ず通す。
-fs.writeFileSync('public/data/bundle.json', JSON.stringify(toPublicBundle({ ...bundle, food_categories: DEFAULT_FOOD_CATEGORIES }, new Date())));
+fs.writeFileSync('public/data/bundle.json', JSON.stringify(toPublicBundle(bundle, new Date())));
 const pub = places.filter((p) => p.publication_status === 'published');
 const eat = pub.filter((p) => p.kinds.includes('eat'));
 console.log(`places ${places.length} (published ${pub.length}, eat ${eat.length}, with hours ${pub.filter((p) => p.hours).length}, with menu ${pub.filter((p) => p.menu.length).length}); events ${EVENTS.length}; signage ${SIGNAGE.length}`);

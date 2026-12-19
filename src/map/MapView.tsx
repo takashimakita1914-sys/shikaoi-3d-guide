@@ -1,3 +1,4 @@
+import { DICTS, pick, type Locale } from '../app/i18n.ts';
 import { useEffect, useImperativeHandle, useRef, useState, forwardRef } from 'react';
 import maplibregl, { type Map as MlMap, type Marker } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -6,8 +7,14 @@ import { registerGsiDemProtocol } from './gsiDem.ts';
 import { AREAS, buildStyle, type AreaKey, type BaseStyle, type Season } from './style.ts';
 import { kindMeta } from '../ui/meta.ts';
 
+/** これより寄ると地形表示を外す／これより引いたら戻す */
+export const TERRAIN_OFF_ZOOM = 17.2;
+export const TERRAIN_ON_ZOOM = 16.8;
+
 export interface MapHandle {
   flyToPlace(p: Place): void;
+  /** 建物が見える距離まで寄る */
+  closeUp(p: Place): void;
   flyToArea(a: AreaKey): void;
   fitRoute(geom: [number, number][]): void;
   resetNorth(): void;
@@ -27,7 +34,7 @@ interface Props {
   baseStyle: BaseStyle;
   season: Season;
   terrain: boolean;
-  locale: 'ja' | 'en';
+  locale: Locale;
   onSelect(id: string): void;
   onError(kind: 'webgl' | 'tiles'): void;
   onReady?(): void;
@@ -57,7 +64,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
         container: el.current!,
         style: buildStyle(props.baseStyle, props.season, { terrain: props.terrain }),
         center: AREAS.all.center, zoom: AREAS.all.zoom, pitch: AREAS.all.pitch, bearing: AREAS.all.bearing,
-        maxPitch: 80, minZoom: 8.5, maxZoom: 18.5,
+        maxPitch: 80, minZoom: 8.5, maxZoom: 20,
         maxBounds: [[142.55, 42.85], [143.55, 43.55]],
         attributionControl: { compact: false },
         canvasContextAttributes: { antialias: true },
@@ -85,6 +92,10 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     m.on('style.load', markReady);
     m.on('load', markReady);
     m.on('zoomend', () => updateClusters());
+    // 建物レベルまで寄ると、地形（標高）表示のままでは地表が描画されなくなる（MapLibre＋DEM最大ズーム14の組合せ）。
+    // 鹿追の市街地・施設周辺は平坦なため、ズーム17超では地形表示を一時的に外し、引いたら戻す（ヒステリシス付き）。
+    m.on('zoom', () => syncTerrainForZoom(m));
+    m.on('style.load', () => syncTerrainForZoom(m, true));
     m.on('moveend', () => updateClusters());
     // 長時間稼働：WebGLコンテキスト喪失時はエラー扱い（2D/一覧へフォールバック）
     const onLost = () => propsRef.current.onError('webgl');
@@ -128,7 +139,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
         mk = { m: marker, el: b };
         markers.current.set(p.id, mk);
       }
-      const name = props.locale === 'en' && p.name_en ? p.name_en : p.name;
+      const name = pick(props.locale, p.name, p.name_en, { [props.locale]: p.i18n?.[props.locale as 'ko']?.name });
       mk.el.querySelector('.pin-label')!.textContent = name;
       mk.el.setAttribute('aria-label', name);
       const hl = props.highlightIds;
@@ -147,10 +158,12 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     if (!originMarker.current) {
       const d = document.createElement('div');
       d.className = 'origin-pin';
-      d.innerHTML = '<span>現在地</span>';
+      d.innerHTML = '<span></span>';
       originMarker.current = new maplibregl.Marker({ element: d }).setLngLat([props.origin.lng, props.origin.lat]).addTo(m);
     } else originMarker.current.setLngLat([props.origin.lng, props.origin.lat]);
-  }, [props.origin, ready]);
+    const span = originMarker.current.getElement().querySelector('span');
+    if (span) span.textContent = DICTS[props.locale].myLocation;
+  }, [props.origin, ready, props.locale]);
 
   // 経路
   useEffect(() => { if (ready) drawRoute(props.route); }, [props.route, ready]);
@@ -217,11 +230,22 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
       d.type = 'button';
       d.className = 'cluster';
       d.textContent = `+${group.length}`;
-      d.setAttribute('aria-label', `${group.length + 1}件の施設。タップで拡大`);
+      { const D = DICTS[propsRef.current.locale]; d.setAttribute('aria-label', `${group.length + 1} ${D.results} — ${D.zoomIn}`); }
       const ll = a.mk.m.getLngLat();
-      d.addEventListener('click', () => m.easeTo({ center: ll, zoom: Math.min(m.getZoom() + 2, 17.5), duration: prefersReducedMotion() ? 0 : 700 }));
+      d.addEventListener('click', () => m.easeTo({ center: ll, zoom: Math.min(m.getZoom() + 2, 18.5), duration: prefersReducedMotion() ? 0 : 700 }));
       clusterMarkers.current.push(new maplibregl.Marker({ element: d, anchor: 'bottom-left', offset: [10, -30] }).setLngLat(ll).addTo(m));
     }
+  }
+
+  function syncTerrainForZoom(m: MlMap, force = false) {
+    const p = propsRef.current;
+    const wantSpec = p.terrain && p.baseStyle !== 'flat';
+    if (!wantSpec || !m.getSource('gsi-dem')) return;
+    const z = m.getZoom();
+    const has = !!m.getTerrain();
+    const want = has ? z < TERRAIN_OFF_ZOOM : z < TERRAIN_ON_ZOOM;
+    if (want === has && !force) return;
+    if (want !== has) m.setTerrain(want ? { source: 'gsi-dem', exaggeration: 1 } : null);
   }
 
   function stopAnim() {
@@ -236,7 +260,13 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
       const m = map.current; if (!m) return;
       stopAnim();
       const flat = propsRef.current.baseStyle === 'flat';
-      m.flyTo({ center: [p.lng, p.lat], zoom: p.area === 'shikaribetsu' ? 14.3 : 15.6, pitch: flat ? 0 : 60, bearing: m.getBearing(), duration: prefersReducedMotion() ? 0 : 2200, essential: false, padding: { right: 0, left: 0, top: 80, bottom: 40 } });
+      m.flyTo({ center: [p.lng, p.lat], zoom: p.area === 'shikaribetsu' ? 15.2 : 16.8, pitch: flat ? 0 : 60, bearing: m.getBearing(), duration: prefersReducedMotion() ? 0 : 2200, essential: false, padding: { right: 0, left: 0, top: 80, bottom: 40 } });
+    },
+    closeUp(p) {
+      const m = map.current; if (!m) return;
+      stopAnim();
+      const flat = propsRef.current.baseStyle === 'flat';
+      m.flyTo({ center: [p.lng, p.lat], zoom: 18.6, pitch: flat ? 0 : 62, bearing: m.getBearing(), duration: prefersReducedMotion() ? 0 : 2400, essential: false });
     },
     flyToArea(a) {
       const m = map.current; if (!m) return;
@@ -248,7 +278,7 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
       const m = map.current; if (!m || geom.length < 2) return;
       const b = new maplibregl.LngLatBounds(geom[0], geom[0]);
       for (const c of geom) b.extend(c);
-      m.fitBounds(b, { padding: 70, pitch: propsRef.current.baseStyle === 'flat' ? 0 : 45, duration: prefersReducedMotion() ? 0 : 1600, maxZoom: 16 });
+      m.fitBounds(b, { padding: 70, pitch: propsRef.current.baseStyle === 'flat' ? 0 : 45, duration: prefersReducedMotion() ? 0 : 1600, maxZoom: 17 });
     },
     resetNorth() { map.current?.easeTo({ bearing: 0, pitch: propsRef.current.baseStyle === 'flat' ? 0 : 50, duration: 600 }); },
     zoom(d) { const m = map.current; if (m) m.easeTo({ zoom: m.getZoom() + d, duration: 300 }); },
@@ -290,5 +320,5 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     stopOrbit() { if (orbit.current) cancelAnimationFrame(orbit.current); orbit.current = null; },
   }), []);
 
-  return <div ref={el} className="map" role="region" aria-label="鹿追町の3Dマップ" />;
+  return <div ref={el} className="map" role="region" aria-label={DICTS[props.locale].map3d} />;
 });

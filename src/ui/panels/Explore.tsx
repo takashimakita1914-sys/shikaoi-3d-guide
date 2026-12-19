@@ -1,17 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../ctx.tsx';
 import { Chip, Icon, PanelHeader, PlaceCard } from '../common.tsx';
-import type { Place, PlaceKind } from '../../domain/types.ts';
+import type { Place, PlaceKind, ReturnGift } from '../../domain/types.ts';
 import { haversineM } from '../../domain/geo.ts';
-import { TAG_LABEL } from '../meta.ts';
+import { tagLabel } from '../meta.ts';
 import { FURUSATO_TOWN_URL } from '../constants.ts';
-import { track } from '../../app/data.ts';
+import { STATIC_TRIAL, track } from '../../app/data.ts';
 
-interface ListDef { title: string; title_en: string; kinds: PlaceKind[]; tags?: string[] }
+interface ListDef { title: 'exploreTitle' | 'stayTitle' | 'souvenirTitle'; kinds: PlaceKind[]; tags?: string[] }
 export const LISTS: Record<string, ListDef> = {
-  explore: { title: '観光・体験', title_en: 'Sightseeing & activities', kinds: ['see', 'play', 'camp', 'event_venue'], tags: ['nature', 'lake', 'scenic', 'geopark', 'horse', 'canoe', 'trekking', 'art', 'rainy_day', 'kids_activity', 'winter', 'dairy_farm'] },
-  stay: { title: '宿泊・温泉', title_en: 'Stay & onsen', kinds: ['stay', 'onsen', 'camp'], tags: ['onsen', 'lake', 'onsen_day_use'] },
-  souvenir: { title: 'お土産・特産品', title_en: 'Souvenirs & local products', kinds: ['shop', 'roadside_station'], tags: ['product', 'dairy', 'local_ingredients', 'craft'] },
+  explore: { title: 'exploreTitle', kinds: ['see', 'play', 'camp', 'event_venue'], tags: ['nature', 'lake', 'scenic', 'geopark', 'horse', 'canoe', 'trekking', 'art', 'rainy_day', 'kids_activity', 'winter', 'dairy_farm'] },
+  stay: { title: 'stayTitle', kinds: ['stay', 'onsen', 'camp'], tags: ['onsen', 'lake', 'onsen_day_use'] },
+  souvenir: { title: 'souvenirTitle', kinds: ['shop', 'roadside_station'], tags: ['product', 'dairy', 'local_ingredients', 'craft'] },
 };
 
 export function PlaceList({ listKey }: { listKey: keyof typeof LISTS }) {
@@ -26,46 +26,92 @@ export function PlaceList({ listKey }: { listKey: keyof typeof LISTS }) {
   const tags = (def.tags ?? []).filter((t) => app.bundle.places.some((p) => p.publication_status === 'published' && p.tags.includes(t) && p.kinds.some((k) => def.kinds.includes(k))));
   return (
     <div className="panel-scroll">
-      <PanelHeader title={app.locale === 'en' ? def.title_en : def.title} onBack={() => app.go('/')} />
-      {tags.length > 0 && <div className="chips">{tags.map((t) => <Chip key={t} on={tag === t} onClick={() => setTag(tag === t ? null : t)}>{TAG_LABEL[t] ?? t}</Chip>)}</div>}
-      <div className="results-meta"><strong>{list.length}</strong> {app.T.results}<span className="sep">・</span>{app.locale === 'en' ? 'nearest first (straight line)' : '直線距離が近い順'}</div>
+      <PanelHeader title={app.T[def.title]} onBack={() => app.go('/')} />
+      {tags.length > 0 && <div className="chips">{tags.map((t) => <Chip key={t} on={tag === t} onClick={() => setTag(tag === t ? null : t)}>{tagLabel(t, app.locale) ?? t}</Chip>)}</div>}
+      <div className="results-meta"><strong>{list.length}</strong> {app.T.results}<span className="sep">・</span>{app.T.sortDistance}</div>
       <div className="list">{list.map((p) => <PlaceCard key={p.id} p={p} />)}</div>
     </div>
   );
 }
 
+const GIFT_CAT = { meat: ['catMeat', '🥩'], dairy: ['catDairy', '🧀'], sweets: ['catSweets', '🍰'], experience: ['catExperience', '🎣'], other: ['catOther', '🎁'] } as const;
+
+function GiftCard({ g, focus }: { g: ReturnGift; focus: boolean }) {
+  const app = useApp();
+  const T = app.T;
+  const photo = STATIC_TRIAL ? null : g.media.find((m) => m.rights === 'approved' || m.rights === 'licensed_open');
+  const cat = GIFT_CAT[g.category ?? 'other'];
+  const provider = g.provider_place_id ? app.placeById.get(g.provider_place_id) : undefined;
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => { if (focus) ref.current?.scrollIntoView({ block: 'center' }); }, [focus]);
+  return (
+    <article ref={ref} className={`card gift-card${focus ? ' is-selected' : ''}`} data-gift={g.id}>
+      <div className="gift-photo">
+        {photo ? <img src={photo.thumb ?? photo.url} alt={photo.alt} loading="lazy" draggable={false} /> : <span className="gift-emoji" aria-hidden="true">{cat[1]}</span>}
+        <span className="gift-cat">{cat[1]} {T[cat[0]]}</span>
+      </div>
+      <div className="gift-body">
+        <div className="card-title" lang="ja">{g.name}</div>
+        <div className="card-menu">{g.provider_name}</div>
+        {g.amount_yen != null && <div className="gift-amount">{T.donation} <strong>{g.amount_yen.toLocaleString()}</strong> {T.yen}</div>}
+        <div className="gift-actions">
+          {g.links.map((l) => (
+            <button type="button" key={l.portal} className="btn btn-primary" data-testid="gift-qr" onClick={() => { track('gift_link', { gift_id: g.id, portal: l.portal }); app.showQr(l.url, g.name, T.giftQrNote); }}>
+              <Icon name="qr" /> {l.portal === 'choice' ? T.giftOpenChoice : l.portal}
+            </button>
+          ))}
+          {provider && <button type="button" className="btn btn-ghost" onClick={() => app.go(`/place/${provider.id}`)}><Icon name="pin" /> {app.name(provider)}</button>}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function Furusato() {
   const app = useApp();
+  const T = app.T;
   const providers: Place[] = app.bundle.places.filter((p) => p.publication_status === 'published' && p.furusato_listed);
-  const gifts = app.bundle.gifts.filter((g) => g.publication_status === 'published' && g.accepting === true && g.supervision !== 'pending' && (!g.release_at || Date.parse(g.release_at) <= app.now.getTime()));
-  useEffect(() => { app.highlight(providers.map((p) => p.id)); return () => app.highlight(null); }, []);
+  const gifts = app.bundle.gifts
+    .filter((g) => g.publication_status === 'published' && g.accepting === true && g.supervision !== 'pending' && (!g.release_at || Date.parse(g.release_at) <= app.now.getTime()))
+    .sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+  const [cat, setCat] = useState<string | null>(null);
+  const cats = (Object.keys(GIFT_CAT) as (keyof typeof GIFT_CAT)[]).filter((c) => gifts.some((g) => (g.category ?? 'other') === c));
+  const shown = gifts.filter((g) => !cat || (g.category ?? 'other') === cat);
+  const focus = app.query.get('gift');
+  useEffect(() => {
+    const ids = new Set([...providers.map((p) => p.id), ...gifts.map((g) => g.provider_place_id).filter((x): x is string => !!x)]);
+    app.highlight([...ids]); return () => app.highlight(null);
+  }, []);
   return (
     <div className="panel-scroll" data-testid="furusato">
-      <PanelHeader title={app.T.furusato} onBack={() => app.go('/')} />
+      <PanelHeader title={T.furusato} onBack={() => app.go('/')} />
       <div className="furusato-hero">
         <p className="hero-kicker">FURUSATO NOZEI</p>
-        <h3>鹿追の恵みを、ご自宅へ。</h3>
-        <p>寄附のお手続きは、お手持ちのスマートフォンで行ってください。この端末では個人情報や決済情報を入力しません。</p>
-        <button type="button" className="btn btn-primary btn-xl" onClick={() => { track('gift_link', { target: 'town' }); app.showQr(FURUSATO_TOWN_URL, '鹿追町 ふるさと納税', '鹿追町公式サイトのふるさと納税ページを開きます。'); }}>
-          <Icon name="qr" /> 町公式のふるさと納税ページをスマホで開く
+        <h3>{T.furusatoLead}</h3>
+        <p>{T.furusatoBody}</p>
+        <button type="button" className="btn btn-primary btn-xl" onClick={() => { track('gift_link', { target: 'town' }); app.showQr(FURUSATO_TOWN_URL, app.locale === 'ja' ? '鹿追町 ふるさと納税' : `Shikaoi — ${T.furusato}`, T.furusatoTownNote); }}>
+          <Icon name="qr" /> {T.furusatoTownBtn}
         </button>
-        <p className="hint" data-testid="furusato-portals">町の公式ページから、楽天ふるさと納税・ふるさとチョイス・さとふる・ふるなび などの寄附サイトへ進めます。ふるさと納税を装った偽サイトが確認されています。町の公式ページに掲載されたサイトからお申し込みください。</p>
+        <p className="hint" data-testid="furusato-portals">{T.furusatoPortals}</p>
       </div>
       {gifts.length > 0 && (
-        <section className="section">
-          <h3 className="section-title">受付中の返礼品</h3>
-          {gifts.map((g) => (
-            <div key={g.id} className="card gift-card">
-              <div className="card-title">{g.name}</div>
-              <div className="card-menu">{g.provider_name}{g.amount_yen ? `・寄附額 ${g.amount_yen.toLocaleString()}円` : ''}</div>
-              {g.links.map((l) => <button type="button" key={l.portal} className="btn btn-ghost" onClick={() => { track('gift_link', { gift_id: g.id, portal: l.portal }); app.showQr(l.url, g.name); }}>{l.portal}</button>)}
+        <section className="section" data-testid="gifts">
+          <h3 className="section-title">{T.recommendedGifts}<span className="count">{gifts.length}</span></h3>
+          {cats.length > 1 && (
+            <div className="chips">
+              <Chip on={!cat} onClick={() => setCat(null)}>{T.allSeasons}</Chip>
+              {cats.map((c) => <Chip key={c} on={cat === c} onClick={() => setCat(cat === c ? null : c)}>{GIFT_CAT[c][1]} {T[GIFT_CAT[c][0]]}</Chip>)}
             </div>
-          ))}
+          )}
+          <div className="gift-grid">{shown.map((g) => <GiftCard key={g.id} g={g} focus={focus === g.id} />)}</div>
+          {app.locale !== 'ja' && <p className="hint">{T.giftsJaOnly}</p>}
+          <p className="hint">{T.giftPhotoNote}</p>
+          <p className="hint">{T.giftAmountNote}</p>
         </section>
       )}
       <section className="section">
-        <h3 className="section-title">出品している町内の事業者（{providers.length}）</h3>
-        <p className="hint">鹿追町観光協会サイトで「ふるさと納税出品」と記載のある施設です。個別の返礼品・寄附額・受付状況は町公式ページ・各ポータルでご確認ください。</p>
+        <h3 className="section-title">{T.providers}（{providers.length}）</h3>
+        <p className="hint">{T.providersNote}</p>
         <div className="list">{providers.map((p) => <PlaceCard key={p.id} p={p} />)}</div>
       </section>
     </div>
@@ -79,18 +125,18 @@ export function UsefulInfo() {
     <div className="panel-scroll">
       <PanelHeader title={app.T.info} onBack={() => app.go('/')} />
       <section className="section">
-        <h3 className="section-title">緊急連絡先</h3>
+        <h3 className="section-title">{app.T.emergency}</h3>
         <ul className="emergency">
-          <li><strong>110</strong> 警察（事件・事故）</li>
-          <li><strong>119</strong> 消防・救急</li>
-          <li><strong>0156-66-1135</strong> 鹿追町観光インフォメーションデスク</li>
+          <li><strong>110</strong> {app.T.police}</li>
+          <li><strong>119</strong> {app.T.fireAmbulance}</li>
+          <li><strong>0156-66-1135</strong> {app.T.infoDesk}</li>
         </ul>
       </section>
       <section className="section">
-        <h3 className="section-title">施設</h3>
+        <h3 className="section-title">{app.T.facilitiesTitle}</h3>
         <div className="list">{services.map((p) => <PlaceCard key={p.id} p={p} />)}</div>
       </section>
-      <p className="hint">トイレ・駐車場・EV充電・ATM・バス停・病院・避難場所などは公式データの確認後に掲載します（現在未掲載）。</p>
+      <p className="hint">{app.T.infoPending}</p>
     </div>
   );
 }
@@ -100,8 +146,8 @@ export function Courses() {
   return (
     <div className="panel-scroll">
       <PanelHeader title={app.T.courses} onBack={() => app.go('/')} />
-      <div className="notice notice-info">モデルコース・旅程作成は準備中です（時間制約付きの旅程計算は次の開発段階で実装します）。</div>
-      <p className="hint">今は「グルメ」「観光・体験」から行き先を選び、「ここへ行く」で道案内をご利用ください。</p>
+      <div className="notice notice-info">{app.T.coursesPending}</div>
+      <p className="hint">{app.T.coursesHint}</p>
     </div>
   );
 }

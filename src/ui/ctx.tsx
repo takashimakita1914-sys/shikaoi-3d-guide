@@ -37,6 +37,10 @@ export interface AppCtx {
   showQr(url: string, title: string, note?: string): void;
   name(p: Place): string;
   summary(p: Place): string;
+  /** 構造化ラベルの言語選択（ja / en / 追加言語の訳。訳がなければ英語） */
+  L(ja: string, en?: string, extra?: Partial<Record<Locale, string>>): string;
+  /** 日付・数値書式用の BCP47 タグ */
+  intl: string;
 }
 
 export const Ctx = createContext<AppCtx>(null as unknown as AppCtx);

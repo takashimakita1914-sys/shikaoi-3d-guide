@@ -13,26 +13,26 @@ export function FoodPicker() {
     return m;
   }, [app.bundle]);
   const inputRef = useRef<HTMLInputElement>(null);
-  const groups: [string, string, string][] = [['meal', '食事', 'Meals'], ['sweets', 'スイーツ・乳製品', 'Sweets & dairy'], ['drink', 'カフェ', 'Cafe'], ['style', 'スタイル', 'Style']];
+  const groups = [['meal', 'grpMeal'], ['sweets', 'grpSweets'], ['drink', 'grpDrink'], ['style', 'grpStyle']] as const;
   return (
     <div className="panel-scroll">
       <PanelHeader title={app.T.findByDish} kicker={app.T.gourmet} onBack={() => app.go('/')} />
       <form className="searchbox" role="search" onSubmit={(e) => { e.preventDefault(); const q = inputRef.current?.value ?? ''; app.setSearch((s) => ({ ...s, q, food: [] })); track('search', { kind: 'text' }); app.go('/results'); }}>
         <Icon name="search" />
         <input ref={inputRef} defaultValue={app.search.q} placeholder={app.T.searchPlaceholder} aria-label={app.T.searchPlaceholder} enterKeyHint="search" />
-        <button type="submit" className="btn btn-primary">{app.locale === 'en' ? 'Search' : '検索'}</button>
+        <button type="submit" className="btn btn-primary">{app.T.search}</button>
       </form>
-      {groups.map(([g, ja, en]) => {
+      {groups.map(([g, key]) => {
         const list = cats.filter((c) => c.group === g && (count.get(c.id) ?? 0) > 0);
         if (!list.length) return null;
         return (
           <section key={g} className="section">
-            <h3 className="section-title">{app.locale === 'en' ? en : ja}</h3>
+            <h3 className="section-title">{app.T[key]}</h3>
             <div className="food-grid">
               {list.map((c) => (
                 <button type="button" key={c.id} className="food-tile" data-food={c.id} onClick={() => { app.setSearch((s) => ({ ...s, q: '', food: [c.id] })); track('category_search', { category: c.id }); app.go(`/food/${c.id}`); }}>
                   <span className="food-emoji" aria-hidden="true">{c.icon}</span>
-                  <span className="food-label">{app.locale === 'en' ? c.label_en : c.label}</span>
+                  <span className="food-label">{app.L(c.label, c.label_en, c.label_i18n)}</span>
                   <span className="food-count">{count.get(c.id)}</span>
                 </button>
               ))}
@@ -40,7 +40,7 @@ export function FoodPicker() {
           </section>
         );
       })}
-      <p className="hint">{app.locale === 'en' ? 'Only categories with registered places are shown.' : '登録済みのお店がある料理のみ表示しています。'}</p>
+      <p className="hint">{app.T.onlyRegistered}</p>
     </div>
   );
 }
@@ -70,23 +70,30 @@ export function Results({ food }: { food?: string }) {
   useEffect(() => { app.highlight(res.hits.map((h) => h.place.id)); }, [res]);
   useEffect(() => () => app.highlight(null), []);
   useEffect(() => { if (!res.hits.length) track('search_zero', { category: foodSel.join(',') || null, detail: Object.entries(s.filters).filter(([, v]) => v && (!Array.isArray(v) || v.length)).map(([k]) => k).join(',') || null }); }, [res.hits.length === 0, foodSel.join(), JSON.stringify(s.filters)]);
-  const title = food ? (cats.find((c) => c.id === food)?.[app.locale === 'en' ? 'label_en' : 'label'] ?? food) : s.q || (s.filters.openNow ? app.T.openNow : app.T.gourmet);
+  const fc = food ? cats.find((c) => c.id === food) : undefined;
+  const title = food ? (fc ? app.L(fc.label, fc.label_en, fc.label_i18n) : food) : s.q || (s.filters.openNow ? app.T.openNow : app.T.gourmet);
+  const relaxLabel = (key: string, ja: string) => {
+    if (app.locale === 'ja') return ja;
+    if (key === 'all') return app.T.removeAll;
+    const f = key.startsWith('attr:') ? FILTERS.find((x) => x.key === key.slice(5)) : FILTERS.find((x) => x.key === ({ openNow: 'open', budget: 'budget' } as Record<string, string>)[key]);
+    return f ? `${app.T.removeFilter}：${app.T[f.label]}` : app.T.removeFilter;
+  };
   const setFilters = (fn: (f: SearchFilters) => SearchFilters) => app.setSearch((x) => ({ ...x, filters: fn(x.filters) }));
   return (
     <div className="panel-scroll">
       <PanelHeader title={title} kicker={app.T.gourmet} onBack={() => app.go('/food')} />
-      <div className="chips" role="group" aria-label="絞り込み">
+      <div className="chips" role="group" aria-label={app.T.filters}>
         {FILTERS.map((f) => <Chip key={f.key} on={f.on(s.filters)} onClick={() => setFilters(f.apply)}>{app.T[f.label]}</Chip>)}
       </div>
       <div className="results-meta" aria-live="polite">
         <strong data-testid="result-count">{res.hits.length}</strong> {app.T.results}
         <span className="sep">・</span>
         <button type="button" className="link" onClick={() => app.setSearch((x) => ({ ...x, sort: x.sort === 'distance' ? 'recommended' : 'distance' }))}>
-          {app.T.sortBasis}：{res.sortBasis}
+          {app.T.sortBasis}：{s.sort === 'distance' ? app.T.sortDistance : app.T.sortRelevance}
         </button>
       </div>
       {res.excludedUnknown > 0 && (
-        <p className="hint">{app.locale === 'en' ? `${res.excludedUnknown} places are excluded because the condition is unconfirmed.` : `条件が未確認（価格・駐車場など）のため${res.excludedUnknown}件を除外しています。未確認は「対応」とみなしません。`}</p>
+        <p className="hint">{app.locale === 'ja' ? `条件が未確認（価格・駐車場など）のため${res.excludedUnknown}件を除外しています。未確認は「対応」とみなしません。` : `${res.excludedUnknown} ${app.T.excludedUnknown}`}</p>
       )}
       {res.hits.length === 0 ? (
         <div className="empty" data-testid="no-results">
@@ -99,9 +106,9 @@ export function Results({ food }: { food?: string }) {
               else if (r.key === 'budget') setFilters((f) => ({ ...f, budgetMax: null }));
               else if (r.key === 'distance') setFilters((f) => ({ ...f, maxKm: null }));
               else if (r.key.startsWith('attr:')) setFilters((f) => ({ ...f, attrs: f.attrs?.filter((a) => a !== r.key.slice(5)) }));
-            }}>{r.label}（{r.count}件）</button>
+            }}>{relaxLabel(r.key, r.label)}（{r.count}）</button>
           ))}
-          <button type="button" className="btn btn-ghost" onClick={() => app.go('/food')}>{app.locale === 'en' ? 'Choose another dish' : '別の料理を選ぶ'}</button>
+          <button type="button" className="btn btn-ghost" onClick={() => app.go('/food')}>{app.T.chooseAnother}</button>
         </div>
       ) : (
         <div className="list">

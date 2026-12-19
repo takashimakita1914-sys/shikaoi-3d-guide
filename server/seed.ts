@@ -21,7 +21,7 @@ export function seedIfEmpty(store: Store, opts: { bundlePath?: string; quiet?: b
         for (const it of items) ins.run(entity, it.id, JSON.stringify({ ...it, version: 1 }), it.publication_status ?? 'published', entity === 'places' ? it.id : entity === 'gifts' ? it.provider_place_id ?? null : null);
       };
       add('places', b.places); add('events', b.events); add('gifts', b.gifts); add('signage', b.signage);
-      add('alerts', b.alerts); add('restrictions', b.restrictions); add('food_categories', DEFAULT_FOOD_CATEGORIES);
+      add('alerts', b.alerts); add('restrictions', b.restrictions); add('food_categories', b.food_categories ?? DEFAULT_FOOD_CATEGORIES);
       store.db.prepare('INSERT INTO settings (key, data) VALUES (?, ?)').run('kiosk', JSON.stringify(b.kiosk));
       store.db.prepare('INSERT INTO settings (key, data) VALUES (?, ?)').run('sources', JSON.stringify(b.sources));
       store.audit(null, 'seed', null, null, null, JSON.stringify({ generated_at: b.generated_at, places: b.places.length }));

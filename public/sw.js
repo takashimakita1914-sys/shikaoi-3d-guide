@@ -7,6 +7,8 @@ const VERSION = 'sg-v1';
 const SHELL = `${VERSION}-shell`;
 const TILES = `${VERSION}-tiles`;
 const TILE_LIMIT = 3000;
+const PHOTOS = `${VERSION}-photos`; // 観光協会の写真：表示したものだけを保存（キャッシュ優先・上限件数あり）
+const PHOTO_LIMIT = 800;
 // 配置先のパス（GitHub Pages ではリポジトリ名の下）に合わせて相対で解決する
 const BASE = new URL('./', self.location).pathname;
 const PRECACHE = ['', 'index.html', 'data/bundle.json', 'data/roads.json', 'icon.svg', 'manifest.webmanifest'].map((p) => BASE + p);
@@ -52,6 +54,19 @@ async function tileCacheFirst(req) {
   return res;
 }
 
+async function photoCacheFirst(req) {
+  const cache = await caches.open(PHOTOS);
+  const hit = await cache.match(req);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res.ok) {
+    await cache.put(req, res.clone());
+    const keys = await cache.keys();
+    for (const k of keys.slice(0, Math.max(0, keys.length - PHOTO_LIMIT))) await cache.delete(k);
+  }
+  return res;
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -60,6 +75,7 @@ self.addEventListener('fetch', (e) => {
     if (url.pathname.startsWith('/api/admin') || url.pathname.startsWith('/admin') || url.pathname === '/api/analytics') return;
     if (url.pathname === '/api/public/bundle') return e.respondWith(networkFirst(req, '/api/public/bundle'));
     if (req.mode === 'navigate') return e.respondWith(networkFirst(req, BASE + 'index.html'));
+    if (url.pathname.startsWith(BASE + 'photos/')) return e.respondWith(photoCacheFirst(req).catch(() => Response.error()));
     return e.respondWith(networkFirst(req));
   }
   if (url.hostname === 'cyberjapandata.gsi.go.jp') return e.respondWith(tileCacheFirst(req).catch(() => Response.error()));

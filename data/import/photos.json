@@ -1,0 +1,3311 @@
+{
+ "credit": "写真：鹿追町観光協会",
+ "rights": "approved",
+ "rights_note": "鹿追町観光協会の写真は使用許諾済み（2026-12-19 発注者確認）",
+ "places": {
+  "great-fishing-shikaribetsu": [
+   {
+    "file": "photos/great-fishing-shikaribetsu/1.jpg",
+    "thumb": "photos/great-fishing-shikaribetsu/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/2/2_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/2",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/great-fishing-shikaribetsu/2.jpg",
+    "thumb": "photos/great-fishing-shikaribetsu/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/2/2_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/2",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/great-fishing-shikaribetsu/3.jpg",
+    "thumb": "photos/great-fishing-shikaribetsu/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/2/2_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/2",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/great-fishing-shikaribetsu/4.jpg",
+    "thumb": "photos/great-fishing-shikaribetsu/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/2/2_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/2",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/great-fishing-shikaribetsu/5.jpg",
+    "thumb": "photos/great-fishing-shikaribetsu/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/2/2_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/2",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/great-fishing-shikaribetsu/6.jpg",
+    "thumb": "photos/great-fishing-shikaribetsu/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/2/2_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/2",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   }
+  ],
+  "daisougen-no-chiisana-ie": [
+   {
+    "file": "photos/daisougen-no-chiisana-ie/1.jpg",
+    "thumb": "photos/daisougen-no-chiisana-ie/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/3/3_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/3",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/daisougen-no-chiisana-ie/2.jpg",
+    "thumb": "photos/daisougen-no-chiisana-ie/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/3/3_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/3",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/daisougen-no-chiisana-ie/3.jpg",
+    "thumb": "photos/daisougen-no-chiisana-ie/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/3/3_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/3",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/daisougen-no-chiisana-ie/4.jpg",
+    "thumb": "photos/daisougen-no-chiisana-ie/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/3/3_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/3",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/daisougen-no-chiisana-ie/5.jpg",
+    "thumb": "photos/daisougen-no-chiisana-ie/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/3/3_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/3",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/daisougen-no-chiisana-ie/6.jpg",
+    "thumb": "photos/daisougen-no-chiisana-ie/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/3/3_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/3",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   }
+  ],
+  "shikaoi-roku": [
+   {
+    "file": "photos/shikaoi-roku/1.jpg",
+    "thumb": "photos/shikaoi-roku/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/4/4_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/4",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaoi-roku/2.jpg",
+    "thumb": "photos/shikaoi-roku/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/4/4_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/4",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaoi-roku/3.jpg",
+    "thumb": "photos/shikaoi-roku/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/4/4_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/4",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shikaoi-roku/4.jpg",
+    "thumb": "photos/shikaoi-roku/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/4/4_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/4",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shikaoi-roku/5.jpg",
+    "thumb": "photos/shikaoi-roku/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/4/4_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/4",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 429
+   },
+   {
+    "file": "photos/shikaoi-roku/6.jpg",
+    "thumb": "photos/shikaoi-roku/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/4/4_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/4",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 429
+   }
+  ],
+  "nishikami-keiei-kumiai": [
+   {
+    "file": "photos/nishikami-keiei-kumiai/1.jpg",
+    "thumb": "photos/nishikami-keiei-kumiai/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/6/6_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/6",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/nishikami-keiei-kumiai/2.jpg",
+    "thumb": "photos/nishikami-keiei-kumiai/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/6/6_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/6",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 427
+   },
+   {
+    "file": "photos/nishikami-keiei-kumiai/3.jpg",
+    "thumb": "photos/nishikami-keiei-kumiai/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/6/6_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/6",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 427
+   },
+   {
+    "file": "photos/nishikami-keiei-kumiai/4.jpg",
+    "thumb": "photos/nishikami-keiei-kumiai/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/6/6_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/6",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 427
+   },
+   {
+    "file": "photos/nishikami-keiei-kumiai/5.jpg",
+    "thumb": "photos/nishikami-keiei-kumiai/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/6/6_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/6",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 427
+   },
+   {
+    "file": "photos/nishikami-keiei-kumiai/6.jpg",
+    "thumb": "photos/nishikami-keiei-kumiai/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/6/6_5.jpg",
+    "page_url": "https://www.shikaoi.net/detail/6",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 428
+   }
+  ],
+  "torisei-shikaoi": [
+   {
+    "file": "photos/torisei-shikaoi/1.jpg",
+    "thumb": "photos/torisei-shikaoi/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/7/7_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/7",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/torisei-shikaoi/2.jpg",
+    "thumb": "photos/torisei-shikaoi/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/7/7_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/7",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/torisei-shikaoi/3.jpg",
+    "thumb": "photos/torisei-shikaoi/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/7/7_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/7",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/torisei-shikaoi/4.jpg",
+    "thumb": "photos/torisei-shikaoi/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/7/7_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/7",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "bikkuri-sushi": [
+   {
+    "file": "photos/bikkuri-sushi/1.jpg",
+    "thumb": "photos/bikkuri-sushi/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/8/8_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/8",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/bikkuri-sushi/2.jpg",
+    "thumb": "photos/bikkuri-sushi/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/8/8_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/8",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/bikkuri-sushi/3.jpg",
+    "thumb": "photos/bikkuri-sushi/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/8/8_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/8",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/bikkuri-sushi/4.jpg",
+    "thumb": "photos/bikkuri-sushi/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/8/8_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/8",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/bikkuri-sushi/5.jpg",
+    "thumb": "photos/bikkuri-sushi/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/8/8_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/8",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/bikkuri-sushi/6.jpg",
+    "thumb": "photos/bikkuri-sushi/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/8/8_5.jpg",
+    "page_url": "https://www.shikaoi.net/detail/8",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "osakaya": [
+   {
+    "file": "photos/osakaya/1.jpg",
+    "thumb": "photos/osakaya/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/9/9_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/9",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/osakaya/2.jpg",
+    "thumb": "photos/osakaya/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/9/9_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/9",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 425
+   },
+   {
+    "file": "photos/osakaya/3.jpg",
+    "thumb": "photos/osakaya/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/9/9_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/9",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/osakaya/4.jpg",
+    "thumb": "photos/osakaya/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/9/9_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/9",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/osakaya/5.jpg",
+    "thumb": "photos/osakaya/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/9/9_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/9",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "hayakawa": [
+   {
+    "file": "photos/hayakawa/1.jpg",
+    "thumb": "photos/hayakawa/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/14/14_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/14",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hayakawa/2.jpg",
+    "thumb": "photos/hayakawa/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/14/14_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/14",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hayakawa/3.jpg",
+    "thumb": "photos/hayakawa/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/14/14_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/14",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "shokujidokoro-spot": [
+   {
+    "file": "photos/shokujidokoro-spot/1.jpg",
+    "thumb": "photos/shokujidokoro-spot/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/15/15_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/15",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shokujidokoro-spot/2.jpg",
+    "thumb": "photos/shokujidokoro-spot/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/15/15_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/15",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shokujidokoro-spot/3.jpg",
+    "thumb": "photos/shokujidokoro-spot/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/15/15_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/15",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shokujidokoro-spot/4.jpg",
+    "thumb": "photos/shokujidokoro-spot/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/15/15_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/15",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/shokujidokoro-spot/5.jpg",
+    "thumb": "photos/shokujidokoro-spot/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/15/15_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/15",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/shokujidokoro-spot/6.jpg",
+    "thumb": "photos/shokujidokoro-spot/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/15/15_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/15",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "yamabe-en": [
+   {
+    "file": "photos/yamabe-en/1.jpg",
+    "thumb": "photos/yamabe-en/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/17/17_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/17",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/yamabe-en/2.jpg",
+    "thumb": "photos/yamabe-en/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/17/17_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/17",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/yamabe-en/3.jpg",
+    "thumb": "photos/yamabe-en/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/17/17_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/17",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/yamabe-en/4.jpg",
+    "thumb": "photos/yamabe-en/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/17/17_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/17",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/yamabe-en/5.jpg",
+    "thumb": "photos/yamabe-en/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/17/17_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/17",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/yamabe-en/6.jpg",
+    "thumb": "photos/yamabe-en/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/17/17_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/17",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 429
+   }
+  ],
+  "country-home-fukei": [
+   {
+    "file": "photos/country-home-fukei/1.jpg",
+    "thumb": "photos/country-home-fukei/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/18/18_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/18",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/country-home-fukei/2.jpg",
+    "thumb": "photos/country-home-fukei/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/18/18_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/18",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/country-home-fukei/3.jpg",
+    "thumb": "photos/country-home-fukei/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/18/18_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/18",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/country-home-fukei/4.jpg",
+    "thumb": "photos/country-home-fukei/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/18/18_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/18",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/country-home-fukei/5.jpg",
+    "thumb": "photos/country-home-fukei/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/18/18_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/18",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/country-home-fukei/6.jpg",
+    "thumb": "photos/country-home-fukei/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/18/18_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/18",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "mori-no-kitchen-kawai": [
+   {
+    "file": "photos/mori-no-kitchen-kawai/1.jpg",
+    "thumb": "photos/mori-no-kitchen-kawai/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/19/19_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/19",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/mori-no-kitchen-kawai/2.jpg",
+    "thumb": "photos/mori-no-kitchen-kawai/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/19/19_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/19",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/mori-no-kitchen-kawai/3.jpg",
+    "thumb": "photos/mori-no-kitchen-kawai/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/19/19_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/19",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/mori-no-kitchen-kawai/4.jpg",
+    "thumb": "photos/mori-no-kitchen-kawai/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/19/19_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/19",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/mori-no-kitchen-kawai/5.jpg",
+    "thumb": "photos/mori-no-kitchen-kawai/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/19/19_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/19",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "roadhouse-nest": [
+   {
+    "file": "photos/roadhouse-nest/1.jpg",
+    "thumb": "photos/roadhouse-nest/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/20/20_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/20",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/roadhouse-nest/2.jpg",
+    "thumb": "photos/roadhouse-nest/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/20/20_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/20",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/roadhouse-nest/3.jpg",
+    "thumb": "photos/roadhouse-nest/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/20/20_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/20",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/roadhouse-nest/4.jpg",
+    "thumb": "photos/roadhouse-nest/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/20/20_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/20",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/roadhouse-nest/5.jpg",
+    "thumb": "photos/roadhouse-nest/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/20/20_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/20",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/roadhouse-nest/6.jpg",
+    "thumb": "photos/roadhouse-nest/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/20/20_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/20",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "michinoeki-shikaoi": [
+   {
+    "file": "photos/michinoeki-shikaoi/1.jpg",
+    "thumb": "photos/michinoeki-shikaoi/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/michinoeki-shikaoi/2.jpg",
+    "thumb": "photos/michinoeki-shikaoi/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/michinoeki-shikaoi/3.jpg",
+    "thumb": "photos/michinoeki-shikaoi/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/michinoeki-shikaoi/4.jpg",
+    "thumb": "photos/michinoeki-shikaoi/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/michinoeki-shikaoi/5.jpg",
+    "thumb": "photos/michinoeki-shikaoi/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/michinoeki-shikaoi/6.jpg",
+    "thumb": "photos/michinoeki-shikaoi/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_5.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "michinoeki-urimaku": [
+   {
+    "file": "photos/michinoeki-urimaku/1.jpg",
+    "thumb": "photos/michinoeki-urimaku/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/23/23_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/23",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/michinoeki-urimaku/2.jpg",
+    "thumb": "photos/michinoeki-urimaku/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/23/23_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/23",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/michinoeki-urimaku/3.jpg",
+    "thumb": "photos/michinoeki-urimaku/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/23/23_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/23",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/michinoeki-urimaku/4.jpg",
+    "thumb": "photos/michinoeki-urimaku/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/23/23_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/23",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/michinoeki-urimaku/5.jpg",
+    "thumb": "photos/michinoeki-urimaku/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/23/23_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/23",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/michinoeki-urimaku/6.jpg",
+    "thumb": "photos/michinoeki-urimaku/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/23/23_5.jpg",
+    "page_url": "https://www.shikaoi.net/detail/23",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "hotel-fusui": [
+   {
+    "file": "photos/hotel-fusui/1.jpg",
+    "thumb": "photos/hotel-fusui/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/25/25_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/25",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hotel-fusui/2.jpg",
+    "thumb": "photos/hotel-fusui/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/25/25_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/25",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hotel-fusui/3.jpg",
+    "thumb": "photos/hotel-fusui/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/25/25_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/25",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hotel-fusui/4.jpg",
+    "thumb": "photos/hotel-fusui/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/25/25_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/25",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hotel-fusui/5.jpg",
+    "thumb": "photos/hotel-fusui/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/25/25_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/25",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hotel-fusui/6.jpg",
+    "thumb": "photos/hotel-fusui/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/25/25_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/25",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "tokachi-shikaoi-soba": [
+   {
+    "file": "photos/tokachi-shikaoi-soba/1.jpg",
+    "thumb": "photos/tokachi-shikaoi-soba/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/26/26_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/26",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/tokachi-shikaoi-soba/2.jpg",
+    "thumb": "photos/tokachi-shikaoi-soba/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/26/26_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/26",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/tokachi-shikaoi-soba/3.jpg",
+    "thumb": "photos/tokachi-shikaoi-soba/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/26/26_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/26",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/tokachi-shikaoi-soba/4.jpg",
+    "thumb": "photos/tokachi-shikaoi-soba/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/26/26_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/26",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/tokachi-shikaoi-soba/5.jpg",
+    "thumb": "photos/tokachi-shikaoi-soba/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/26/26_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/26",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/tokachi-shikaoi-soba/6.jpg",
+    "thumb": "photos/tokachi-shikaoi-soba/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/26/26_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/26",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "hirayama-ryokan": [
+   {
+    "file": "photos/hirayama-ryokan/1.jpg",
+    "thumb": "photos/hirayama-ryokan/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/27/27_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/27",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hirayama-ryokan/2.jpg",
+    "thumb": "photos/hirayama-ryokan/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/27/27_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/27",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hirayama-ryokan/3.jpg",
+    "thumb": "photos/hirayama-ryokan/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/27/27_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/27",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hirayama-ryokan/4.jpg",
+    "thumb": "photos/hirayama-ryokan/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/27/27_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/27",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hirayama-ryokan/5.jpg",
+    "thumb": "photos/hirayama-ryokan/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/27/27_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/27",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hirayama-ryokan/6.jpg",
+    "thumb": "photos/hirayama-ryokan/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/27/27_6.jpg",
+    "page_url": "https://www.shikaoi.net/detail/27",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "kanda-nissho-museum": [
+   {
+    "file": "photos/kanda-nissho-museum/1.jpg",
+    "thumb": "photos/kanda-nissho-museum/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/31/31_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/31",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kanda-nissho-museum/2.jpg",
+    "thumb": "photos/kanda-nissho-museum/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/31/31_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/31",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kanda-nissho-museum/3.jpg",
+    "thumb": "photos/kanda-nissho-museum/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/31/31_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/31",
+    "retrieved_at": "2026-12-19",
+    "w": 740,
+    "h": 400
+   },
+   {
+    "file": "photos/kanda-nissho-museum/4.jpg",
+    "thumb": "photos/kanda-nissho-museum/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/31/31_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/31",
+    "retrieved_at": "2026-12-19",
+    "w": 740,
+    "h": 400
+   },
+   {
+    "file": "photos/kanda-nissho-museum/5.jpg",
+    "thumb": "photos/kanda-nissho-museum/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/31/31_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/31",
+    "retrieved_at": "2026-12-19",
+    "w": 740,
+    "h": 400
+   },
+   {
+    "file": "photos/kanda-nissho-museum/6.jpg",
+    "thumb": "photos/kanda-nissho-museum/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/31/31_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/31",
+    "retrieved_at": "2026-12-19",
+    "w": 740,
+    "h": 400
+   }
+  ],
+  "fukuhara-art-museum": [
+   {
+    "file": "photos/fukuhara-art-museum/1.jpg",
+    "thumb": "photos/fukuhara-art-museum/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/32/32_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/32",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/fukuhara-art-museum/2.jpg",
+    "thumb": "photos/fukuhara-art-museum/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/32/32_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/32",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/fukuhara-art-museum/3.jpg",
+    "thumb": "photos/fukuhara-art-museum/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/32/32_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/32",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/fukuhara-art-museum/4.jpg",
+    "thumb": "photos/fukuhara-art-museum/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/32/32_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/32",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "riding-park": [
+   {
+    "file": "photos/riding-park/1.jpg",
+    "thumb": "photos/riding-park/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/33/33_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/33",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/riding-park/2.jpg",
+    "thumb": "photos/riding-park/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/33/33_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/33",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/riding-park/3.jpg",
+    "thumb": "photos/riding-park/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/33/33_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/33",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "shikaribetsu-nature-center": [
+   {
+    "file": "photos/shikaribetsu-nature-center/1.jpg",
+    "thumb": "photos/shikaribetsu-nature-center/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/34/34_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/34",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaribetsu-nature-center/2.jpg",
+    "thumb": "photos/shikaribetsu-nature-center/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/34/34_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/34",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaribetsu-nature-center/3.jpg",
+    "thumb": "photos/shikaribetsu-nature-center/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/34/34_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/34",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shikaribetsu-nature-center/4.jpg",
+    "thumb": "photos/shikaribetsu-nature-center/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/34/34_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/34",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shikaribetsu-nature-center/5.jpg",
+    "thumb": "photos/shikaribetsu-nature-center/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/34/34_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/34",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shikaribetsu-nature-center/6.jpg",
+    "thumb": "photos/shikaribetsu-nature-center/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/34/34_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/34",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   }
+  ],
+  "lake-shikaribetsu": [
+   {
+    "file": "photos/lake-shikaribetsu/1.jpg",
+    "thumb": "photos/lake-shikaribetsu/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/36/36_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/36",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/lake-shikaribetsu/2.jpg",
+    "thumb": "photos/lake-shikaribetsu/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/36/36_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/36",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/lake-shikaribetsu/3.jpg",
+    "thumb": "photos/lake-shikaribetsu/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/36/36_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/36",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/lake-shikaribetsu/4.jpg",
+    "thumb": "photos/lake-shikaribetsu/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/36/36_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/36",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/lake-shikaribetsu/5.jpg",
+    "thumb": "photos/lake-shikaribetsu/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/36/36_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/36",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/lake-shikaribetsu/6.jpg",
+    "thumb": "photos/lake-shikaribetsu/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/36/36_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/36",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   }
+  ],
+  "ougigahara-observatory": [
+   {
+    "file": "photos/ougigahara-observatory/1.jpg",
+    "thumb": "photos/ougigahara-observatory/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/38/38_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/38",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "shikaribetsukyo-campsite": [
+   {
+    "file": "photos/shikaribetsukyo-campsite/1.jpg",
+    "thumb": "photos/shikaribetsukyo-campsite/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/42/42_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/42",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaribetsukyo-campsite/2.jpg",
+    "thumb": "photos/shikaribetsukyo-campsite/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/42/42_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/42",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaribetsukyo-campsite/3.jpg",
+    "thumb": "photos/shikaribetsukyo-campsite/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/42/42_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/42",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shikaribetsukyo-campsite/4.jpg",
+    "thumb": "photos/shikaribetsukyo-campsite/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/42/42_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/42",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shikaribetsukyo-campsite/5.jpg",
+    "thumb": "photos/shikaribetsukyo-campsite/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/42/42_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/42",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "shikaribetsu-north-campsite": [
+   {
+    "file": "photos/shikaribetsu-north-campsite/1.jpg",
+    "thumb": "photos/shikaribetsu-north-campsite/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/43/43_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/43",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaribetsu-north-campsite/2.jpg",
+    "thumb": "photos/shikaribetsu-north-campsite/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/43/43_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/43",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaribetsu-north-campsite/3.jpg",
+    "thumb": "photos/shikaribetsu-north-campsite/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/43/43_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/43",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 429
+   },
+   {
+    "file": "photos/shikaribetsu-north-campsite/4.jpg",
+    "thumb": "photos/shikaribetsu-north-campsite/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/43/43_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/43",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 429
+   },
+   {
+    "file": "photos/shikaribetsu-north-campsite/5.jpg",
+    "thumb": "photos/shikaribetsu-north-campsite/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/43/43_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/43",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 429
+   }
+  ],
+  "boreal-forest": [
+   {
+    "file": "photos/boreal-forest/1.jpg",
+    "thumb": "photos/boreal-forest/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/44/44_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/44",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/boreal-forest/2.jpg",
+    "thumb": "photos/boreal-forest/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/44/44_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/44",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/boreal-forest/3.jpg",
+    "thumb": "photos/boreal-forest/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/44/44_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/44",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/boreal-forest/4.jpg",
+    "thumb": "photos/boreal-forest/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/44/44_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/44",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/boreal-forest/5.jpg",
+    "thumb": "photos/boreal-forest/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/44/44_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/44",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/boreal-forest/6.jpg",
+    "thumb": "photos/boreal-forest/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/44/44_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/44",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "hot-air": [
+   {
+    "file": "photos/hot-air/1.jpg",
+    "thumb": "photos/hot-air/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/45/45_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/45",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hot-air/2.jpg",
+    "thumb": "photos/hot-air/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/45/45_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/45",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hot-air/3.jpg",
+    "thumb": "photos/hot-air/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/45/45_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/45",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hot-air/4.jpg",
+    "thumb": "photos/hot-air/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/45/45_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/45",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hot-air/5.jpg",
+    "thumb": "photos/hot-air/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/45/45_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/45",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hot-air/6.jpg",
+    "thumb": "photos/hot-air/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/45/45_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/45",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "my-stable": [
+   {
+    "file": "photos/my-stable/1.jpg",
+    "thumb": "photos/my-stable/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/47/47_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/47",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/my-stable/2.jpg",
+    "thumb": "photos/my-stable/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/47/47_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/47",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/my-stable/3.jpg",
+    "thumb": "photos/my-stable/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/47/47_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/47",
+    "retrieved_at": "2026-12-19",
+    "w": 600,
+    "h": 400
+   },
+   {
+    "file": "photos/my-stable/4.jpg",
+    "thumb": "photos/my-stable/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/47/47_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/47",
+    "retrieved_at": "2026-12-19",
+    "w": 600,
+    "h": 400
+   },
+   {
+    "file": "photos/my-stable/5.jpg",
+    "thumb": "photos/my-stable/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/47/47_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/47",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/my-stable/6.jpg",
+    "thumb": "photos/my-stable/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/47/47_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/47",
+    "retrieved_at": "2026-12-19",
+    "w": 600,
+    "h": 400
+   }
+  ],
+  "wild-west-riders-club": [
+   {
+    "file": "photos/wild-west-riders-club/1.jpg",
+    "thumb": "photos/wild-west-riders-club/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/48/48_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/48",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 429
+   },
+   {
+    "file": "photos/wild-west-riders-club/2.jpg",
+    "thumb": "photos/wild-west-riders-club/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/48/48_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/48",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 429
+   },
+   {
+    "file": "photos/wild-west-riders-club/3.jpg",
+    "thumb": "photos/wild-west-riders-club/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/48/48_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/48",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 429
+   },
+   {
+    "file": "photos/wild-west-riders-club/4.jpg",
+    "thumb": "photos/wild-west-riders-club/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/48/48_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/48",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 428
+   },
+   {
+    "file": "photos/wild-west-riders-club/5.jpg",
+    "thumb": "photos/wild-west-riders-club/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/48/48_5.jpg",
+    "page_url": "https://www.shikaoi.net/detail/48",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 429
+   },
+   {
+    "file": "photos/wild-west-riders-club/6.jpg",
+    "thumb": "photos/wild-west-riders-club/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/48/48_6.jpg",
+    "page_url": "https://www.shikaoi.net/detail/48",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 428
+   }
+  ],
+  "shinki-itten": [
+   {
+    "file": "photos/shinki-itten/1.jpg",
+    "thumb": "photos/shinki-itten/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/49/49_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/49",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shinki-itten/2.jpg",
+    "thumb": "photos/shinki-itten/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/49/49_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/49",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shinki-itten/3.jpg",
+    "thumb": "photos/shinki-itten/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/49/49_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/49",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shinki-itten/4.jpg",
+    "thumb": "photos/shinki-itten/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/49/49_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/49",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 492
+   },
+   {
+    "file": "photos/shinki-itten/5.jpg",
+    "thumb": "photos/shinki-itten/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/49/49_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/49",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 492
+   },
+   {
+    "file": "photos/shinki-itten/6.jpg",
+    "thumb": "photos/shinki-itten/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/49/49_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/49",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 492
+   }
+  ],
+  "hananeko-bakery": [
+   {
+    "file": "photos/hananeko-bakery/1.jpg",
+    "thumb": "photos/hananeko-bakery/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/50/50_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/50",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hananeko-bakery/2.jpg",
+    "thumb": "photos/hananeko-bakery/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/50/50_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/50",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hananeko-bakery/3.jpg",
+    "thumb": "photos/hananeko-bakery/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/50/50_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/50",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hananeko-bakery/4.jpg",
+    "thumb": "photos/hananeko-bakery/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/50/50_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/50",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hananeko-bakery/5.jpg",
+    "thumb": "photos/hananeko-bakery/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/50/50_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/50",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hananeko-bakery/6.jpg",
+    "thumb": "photos/hananeko-bakery/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/50/50_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/50",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "senjo-kuzure": [
+   {
+    "file": "photos/senjo-kuzure/1.jpg",
+    "thumb": "photos/senjo-kuzure/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/51/51_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/51",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 429
+   }
+  ],
+  "shinonome-ko": [
+   {
+    "file": "photos/shinonome-ko/1.jpg",
+    "thumb": "photos/shinonome-ko/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/52/52_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/52",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "shikaribetsu-kyo": [
+   {
+    "file": "photos/shikaribetsu-kyo/1.jpg",
+    "thumb": "photos/shikaribetsu-kyo/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/53/53_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/53",
+    "retrieved_at": "2026-12-19",
+    "w": 468,
+    "h": 640
+   }
+  ],
+  "cafe-mahalo": [
+   {
+    "file": "photos/cafe-mahalo/1.jpg",
+    "thumb": "photos/cafe-mahalo/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/55/55_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/55",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/cafe-mahalo/2.jpg",
+    "thumb": "photos/cafe-mahalo/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/55/55_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/55",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/cafe-mahalo/3.jpg",
+    "thumb": "photos/cafe-mahalo/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/55/55_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/55",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/cafe-mahalo/4.jpg",
+    "thumb": "photos/cafe-mahalo/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/55/55_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/55",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/cafe-mahalo/5.jpg",
+    "thumb": "photos/cafe-mahalo/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/55/55_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/55",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/cafe-mahalo/6.jpg",
+    "thumb": "photos/cafe-mahalo/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/55/55_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/55",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "shikaoi-cheese": [
+   {
+    "file": "photos/shikaoi-cheese/1.jpg",
+    "thumb": "photos/shikaoi-cheese/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/60/60_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/60",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaoi-cheese/2.jpg",
+    "thumb": "photos/shikaoi-cheese/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/60/60_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/60",
+    "retrieved_at": "2026-12-19",
+    "w": 1000,
+    "h": 665
+   },
+   {
+    "file": "photos/shikaoi-cheese/3.jpg",
+    "thumb": "photos/shikaoi-cheese/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/60/60_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/60",
+    "retrieved_at": "2026-12-19",
+    "w": 1000,
+    "h": 665
+   },
+   {
+    "file": "photos/shikaoi-cheese/4.jpg",
+    "thumb": "photos/shikaoi-cheese/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/60/60_5.jpg",
+    "page_url": "https://www.shikaoi.net/detail/60",
+    "retrieved_at": "2026-12-19",
+    "w": 1000,
+    "h": 665
+   }
+  ],
+  "shikaribetsu-onsen": [
+   {
+    "file": "photos/shikaribetsu-onsen/1.jpg",
+    "thumb": "photos/shikaribetsu-onsen/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/61/61_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/61",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaribetsu-onsen/2.jpg",
+    "thumb": "photos/shikaribetsu-onsen/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/61/61_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/61",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shikaribetsu-onsen/3.jpg",
+    "thumb": "photos/shikaribetsu-onsen/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/61/61_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/61",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shikaribetsu-onsen/4.jpg",
+    "thumb": "photos/shikaribetsu-onsen/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/61/61_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/61",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "shikaribetsu-river-park-golf": [
+   {
+    "file": "photos/shikaribetsu-river-park-golf/1.jpg",
+    "thumb": "photos/shikaribetsu-river-park-golf/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/63/63_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/63",
+    "retrieved_at": "2026-12-19",
+    "w": 426,
+    "h": 640
+   }
+  ],
+  "sakura-promenade": [
+   {
+    "file": "photos/sakura-promenade/1.jpg",
+    "thumb": "photos/sakura-promenade/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/65/65_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/65",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/sakura-promenade/2.jpg",
+    "thumb": "photos/sakura-promenade/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/65/65_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/65",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/sakura-promenade/3.jpg",
+    "thumb": "photos/sakura-promenade/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/65/65_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/65",
+    "retrieved_at": "2026-12-19",
+    "w": 643,
+    "h": 428
+   }
+  ],
+  "cafe-enju": [
+   {
+    "file": "photos/cafe-enju/1.jpg",
+    "thumb": "photos/cafe-enju/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/66/66_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/66",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/cafe-enju/2.jpg",
+    "thumb": "photos/cafe-enju/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/66/66_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/66",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/cafe-enju/3.jpg",
+    "thumb": "photos/cafe-enju/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/66/66_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/66",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/cafe-enju/4.jpg",
+    "thumb": "photos/cafe-enju/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/66/66_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/66",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "hokuren-gs-shikaoi": [
+   {
+    "file": "photos/hokuren-gs-shikaoi/1.jpg",
+    "thumb": "photos/hokuren-gs-shikaoi/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/67/67_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/67",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hokuren-gs-shikaoi/2.jpg",
+    "thumb": "photos/hokuren-gs-shikaoi/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/67/67_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/67",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hokuren-gs-shikaoi/3.jpg",
+    "thumb": "photos/hokuren-gs-shikaoi/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/67/67_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/67",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/hokuren-gs-shikaoi/4.jpg",
+    "thumb": "photos/hokuren-gs-shikaoi/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/67/67_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/67",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "a-coop-shikaoi": [
+   {
+    "file": "photos/a-coop-shikaoi/1.jpg",
+    "thumb": "photos/a-coop-shikaoi/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/68/68_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/68",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/a-coop-shikaoi/2.jpg",
+    "thumb": "photos/a-coop-shikaoi/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/68/68_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/68",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/a-coop-shikaoi/3.jpg",
+    "thumb": "photos/a-coop-shikaoi/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/68/68_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/68",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/a-coop-shikaoi/4.jpg",
+    "thumb": "photos/a-coop-shikaoi/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/68/68_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/68",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/a-coop-shikaoi/5.jpg",
+    "thumb": "photos/a-coop-shikaoi/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/68/68_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/68",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/a-coop-shikaoi/6.jpg",
+    "thumb": "photos/a-coop-shikaoi/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/68/68_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/68",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "mushing-works": [
+   {
+    "file": "photos/mushing-works/1.jpg",
+    "thumb": "photos/mushing-works/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/69/69_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/69",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/mushing-works/2.jpg",
+    "thumb": "photos/mushing-works/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/69/69_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/69",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/mushing-works/3.jpg",
+    "thumb": "photos/mushing-works/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/69/69_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/69",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/mushing-works/4.jpg",
+    "thumb": "photos/mushing-works/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/69/69_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/69",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/mushing-works/5.jpg",
+    "thumb": "photos/mushing-works/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/69/69_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/69",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/mushing-works/6.jpg",
+    "thumb": "photos/mushing-works/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/69/69_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/69",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   }
+  ],
+  "kotan-venue": [
+   {
+    "file": "photos/kotan-venue/1.jpg",
+    "thumb": "photos/kotan-venue/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/70/70_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/70",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kotan-venue/2.jpg",
+    "thumb": "photos/kotan-venue/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/70/70_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/70",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kotan-venue/3.jpg",
+    "thumb": "photos/kotan-venue/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/70/70_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/70",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/kotan-venue/4.jpg",
+    "thumb": "photos/kotan-venue/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/70/70_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/70",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/kotan-venue/5.jpg",
+    "thumb": "photos/kotan-venue/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/70/70_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/70",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/kotan-venue/6.jpg",
+    "thumb": "photos/kotan-venue/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/70/70_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/70",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "kamokudo": [
+   {
+    "file": "photos/kamokudo/1.jpg",
+    "thumb": "photos/kamokudo/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/73/73_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/73",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kamokudo/2.jpg",
+    "thumb": "photos/kamokudo/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/73/73_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/73",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kamokudo/3.jpg",
+    "thumb": "photos/kamokudo/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/73/73_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/73",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/kamokudo/4.jpg",
+    "thumb": "photos/kamokudo/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/73/73_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/73",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/kamokudo/5.jpg",
+    "thumb": "photos/kamokudo/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/73/73_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/73",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/kamokudo/6.jpg",
+    "thumb": "photos/kamokudo/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/73/73_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/73",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "kanno-onsen": [
+   {
+    "file": "photos/kanno-onsen/1.jpg",
+    "thumb": "photos/kanno-onsen/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/74/74_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/74",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kanno-onsen/2.jpg",
+    "thumb": "photos/kanno-onsen/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/74/74_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/74",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kanno-onsen/3.jpg",
+    "thumb": "photos/kanno-onsen/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/74/74_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/74",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kanno-onsen/4.jpg",
+    "thumb": "photos/kanno-onsen/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/74/74_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/74",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/kanno-onsen/5.jpg",
+    "thumb": "photos/kanno-onsen/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/74/74_10.jpg",
+    "page_url": "https://www.shikaoi.net/detail/74",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/kanno-onsen/6.jpg",
+    "thumb": "photos/kanno-onsen/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/74/74_11.jpg",
+    "page_url": "https://www.shikaoi.net/detail/74",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "shikaoi-sausage-factory": [
+   {
+    "file": "photos/shikaoi-sausage-factory/1.jpg",
+    "thumb": "photos/shikaoi-sausage-factory/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/76/76_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/76",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaoi-sausage-factory/2.jpg",
+    "thumb": "photos/shikaoi-sausage-factory/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/76/76_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/76",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaoi-sausage-factory/3.jpg",
+    "thumb": "photos/shikaoi-sausage-factory/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/76/76_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/76",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaoi-sausage-factory/4.jpg",
+    "thumb": "photos/shikaoi-sausage-factory/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/76/76_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/76",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaoi-sausage-factory/5.jpg",
+    "thumb": "photos/shikaoi-sausage-factory/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/76/76_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/76",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/shikaoi-sausage-factory/6.jpg",
+    "thumb": "photos/shikaoi-sausage-factory/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/76/76_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/76",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   }
+  ],
+  "bell-veggy": [
+   {
+    "file": "photos/bell-veggy/1.jpg",
+    "thumb": "photos/bell-veggy/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/78/78_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/78",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/bell-veggy/2.jpg",
+    "thumb": "photos/bell-veggy/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/78/78_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/78",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/bell-veggy/3.jpg",
+    "thumb": "photos/bell-veggy/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/78/78_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/78",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/bell-veggy/4.jpg",
+    "thumb": "photos/bell-veggy/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/78/78_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/78",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/bell-veggy/5.jpg",
+    "thumb": "photos/bell-veggy/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/78/78_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/78",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/bell-veggy/6.jpg",
+    "thumb": "photos/bell-veggy/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/78/78_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/78",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   }
+  ],
+  "cafe-mubanchi": [
+   {
+    "file": "photos/cafe-mubanchi/1.jpg",
+    "thumb": "photos/cafe-mubanchi/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/79/79_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/79",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/cafe-mubanchi/2.jpg",
+    "thumb": "photos/cafe-mubanchi/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/79/79_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/79",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/cafe-mubanchi/3.jpg",
+    "thumb": "photos/cafe-mubanchi/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/79/79_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/79",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/cafe-mubanchi/4.jpg",
+    "thumb": "photos/cafe-mubanchi/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/79/79_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/79",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/cafe-mubanchi/5.jpg",
+    "thumb": "photos/cafe-mubanchi/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/79/79_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/79",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/cafe-mubanchi/6.jpg",
+    "thumb": "photos/cafe-mubanchi/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/79/79_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/79",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "asano-seika": [
+   {
+    "file": "photos/asano-seika/1.jpg",
+    "thumb": "photos/asano-seika/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/81/81_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/81",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/asano-seika/2.jpg",
+    "thumb": "photos/asano-seika/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/81/81_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/81",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/asano-seika/3.jpg",
+    "thumb": "photos/asano-seika/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/81/81_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/81",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/asano-seika/4.jpg",
+    "thumb": "photos/asano-seika/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/81/81_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/81",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "shirakaba-to-kaze": [
+   {
+    "file": "photos/shirakaba-to-kaze/1.jpg",
+    "thumb": "photos/shirakaba-to-kaze/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/82/82_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/82",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/shirakaba-to-kaze/2.jpg",
+    "thumb": "photos/shirakaba-to-kaze/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/82/82_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/82",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shirakaba-to-kaze/3.jpg",
+    "thumb": "photos/shirakaba-to-kaze/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/82/82_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/82",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shirakaba-to-kaze/4.jpg",
+    "thumb": "photos/shirakaba-to-kaze/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/82/82_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/82",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shirakaba-to-kaze/5.jpg",
+    "thumb": "photos/shirakaba-to-kaze/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/82/82_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/82",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/shirakaba-to-kaze/6.jpg",
+    "thumb": "photos/shirakaba-to-kaze/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/82/82_5.jpg",
+    "page_url": "https://www.shikaoi.net/detail/82",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "country-papa": [
+   {
+    "file": "photos/country-papa/1.jpg",
+    "thumb": "photos/country-papa/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/83/83_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/83",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/country-papa/2.jpg",
+    "thumb": "photos/country-papa/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/83/83_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/83",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/country-papa/3.jpg",
+    "thumb": "photos/country-papa/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/83/83_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/83",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/country-papa/4.jpg",
+    "thumb": "photos/country-papa/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/83/1_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/83",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/country-papa/5.jpg",
+    "thumb": "photos/country-papa/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/83/1_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/83",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   },
+   {
+    "file": "photos/country-papa/6.jpg",
+    "thumb": "photos/country-papa/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/83/1_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/83",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 426
+   }
+  ],
+  "nizen": [
+   {
+    "file": "photos/nizen/1.jpg",
+    "thumb": "photos/nizen/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/86/86_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/86",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/nizen/2.jpg",
+    "thumb": "photos/nizen/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/86/86_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/86",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/nizen/3.jpg",
+    "thumb": "photos/nizen/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/86/86_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/86",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/nizen/4.jpg",
+    "thumb": "photos/nizen/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/86/86_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/86",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/nizen/5.jpg",
+    "thumb": "photos/nizen/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/86/86_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/86",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/nizen/6.jpg",
+    "thumb": "photos/nizen/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/86/86_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/86",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "yakiniku-maruyoshi": [
+   {
+    "file": "photos/yakiniku-maruyoshi/1.jpg",
+    "thumb": "photos/yakiniku-maruyoshi/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/87/87_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/87",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/yakiniku-maruyoshi/2.jpg",
+    "thumb": "photos/yakiniku-maruyoshi/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/87/87_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/87",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/yakiniku-maruyoshi/3.jpg",
+    "thumb": "photos/yakiniku-maruyoshi/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/87/87_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/87",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/yakiniku-maruyoshi/4.jpg",
+    "thumb": "photos/yakiniku-maruyoshi/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/87/87_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/87",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/yakiniku-maruyoshi/5.jpg",
+    "thumb": "photos/yakiniku-maruyoshi/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/87/87_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/87",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/yakiniku-maruyoshi/6.jpg",
+    "thumb": "photos/yakiniku-maruyoshi/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/87/87_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/87",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "tomaru-cafe": [
+   {
+    "file": "photos/tomaru-cafe/1.jpg",
+    "thumb": "photos/tomaru-cafe/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/88/88_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/88",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/tomaru-cafe/2.jpg",
+    "thumb": "photos/tomaru-cafe/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/88/88_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/88",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/tomaru-cafe/3.jpg",
+    "thumb": "photos/tomaru-cafe/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/88/88_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/88",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/tomaru-cafe/4.jpg",
+    "thumb": "photos/tomaru-cafe/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/88/88_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/88",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/tomaru-cafe/5.jpg",
+    "thumb": "photos/tomaru-cafe/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/88/88_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/88",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/tomaru-cafe/6.jpg",
+    "thumb": "photos/tomaru-cafe/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/88/88_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/88",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ],
+  "yukiakari-kurobuta": [
+   {
+    "file": "photos/yukiakari-kurobuta/1.jpg",
+    "thumb": "photos/yukiakari-kurobuta/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/89/89_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/89",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/yukiakari-kurobuta/2.jpg",
+    "thumb": "photos/yukiakari-kurobuta/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/89/89_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/89",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/yukiakari-kurobuta/3.jpg",
+    "thumb": "photos/yukiakari-kurobuta/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/89/89_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/89",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/yukiakari-kurobuta/4.jpg",
+    "thumb": "photos/yukiakari-kurobuta/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/89/89_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/89",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/yukiakari-kurobuta/5.jpg",
+    "thumb": "photos/yukiakari-kurobuta/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/89/89_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/89",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/yukiakari-kurobuta/6.jpg",
+    "thumb": "photos/yukiakari-kurobuta/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/89/89_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/89",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   }
+  ],
+  "izakaya-shinmachi": [
+   {
+    "file": "photos/izakaya-shinmachi/1.jpg",
+    "thumb": "photos/izakaya-shinmachi/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/92/92_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/92",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/izakaya-shinmachi/2.jpg",
+    "thumb": "photos/izakaya-shinmachi/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/92/92_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/92",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 425
+   },
+   {
+    "file": "photos/izakaya-shinmachi/3.jpg",
+    "thumb": "photos/izakaya-shinmachi/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/92/92_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/92",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 425
+   },
+   {
+    "file": "photos/izakaya-shinmachi/4.jpg",
+    "thumb": "photos/izakaya-shinmachi/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/92/92_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/92",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 425
+   }
+  ],
+  "snack-urara": [
+   {
+    "file": "photos/snack-urara/1.jpg",
+    "thumb": "photos/snack-urara/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/93/93_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/93",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/snack-urara/2.jpg",
+    "thumb": "photos/snack-urara/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/93/93_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/93",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 425
+   },
+   {
+    "file": "photos/snack-urara/3.jpg",
+    "thumb": "photos/snack-urara/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/93/93_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/93",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 425
+   },
+   {
+    "file": "photos/snack-urara/4.jpg",
+    "thumb": "photos/snack-urara/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/93/93_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/93",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 425
+   }
+  ],
+  "soba-kato": [
+   {
+    "file": "photos/soba-kato/1.jpg",
+    "thumb": "photos/soba-kato/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/94/94_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/94",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/soba-kato/2.jpg",
+    "thumb": "photos/soba-kato/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/94/94_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/94",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/soba-kato/3.jpg",
+    "thumb": "photos/soba-kato/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/94/94_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/94",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/soba-kato/4.jpg",
+    "thumb": "photos/soba-kato/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/94/1_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/94",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 852
+   },
+   {
+    "file": "photos/soba-kato/5.jpg",
+    "thumb": "photos/soba-kato/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/94/1_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/94",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 852
+   },
+   {
+    "file": "photos/soba-kato/6.jpg",
+    "thumb": "photos/soba-kato/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/94/1_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/94",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 852
+   }
+  ],
+  "bouzuyama": [
+   {
+    "file": "photos/bouzuyama/1.jpg",
+    "thumb": "photos/bouzuyama/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/95/95_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/95",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/bouzuyama/2.jpg",
+    "thumb": "photos/bouzuyama/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/95/95_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/95",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/bouzuyama/3.jpg",
+    "thumb": "photos/bouzuyama/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/95/95_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/95",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/bouzuyama/4.jpg",
+    "thumb": "photos/bouzuyama/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/95/1_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/95",
+    "retrieved_at": "2026-12-19",
+    "w": 488,
+    "h": 328
+   },
+   {
+    "file": "photos/bouzuyama/5.jpg",
+    "thumb": "photos/bouzuyama/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/95/1_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/95",
+    "retrieved_at": "2026-12-19",
+    "w": 488,
+    "h": 328
+   },
+   {
+    "file": "photos/bouzuyama/6.jpg",
+    "thumb": "photos/bouzuyama/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/95/1_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/95",
+    "retrieved_at": "2026-12-19",
+    "w": 488,
+    "h": 328
+   }
+  ],
+  "hareruya": [
+   {
+    "file": "photos/hareruya/1.jpg",
+    "thumb": "photos/hareruya/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/96/96_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/96",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hareruya/2.jpg",
+    "thumb": "photos/hareruya/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/96/96_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/96",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hareruya/3.jpg",
+    "thumb": "photos/hareruya/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/96/96_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/96",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/hareruya/4.jpg",
+    "thumb": "photos/hareruya/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/96/1_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/96",
+    "retrieved_at": "2026-12-19",
+    "w": 488,
+    "h": 328
+   },
+   {
+    "file": "photos/hareruya/5.jpg",
+    "thumb": "photos/hareruya/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/96/1_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/96",
+    "retrieved_at": "2026-12-19",
+    "w": 488,
+    "h": 328
+   },
+   {
+    "file": "photos/hareruya/6.jpg",
+    "thumb": "photos/hareruya/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/96/1_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/96",
+    "retrieved_at": "2026-12-19",
+    "w": 488,
+    "h": 328
+   }
+  ],
+  "kuma-sakaba": [
+   {
+    "file": "photos/kuma-sakaba/1.jpg",
+    "thumb": "photos/kuma-sakaba/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/97/97_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/97",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kuma-sakaba/2.jpg",
+    "thumb": "photos/kuma-sakaba/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/97/97_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/97",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kuma-sakaba/3.jpg",
+    "thumb": "photos/kuma-sakaba/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/97/97_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/97",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/kuma-sakaba/4.jpg",
+    "thumb": "photos/kuma-sakaba/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/97/1_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/97",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 852
+   },
+   {
+    "file": "photos/kuma-sakaba/5.jpg",
+    "thumb": "photos/kuma-sakaba/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/97/1_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/97",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 852
+   },
+   {
+    "file": "photos/kuma-sakaba/6.jpg",
+    "thumb": "photos/kuma-sakaba/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/97/1_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/97",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 852
+   }
+  ],
+  "fujita-farm": [
+   {
+    "file": "photos/fujita-farm/1.jpg",
+    "thumb": "photos/fujita-farm/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/98/98_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/98",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/fujita-farm/2.jpg",
+    "thumb": "photos/fujita-farm/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/98/98_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/98",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/fujita-farm/3.jpg",
+    "thumb": "photos/fujita-farm/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/98/98_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/98",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/fujita-farm/4.jpg",
+    "thumb": "photos/fujita-farm/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/98/98_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/98",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/fujita-farm/5.jpg",
+    "thumb": "photos/fujita-farm/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/98/98_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/98",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   },
+   {
+    "file": "photos/fujita-farm/6.jpg",
+    "thumb": "photos/fujita-farm/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/98/98_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/98",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   }
+  ],
+  "shikaoi-gama": [
+   {
+    "file": "photos/shikaoi-gama/1.jpg",
+    "thumb": "photos/shikaoi-gama/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/99/99_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/99",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "file": "photos/shikaoi-gama/2.jpg",
+    "thumb": "photos/shikaoi-gama/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/99/99_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/99",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 900
+   },
+   {
+    "file": "photos/shikaoi-gama/3.jpg",
+    "thumb": "photos/shikaoi-gama/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/99/1_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/99",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 852
+   },
+   {
+    "file": "photos/shikaoi-gama/4.jpg",
+    "thumb": "photos/shikaoi-gama/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/99/1_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/99",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 852
+   },
+   {
+    "file": "photos/shikaoi-gama/5.jpg",
+    "thumb": "photos/shikaoi-gama/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/99/1_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/99",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 852
+   },
+   {
+    "file": "photos/shikaoi-gama/6.jpg",
+    "thumb": "photos/shikaoi-gama/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/99/99_thumb_movie.jpg",
+    "page_url": "https://www.shikaoi.net/detail/99",
+    "retrieved_at": "2026-12-19",
+    "w": 750,
+    "h": 500
+   }
+  ],
+  "pika-shikaoi": [
+   {
+    "file": "photos/pika-shikaoi/1.jpg",
+    "thumb": "photos/pika-shikaoi/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/100/100_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/100",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/pika-shikaoi/2.jpg",
+    "thumb": "photos/pika-shikaoi/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/100/100_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/100",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/pika-shikaoi/3.jpg",
+    "thumb": "photos/pika-shikaoi/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/100/100_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/100",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/pika-shikaoi/4.jpg",
+    "thumb": "photos/pika-shikaoi/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/100/100_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/100",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 853
+   },
+   {
+    "file": "photos/pika-shikaoi/5.jpg",
+    "thumb": "photos/pika-shikaoi/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/100/100_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/100",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 854
+   },
+   {
+    "file": "photos/pika-shikaoi/6.jpg",
+    "thumb": "photos/pika-shikaoi/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/100/100_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/100",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 854
+   }
+  ],
+  "cafe-oshaberi-shashinkan": [
+   {
+    "file": "photos/cafe-oshaberi-shashinkan/1.jpg",
+    "thumb": "photos/cafe-oshaberi-shashinkan/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/101/101_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/101",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/cafe-oshaberi-shashinkan/2.jpg",
+    "thumb": "photos/cafe-oshaberi-shashinkan/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/101/101_main2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/101",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/cafe-oshaberi-shashinkan/3.jpg",
+    "thumb": "photos/cafe-oshaberi-shashinkan/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/101/101_main3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/101",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/cafe-oshaberi-shashinkan/4.jpg",
+    "thumb": "photos/cafe-oshaberi-shashinkan/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/101/101_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/101",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 853
+   },
+   {
+    "file": "photos/cafe-oshaberi-shashinkan/5.jpg",
+    "thumb": "photos/cafe-oshaberi-shashinkan/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/101/101_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/101",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 853
+   },
+   {
+    "file": "photos/cafe-oshaberi-shashinkan/6.jpg",
+    "thumb": "photos/cafe-oshaberi-shashinkan/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/101/101_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/101",
+    "retrieved_at": "2026-12-19",
+    "w": 1280,
+    "h": 853
+   }
+  ],
+  "tourist-info-desk": [
+   {
+    "file": "photos/tourist-info-desk/1.jpg",
+    "thumb": "photos/tourist-info-desk/1-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_main1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 1600,
+    "h": 500
+   },
+   {
+    "file": "photos/tourist-info-desk/2.jpg",
+    "thumb": "photos/tourist-info-desk/2-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_1.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/tourist-info-desk/3.jpg",
+    "thumb": "photos/tourist-info-desk/3-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_2.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/tourist-info-desk/4.jpg",
+    "thumb": "photos/tourist-info-desk/4-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_3.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/tourist-info-desk/5.jpg",
+    "thumb": "photos/tourist-info-desk/5-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_4.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   },
+   {
+    "file": "photos/tourist-info-desk/6.jpg",
+    "thumb": "photos/tourist-info-desk/6-s.jpg",
+    "source_url": "https://www.shikaoi.net/files/spot/22/22_5.jpg",
+    "page_url": "https://www.shikaoi.net/detail/22",
+    "retrieved_at": "2026-12-19",
+    "w": 640,
+    "h": 427
+   }
+  ]
+ }
+}

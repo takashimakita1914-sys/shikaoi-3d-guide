@@ -171,14 +171,54 @@ a { color: var(--lake); }
 .btn-route { background: var(--route); color: #fff; box-shadow: 0 8px 20px rgba(52,120,229,.35); }
 .btn-ghost { background: #fff; border-color: var(--line); color: var(--forest); }
 .btn-xl { min-height: 62px; font-size: 18px; width: 100%; }
-.detail-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
-.detail-actions .btn { min-height: 62px; font-size: 18px; }
+.detail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.detail-actions .btn { min-height: 56px; font-size: 16px; white-space: nowrap; }
+.detail-actions .btn-route { grid-column: 1 / -1; min-height: 64px; font-size: 19px; }
 .detail-status { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 10px 0 0; }
 
 .menu-list { list-style: none; padding: 0; margin: 0; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); }
-.menu-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); font-weight: 700; }
+.menu-list li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.menu-list li.has-photo { grid-template-columns: 72px 1fr auto; }
 .menu-list li:last-child { border-bottom: 0; }
-.menu-price { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+.menu-main { display: grid; gap: 2px; min-width: 0; }
+.menu-name { font-weight: 700; line-height: 1.4; }
+.menu-note { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+.menu-tags { font-size: 13px; }
+.menu-price { font-size: 16px; color: var(--forest); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.menu-price.is-unknown { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+.menu-photo { width: 72px; height: 72px; min-height: 48px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #e8ece9; }
+.menu-photo img, .gallery-main img, .gallery-strip img, .thumb-photo img, .gift-photo img, .slide-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.menu-group + .menu-group { margin-top: 14px; }
+.menu-group-title { margin: 0 0 6px; font-size: 13px; color: var(--ink-2); letter-spacing: .04em; }
+.section-title .count { margin-left: auto; font-size: 12px; color: var(--ink-3); font-weight: 600; }
+.gallery { margin: 6px 0 4px; }
+.gallery-main.is-wide img { object-fit: contain; }
+.gallery-main { display: block; width: 100%; height: 240px; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: #26332f; }
+.gallery-strip { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; padding-bottom: 2px; }
+.gallery-strip button { flex: none; width: 64px; height: 52px; min-height: 48px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #e8ece9; opacity: .75; }
+.gallery-strip button.is-on { border-color: var(--forest); opacity: 1; }
+.photo-credit { margin: 4px 0 0; font-size: 11px; color: var(--ink-3); }
+.thumb-photo::after { background: linear-gradient(180deg, transparent 70%, rgba(0,0,0,.18)); }
+.thumb-photo .thumb-pin { left: 8px; top: 8px; transform: none; width: 26px; height: 26px; }
+.lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(10, 20, 16, .9); display: grid; place-items: center; align-content: center; gap: 12px; padding: 24px; color: #fff; }
+.lightbox img { max-width: min(92vw, 1280px); max-height: 74vh; border-radius: 14px; object-fit: contain; }
+.lightbox .photo-credit, .lightbox-caption { color: #e8ece9; margin: 0; font-size: 14px; }
+.lightbox .btn { min-width: 160px; }
+.lang-wrap { position: relative; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; display: grid; min-width: 190px; padding: 6px; border-radius: 16px; background: #fff; box-shadow: var(--shadow-lg, 0 12px 40px rgba(0,0,0,.2)); }
+.lang-menu button { min-height: 52px; padding: 0 16px; border: 0; border-radius: 12px; background: transparent; text-align: left; font-size: 17px; font-weight: 700; color: var(--ink); }
+.lang-menu button.is-on { background: var(--forest); color: #fff; }
+.gift-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.gift-card { display: grid; grid-template-rows: auto 1fr; padding: 0; overflow: hidden; text-align: left; }
+.gift-card.is-selected { outline: 3px solid var(--route); }
+.gift-photo { position: relative; height: 140px; background: linear-gradient(135deg, #f2e6d8, #e6efe7); display: grid; place-items: center; }
+.gift-emoji { font-size: 54px; }
+.gift-cat { position: absolute; left: 8px; top: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.92); font-size: 12px; font-weight: 700; color: var(--ink); }
+.gift-body { display: grid; gap: 6px; padding: 12px 14px 14px; align-content: start; }
+.gift-amount { font-size: 13px; color: var(--ink-2); }
+.gift-amount strong { font-size: 20px; color: var(--red); }
+.gift-actions { display: grid; gap: 8px; margin-top: 4px; }
+.gift-actions .btn { min-height: 48px; }
 .week { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); font-size: 14px; }
 .week th, .week td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); }
 .week th { width: 40%; font-weight: 600; color: var(--ink-2); }
@@ -263,6 +303,8 @@ a { color: var(--lake); }
 .slide-gourmet .slide-kind { color: var(--orange); }
 .slide-alert { background: #fff1ef; }
 .slide-title { margin: 6px 0; font-size: 34px; color: var(--forest); }
+.slide-photo { position: relative; height: 260px; margin: -28px -30px 18px; border-radius: 28px 28px 0 0; overflow: hidden; background: #dfe6e1; }
+.slide-photo .photo-credit { position: absolute; right: 12px; bottom: 8px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
 .slide-body { margin: 0; font-size: 18px; line-height: 1.7; color: var(--ink-2); }
 .slide-foot { display: flex; align-items: center; gap: 22px; margin-top: 18px; }
 .slide-foot .btn-xl { width: auto; padding: 0 28px; }

@@ -1,4 +1,5 @@
 import type { Place, PlaceKind } from '../domain/types.ts';
+import { EVENT_STATUS_LABEL } from '../domain/events.ts';
 
 const svg = (d: string) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 
@@ -76,3 +77,60 @@ export const TAG_LABEL: Record<string, string> = {
   buffet: '食べ放題', sturgeon: 'チョウザメ', souvenir: 'お土産', local_produce: '地場野菜', walking: '散策', cycling: 'サイクリング', strawberry: 'いちご', dairy: '乳製品',
   soba_flour: 'そば粉', supermarket: 'スーパー', fuel: '給油',
 };
+
+// ---- 多言語ラベル（[繁体, 簡体, 韓国語]）。管理画面は上の日本語表を使う ----
+import type { Locale } from '../app/i18n.ts';
+type X3 = [string, string, string];
+const XI: Partial<Record<Locale, number>> = { 'zh-Hant': 0, 'zh-Hans': 1, ko: 2 };
+function sel(locale: Locale, ja: string, en: string, x?: X3): string {
+  if (locale === 'ja') return ja;
+  if (locale === 'en') return en;
+  return x?.[XI[locale]!] || en;
+}
+const KIND_X: Record<PlaceKind, X3> = {
+  eat: ['美食', '美食', '맛집'], see: ['景點', '景点', '볼거리'], play: ['體驗', '体验', '체험'], stay: ['住宿', '住宿', '숙박'],
+  onsen: ['溫泉', '温泉', '온천'], shop: ['購物', '购物', '쇼핑'], roadside_station: ['公路休息站', '道之站', '미치노에키'], camp: ['露營', '露营', '캠핑'],
+  event_venue: ['活動', '活动', '이벤트'], info: ['服務台', '服务台', '안내소'], service: ['便民設施', '便民设施', '편의 시설'],
+};
+const AREA_X: Record<Place['area'], X3> = {
+  town: ['鹿追市區', '鹿追市区', '시카오이 시가지'], urimaku: ['瓜幕', '瓜幕', '우리마쿠'], rural: ['農村區域', '农村区域', '농촌 지역'], shikaribetsu: ['然別湖・然別峽', '然别湖・然别峡', '시카리베쓰호・시카리베쓰쿄'],
+};
+const ATTR_X: Record<string, X3> = {
+  parking: ['停車場', '停车场', '주차장'], takeout: ['外帶', '外带', '테이크아웃'], kids: ['適合親子', '适合亲子', '아이 동반'], solo: ['適合單人', '适合单人', '1인 이용'],
+  wheelchair: ['輪椅可用', '轮椅可用', '휠체어 이용'], card: ['可刷卡', '可刷卡', '카드 결제'], foreign_menu: ['外語菜單', '外语菜单', '외국어 메뉴'], vegetarian: ['素食', '素食', '채식'],
+};
+const TAG_X: Record<string, [string, string, string, string]> = {
+  local_ingredients: ['Local ingredients', '在地食材', '当地食材', '지역 식재료'], local_specialty: ['Shikaoi specialty', '鹿追名產', '鹿追特产', '시카오이 명물'],
+  lake: ['Lake', '湖', '湖', '호수'], nature: ['Nature', '自然', '自然', '자연'], scenic: ['Scenic views', '絕景', '绝景', '절경'], geopark: ['Geopark', '地質公園', '地质公园', '지오파크'],
+  horse: ['Horse riding', '騎馬', '骑马', '승마'], fishing: ['Fishing', '釣魚', '钓鱼', '낚시'], canoe: ['Canoe', '獨木舟', '独木舟', '카누'], trekking: ['Trekking', '健行', '徒步', '트레킹'],
+  winter: ['Winter activities', '冬季體驗', '冬季体验', '겨울 체험'], spring: ['Spring', '春', '春', '봄'], rainy_day: ['Rainy-day OK', '雨天也OK', '雨天也OK', '비 오는 날도 OK'],
+  art: ['Art & culture', '藝術・文化', '艺术・文化', '예술・문화'], kids_activity: ['Family fun', '親子同樂', '亲子同乐', '가족 체험'], reservation_required: ['Reservation required', '需預約', '需预约', '예약 필수'],
+  dairy_farm: ['Dairy farm', '牧場', '牧场', '목장'], pets_ok: ['Dog run', '狗狗運動場', '狗狗运动场', '애견 운동장'], onsen: ['Onsen', '溫泉', '温泉', '온천'], onsen_day_use: ['Day-use bath', '純泡湯', '纯泡汤', '당일 입욕'],
+  product: ['Local products', '特產', '特产', '특산품'], craft: ['Crafts', '工藝', '工艺', '공예'], sky: ['Sky activities', '空中體驗', '空中体验', '하늘 체험'], buffet: ['All-you-can-eat', '吃到飽', '自助餐', '무한리필'],
+  sturgeon: ['Sturgeon', '鱘魚', '鲟鱼', '철갑상어'], souvenir: ['Souvenirs', '伴手禮', '伴手礼', '기념품'], local_produce: ['Local vegetables', '在地蔬菜', '当地蔬菜', '지역 채소'],
+  walking: ['Walking', '散步', '散步', '산책'], cycling: ['Cycling', '自行車', '骑行', '사이클링'], strawberry: ['Strawberries', '草莓', '草莓', '딸기'], dairy: ['Dairy', '乳製品', '乳制品', '유제품'],
+  soba_flour: ['Buckwheat flour', '蕎麥粉', '荞麦粉', '메밀가루'], supermarket: ['Supermarket', '超市', '超市', '슈퍼마켓'], fuel: ['Fuel', '加油', '加油', '주유'],
+};
+export const kindLabel = (k: PlaceKind, l: Locale) => sel(l, KIND_META[k].label, KIND_META[k].label_en, KIND_X[k]);
+export const areaLabel = (a: Place['area'], l: Locale) => sel(l, AREA_LABEL[a], AREA_LABEL_EN[a], AREA_X[a]);
+export const attrLabel = (k: string, l: Locale) => (ATTR_LABEL[k] ? sel(l, ATTR_LABEL[k][0], ATTR_LABEL[k][1], ATTR_X[k]) : k);
+export function tagLabel(k: string, l: Locale): string | undefined {
+  const ja = TAG_LABEL[k]; if (!ja) return undefined;
+  const x = TAG_X[k];
+  return x ? sel(l, ja, x[0], [x[1], x[2], x[3]]) : ja;
+}
+const STATUS_X: Record<string, X3> = {
+  open: ['營業中', '营业中', '영업 중'], opening_soon: ['即將營業', '即将营业', '곧 영업'], closing_soon: ['即將結束', '即将结束', '곧 종료'],
+  closed_now: ['非營業時間', '非营业时间', '영업시간 외'], regular_holiday: ['公休日', '休息日', '정기 휴일'], temporary_closed: ['臨時休業', '临时休业', '임시 휴업'],
+  seasonal_closed: ['季節性休業', '季节性休业', '시즌 휴업'], no_hours_today: ['今日不營業', '今日不营业', '오늘 영업 없음'], unknown: ['營業時間待確認', '营业时间待确认', '영업시간 확인 필요'],
+};
+export const statusLabel = (h: { status: string; label: string; label_en: string }, l: Locale) => sel(l, h.label, h.label_en, STATUS_X[h.status]);
+const EV_X: Record<string, [string, string, string, string]> = {
+  scheduled: ['Scheduled', '預定舉辦', '预定举办', '개최 예정'], tbd: ['Dates TBA', '日期未定', '日期未定', '일정 미정'], upcoming: ['Coming soon', '即將舉辦', '即将举办', '곧 개최'],
+  ongoing: ['Now on', '舉辦中', '举办中', '개최 중'], ended: ['Ended', '已結束', '已结束', '종료'], postponed: ['Postponed', '延期', '延期', '연기'],
+  cancelled: ['Cancelled', '取消', '取消', '취소'], changed: ['Changed', '內容有變更', '内容有变更', '내용 변경'],
+};
+export function eventStatusLabel(st: string, l: Locale): string {
+  const x = EV_X[st];
+  return x ? sel(l, EVENT_STATUS_LABEL[st as keyof typeof EVENT_STATUS_LABEL], x[0], [x[1], x[2], x[3]]) : st;
+}

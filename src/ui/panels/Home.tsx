@@ -1,6 +1,7 @@
 import { useApp } from '../ctx.tsx';
 import { Icon, PlaceCard } from '../common.tsx';
-import { currentEdition, EVENT_STATUS_LABEL, seasonOf } from '../../domain/events.ts';
+import { currentEdition, seasonOf } from '../../domain/events.ts';
+import { eventStatusLabel } from '../meta.ts';
 import { evaluateHours, isOpenish } from '../../domain/hours.ts';
 
 export function Home() {
@@ -27,13 +28,13 @@ export function Home() {
         <span className="big-emoji" aria-hidden="true">🍜</span>
         <span>
           <span className="big-title">{T.findByDish}</span>
-          <span className="big-sub">{app.locale === 'en' ? 'Soba, soft serve, jingisukan… no shop names needed' : 'そば・ソフトクリーム・ジンギスカン…店名を知らなくても探せます'}</span>
+          <span className="big-sub">{T.findByDishSub}</span>
         </span>
       </button>
 
       <div className="quick-grid">
         <button type="button" className="quick" onClick={() => { app.setSearch((s) => ({ ...s, q: '', food: [], filters: { openNow: true } })); app.go('/results'); }}>
-          <span className="quick-n">{openEat.length}</span><span>{app.locale === 'en' ? 'places open now' : '今営業中のお店'}</span>
+          <span className="quick-n">{openEat.length}</span><span>{T.openPlacesNow}</span>
         </button>
         <button type="button" className="quick" onClick={() => app.go('/explore')}><Icon name="see" /><span>{T.explore}</span></button>
         <button type="button" className="quick" onClick={() => app.go('/events')}><Icon name="calendar" /><span>{T.events}</span></button>
@@ -50,18 +51,18 @@ export function Home() {
       )}
 
       <section className="section">
-        <h3 className="section-title">{app.locale === 'en' ? 'Seasonal events' : '季節のイベント'}</h3>
+        <h3 className="section-title">{T.seasonalEvents}</h3>
         {seasonalEvents.map(({ e, edition, status }) => (
           <button type="button" key={e.id} className="card event-mini" onClick={() => app.go(`/event/${e.id}`)}>
-            <span className={`ev-badge ev-${status}`}>{status ? EVENT_STATUS_LABEL[status] : ''}</span>
-            <span className="card-title">{e.name}</span>
+            <span className={`ev-badge ev-${status}`}>{status ? eventStatusLabel(status, app.locale) : ''}</span>
+            <span className="card-title">{app.L(e.name, e.name_en, { [app.locale]: e.i18n?.[app.locale as 'ko']?.name })}</span>
             <span className="card-menu">{edition?.start_date ? `${edition.start_date} 〜 ${edition.end_date ?? ''}` : edition?.typical_period}</span>
           </button>
         ))}
       </section>
 
       <section className="section">
-        <h3 className="section-title">{app.locale === 'en' ? 'Shikaoi specialties' : '鹿追の名物'}</h3>
+        <h3 className="section-title">{T.specialties}</h3>
         {['osakaya', 'country-home-fukei', 'soba-kato', 'mori-no-kitchen-kawai'].map((id) => app.placeById.get(id)).filter(Boolean).map((p) => <PlaceCard key={p!.id} p={p!} menu={p!.menu} />)}
       </section>
     </div>

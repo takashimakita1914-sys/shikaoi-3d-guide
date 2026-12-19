@@ -1,0 +1,124 @@
+{
+ "_note": "おすすめ返礼品の候補。出典：鹿追町 返礼品・様式2-2 管理（2026-12-19 読込。品名・寄附額〈さとふる以外〉・事業者・チョイスIDのみ使用）。approved=true になるまで公開しない（監修・掲載可否の確認待ち）。",
+ "approved": false,
+ "retrieved_at": "2026-12-19",
+ "gifts": [
+  {
+   "id": "skb002",
+   "ref_no": "SKB002",
+   "name": "牧場手づくりセット「サーラ」",
+   "provider_name": "カントリーホーム風景",
+   "provider_place_id": "country-home-fukei",
+   "category": "dairy",
+   "amount_yen": 15300,
+   "choice_id": "5474018",
+   "status_in_sheet": "販売中",
+   "provider_photo": 2
+  },
+  {
+   "id": "skb147",
+   "ref_no": "SKB147",
+   "name": "プレーン 草原のヨーグルト でーでーぽっぽ 1kg ×2",
+   "provider_name": "カントリーホーム風景",
+   "provider_place_id": "country-home-fukei",
+   "category": "dairy",
+   "amount_yen": 12600,
+   "choice_id": "6991840",
+   "status_in_sheet": "販売中",
+   "provider_photo": 2
+  },
+  {
+   "id": "skd002",
+   "ref_no": "SKD002",
+   "name": "十勝の5種ソーセージ・ハムセット",
+   "provider_name": "鹿追ソーセージファクトリー",
+   "provider_place_id": "shikaoi-sausage-factory",
+   "category": "meat",
+   "amount_yen": 17300,
+   "choice_id": "4666389",
+   "status_in_sheet": "販売中",
+   "provider_photo": 1
+  },
+  {
+   "id": "skf001",
+   "ref_no": "SKF001",
+   "name": "「はやかわ」のトリオでジンギスカンB",
+   "provider_name": "ファミリーレストランはやかわ",
+   "provider_place_id": "hayakawa",
+   "category": "meat",
+   "amount_yen": 18200,
+   "choice_id": "339218",
+   "status_in_sheet": "販売中",
+   "provider_photo": 1
+  },
+  {
+   "id": "skn002",
+   "ref_no": "SKN002",
+   "name": "鹿追産 自然放牧黒豚ジンギスカンセット",
+   "provider_name": "雪あかり",
+   "provider_place_id": "yukiakari-kurobuta",
+   "category": "meat",
+   "amount_yen": 17400,
+   "choice_id": "5283935",
+   "status_in_sheet": "販売中",
+   "provider_photo": 1
+  },
+  {
+   "id": "skm008",
+   "ref_no": "SKM008",
+   "name": "十勝ジャージーカタラーナ＆カッサータ",
+   "provider_name": "十勝髙田牧場",
+   "provider_place_id": null,
+   "category": "sweets",
+   "amount_yen": 17300,
+   "choice_id": "5620351",
+   "status_in_sheet": "販売中"
+  },
+  {
+   "id": "ska007",
+   "ref_no": "SKA007",
+   "name": "とかち鹿追牛ハンバーグセット 200g×6個",
+   "provider_name": "鹿追町農業協同組合",
+   "provider_place_id": null,
+   "category": "meat",
+   "amount_yen": 20700,
+   "choice_id": "339201",
+   "status_in_sheet": "販売中"
+  },
+  {
+   "id": "ska022",
+   "ref_no": "SKA022",
+   "name": "鹿追よつ葉バター＆チーズAセット",
+   "provider_name": "鹿追町農業協同組合",
+   "provider_place_id": null,
+   "category": "dairy",
+   "amount_yen": 14500,
+   "choice_id": "6321088",
+   "status_in_sheet": "販売中"
+  },
+  {
+   "id": "ski001",
+   "ref_no": "SKI001",
+   "name": "とかち産ライ麦全粒粉ブレンド・パンドカンパーニュセット",
+   "provider_name": "自家製酵母パン カモク堂",
+   "provider_place_id": "kamokudo",
+   "category": "sweets",
+   "amount_yen": 17100,
+   "choice_id": "339229",
+   "status_in_sheet": "販売中",
+   "provider_photo": 3
+  },
+  {
+   "id": "skj001",
+   "ref_no": "SKJ001",
+   "name": "グレートフィッシング然別湖遊漁券（１名）",
+   "provider_name": "グレートフィッシング然別湖事務局",
+   "provider_place_id": "great-fishing-shikaribetsu",
+   "category": "experience",
+   "amount_yen": 30700,
+   "choice_id": "339232",
+   "status_in_sheet": "販売中",
+   "provider_photo": null
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "_note": "店舗公式サイトに掲載されているメニュー（品名・価格は掲載どおり。税込/税別の表記がないものは tax=null）。checked_at は公式サイトで確認した日。価格は変わることがあるため、画面では確認日と『店舗にご確認ください』を併記する。",
+  "places": {
+    "yamabe-en": {
+      "source_url": "https://www.yamabe-en.com/",
+      "checked_at": "2026-12-19",
+      "items": [
+        { "id": "teishoku-5", "section": "定食", "name": "5品定食", "price_yen": 2850, "food": ["fish", "teishoku"], "meal": ["lunch"] },
+        { "id": "teishoku-4", "section": "定食", "name": "4品定食", "price_yen": 2300, "food": ["fish", "teishoku"], "meal": ["lunch"] },
+        { "id": "teishoku-3", "section": "定食", "name": "3品定食", "price_yen": 2100, "food": ["fish", "teishoku"], "meal": ["lunch"] },
+        { "id": "salmon-karaage-teishoku", "section": "一品定食", "name": "から揚げ定食（しかりべつサーモン）", "price_yen": 1500, "food": ["fish", "teishoku"], "meal": ["lunch"] },
+        { "id": "yamabe-fry-teishoku", "section": "一品定食", "name": "やまべフライ定食", "price_yen": 1400, "food": ["fish", "teishoku"], "meal": ["lunch"] },
+        { "id": "sashimi-teishoku", "section": "一品定食", "name": "お刺身定食", "price_yen": 1400, "food": ["fish", "teishoku"], "meal": ["lunch"] },
+        { "id": "yamabe-fry", "section": "やまべ（山女）料理", "name": "やまべ フライ", "price_yen": 600, "food": ["fish"] },
+        { "id": "yamabe-karaage", "section": "やまべ（山女）料理", "name": "やまべ から揚げ", "price_yen": 650, "food": ["fish"] },
+        { "id": "yamabe-shioyaki", "section": "やまべ（山女）料理", "name": "やまべ 塩焼き", "price_yen": 650, "food": ["fish"] },
+        { "id": "oshorokoma-shioyaki", "section": "然別湖産おしょろこま（岩魚）料理", "name": "おしょろこま 塩焼き", "price_yen": 800, "food": ["fish"] },
+        { "id": "oshorokoma-karaage", "section": "然別湖産おしょろこま（岩魚）料理", "name": "おしょろこま から揚げ", "price_yen": 850, "food": ["fish"] },
+        { "id": "salmon-sashimi", "section": "しかりべつサーモン（虹鱒）料理", "name": "しかりべつサーモン お刺身", "price_yen": 600, "food": ["fish"] },
+        { "id": "salmon-shioyaki", "section": "しかりべつサーモン（虹鱒）料理", "name": "しかりべつサーモン 塩焼き（中）", "price_yen": 950, "food": ["fish"] },
+        { "id": "salmon-karaage", "section": "しかりべつサーモン（虹鱒）料理", "name": "しかりべつサーモン から揚げ（中）", "price_yen": 950, "food": ["fish"] },
+        { "id": "salmon-fry", "section": "しかりべつサーモン（虹鱒）料理", "name": "しかりべつサーモン フライ", "price_yen": 650, "food": ["fish"] },
+        { "id": "onigiri", "section": "そのほか", "name": "おにぎり（かつお・梅）", "price_yen": 250, "food": [] },
+        { "id": "rice", "section": "そのほか", "name": "ライス", "price_yen": 220, "food": [] },
+        { "id": "dashi", "section": "そのほか", "name": "だし汁", "price_yen": 170, "food": [] },
+        { "id": "fishing", "section": "釣り堀", "name": "釣り堀（釣竿・えさ付き、お一人様）", "price_yen": 150, "food": [], "note": "釣った魚の持ち帰りは やまべ 250円/100g・虹鱒 200円/100g、調理代 250円/100g" },
+        { "id": "fishing-plan", "section": "釣り堀", "name": "釣りとお食事プラン（目安）", "price_yen": null, "food": ["fish"], "note": "お一人様2,000円前後（釣った魚の重さで変わります）" }
+      ]
+    },
+    "shikaoi-roku": {
+      "source_url": "https://sikaoi-roku.com/menu",
+      "checked_at": "2026-12-19",
+      "items": [
+        { "id": "cut-cake", "section": "デザート", "name": "カットケーキ（約25種類）", "price_yen": 360, "price_from": true, "food": ["cake"], "meal": ["cafe"], "note": "10時の開店時に約25種類。売り切れ次第終了" },
+        { "id": "roll-cake", "section": "デザート", "name": "ロールケーキ", "price_yen": 1100, "price_from": true, "food": ["cake"] },
+        { "id": "macaron", "section": "デザート", "name": "マカロン（10種類）", "price_yen": 180, "food": ["cake"], "note": "ギフト5個入り 1,050円・10個入り 1,980円" },
+        { "id": "caramel", "section": "デザート", "name": "キャラメル（バニラ・塩・チョコレート・いちご・フランボワーズ）", "price_yen": 60, "food": ["cake"] },
+        { "id": "roku-gift", "section": "ギフト", "name": "ロクギフト（焼菓子とクッキーの詰め合わせ）7個入り", "price_yen": 1400, "food": ["cake"], "note": "10個入り 2,000円／15個入り 3,000円／18個入り 3,500円／20個入り 4,000円。予約可" },
+        { "id": "cookie-gift", "section": "ギフト", "name": "クッキーギフト 2個入り", "price_yen": 310, "food": ["cake"], "note": "3個入り 460円・680円／5個入り 1,000円／7個入り 1,350円" },
+        { "id": "pancake", "section": "喫茶スペース（前日までの予約制）", "name": "パンケーキ", "price_yen": 850, "food": ["cake", "cafe"], "meal": ["cafe"] },
+        { "id": "pancake-cream", "section": "喫茶スペース（前日までの予約制）", "name": "パンケーキ（生クリームあり）", "price_yen": 950, "food": ["cake", "cafe"], "meal": ["cafe"] }
+      ]
+    },
+    "country-papa": {
+      "source_url": "https://www.countrypapa.com/c/restaurant/",
+      "checked_at": "2026-12-19",
+      "price_note": "公式サイトに価格の掲載がないため、価格は店舗にご確認ください。",
+      "items": [
+        { "id": "noen-set", "section": "おすすめ", "name": "農園セット（数量限定）", "price_yen": null, "food": ["teishoku"], "meal": ["lunch"], "description": "北あかりのカレーコロッケ、煮物、和え物、野菜など10種類" },
+        { "id": "omurice", "section": "おすすめ", "name": "オムライス", "price_yen": null, "food": ["western"], "meal": ["lunch"], "description": "鹿追産のプレミアム卵を使用" },
+        { "id": "omurice-hamburg", "section": "おすすめ", "name": "オムライス＆ハンバーグ", "price_yen": null, "food": ["western", "hamburg"], "meal": ["lunch"] },
+        { "id": "piripiri-chicken", "section": "おすすめ", "name": "ピリピリチキン", "price_yen": null, "food": ["western"], "meal": ["lunch"], "description": "醤油ベースの甘辛い秘伝のタレ" },
+        { "id": "cheese-hamburg", "section": "おすすめ", "name": "チーズハンバーグ", "price_yen": null, "food": ["hamburg"], "meal": ["lunch"], "description": "牛豚合挽き。付け合わせの野菜も鹿追産" },
+        { "id": "wafu-hamburg", "section": "おすすめ", "name": "和風ハンバーグ", "price_yen": null, "food": ["hamburg"], "meal": ["lunch"], "description": "醤油とガーリックの和風ソース、大根おろし添え" },
+        { "id": "cheese-cutlet", "section": "おすすめ", "name": "チーズカツレツ", "price_yen": null, "food": ["western"], "meal": ["lunch"], "description": "鹿追産の豚ロース使用" },
+        { "id": "herb-chicken", "section": "おすすめ", "name": "チキンのハーブ焼き", "price_yen": null, "food": ["western"], "meal": ["lunch"] },
+        { "id": "ebi-fry", "section": "おすすめ", "name": "エビフライ", "price_yen": null, "food": ["western"], "meal": ["lunch"], "description": "大きなエビが3本" },
+        { "id": "pork-steak", "section": "おすすめ", "name": "ポークステーキ", "price_yen": null, "food": ["meat", "western"], "meal": ["lunch"], "description": "厚切りの鹿追産豚ロース" }
+      ]
+    }
+  }
+}

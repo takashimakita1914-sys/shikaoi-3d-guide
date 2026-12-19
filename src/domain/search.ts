@@ -81,7 +81,7 @@ export function categoriesForQuery(q: string, cats: FoodCategory[]): string[] {
   if (!nq) return [];
   const out = new Set<string>();
   for (const c of cats) {
-    for (const s of [c.label, c.label_en, ...c.synonyms]) {
+    for (const s of [c.label, c.label_en, ...Object.values(c.label_i18n ?? {}), ...c.synonyms]) {
       const ns = normalize(s);
       if (!ns) continue;
       if (nq === ns || (ns.length >= 2 && nq.includes(ns)) || (nq.length >= 2 && ns.startsWith(nq))) out.add(c.id);

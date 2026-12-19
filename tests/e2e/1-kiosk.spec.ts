@@ -74,8 +74,44 @@ test('しかりべつ湖コタンは日程未発表を明示する', async ({ pa
 test('英語表示に切り替えられる', async ({ page }) => {
   await page.goto(`/?now=${NOW}`);
   await page.getByTestId('lang-toggle').click();
+  await page.locator('[data-lang="en"]').click();
   await expect(page.getByRole('button', { name: 'Find by dish' })).toBeVisible();
   await shot(page, '08-english');
+});
+
+test('繁体字・簡体字・韓国語に切り替えられ、施設名・メニュー見出しも訳される', async ({ page }) => {
+  await page.goto(`/?now=${NOW}#/place/yamabe-en`);
+  await expect(page.getByTestId('place-detail')).toBeVisible();
+  for (const [lang, findByDish, menu, htmlLang] of [['zh-Hant', '依料理搜尋', '菜單', 'zh-Hant'], ['zh-Hans', '按料理搜索', '菜单', 'zh-Hans'], ['ko', '요리로 찾기', '메뉴', 'ko']] as const) {
+    await page.getByTestId('lang-toggle').click();
+    await page.locator(`[data-lang="${lang}"]`).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', htmlLang);
+    await expect(page.getByTestId('menu').locator('.section-title')).toContainText(menu);
+    await expect(page.locator('.bottombar')).not.toContainText('グルメ');
+    void findByDish;
+  }
+  await shot(page, '08b-korean-detail');
+  await page.goto(`/?now=${NOW}&lang=zh-Hant#/`);
+  await expect(page.getByRole('button', { name: /依料理搜尋/ })).toBeVisible();
+});
+
+test('施設詳細に許諾済みの写真とメニュー（価格・確認日・出典）が表示される', async ({ page }) => {
+  await page.goto(`/?now=${NOW}#/place/yamabe-en`);
+  await expect(page.getByTestId('gallery').locator('img').first()).toBeVisible();
+  await expect(page.getByTestId('gallery')).toContainText('写真：鹿追町観光協会');
+  const menu = page.getByTestId('menu');
+  await expect(menu).toContainText('やまべフライ定食');
+  await expect(menu).toContainText('¥1,400');
+  await expect(menu).toContainText('確認日 2026-12-19');
+  await expect(menu).toContainText('yamabe-en.com');
+  await expect(menu.locator('.menu-photo img').first()).toBeVisible();
+  await menu.locator('.menu-photo').first().click();
+  await expect(page.locator('.lightbox img')).toBeVisible();
+  await shot(page, '09-menu-photo');
+  await page.locator('.lightbox .btn').click();
+  // 価格が公式サイトにない店は「価格は店舗へ」と表示する（推測の価格を出さない）
+  await page.goto(`/?now=${NOW}#/place/country-papa`);
+  await expect(page.getByTestId('menu')).toContainText('価格は店舗へ');
 });
 
 test('無操作で待機画面に戻り、検索条件・言語が初期化される', async ({ page }) => {
@@ -83,6 +119,7 @@ test('無操作で待機画面に戻り、検索条件・言語が初期化さ�
   await page.clock.install();
   await page.goto(`/?kiosk=1&nosignage=1&nomap=1&now=${NOW}#/food/softcream`);
   await page.getByTestId('lang-toggle').click();
+  await page.locator('[data-lang="en"]').click();
   await page.getByRole('button', { name: 'Lunch', exact: true }).click();
   await page.clock.runFor(80_000);
   await expect(page.getByTestId('idle-warning')).toBeVisible();

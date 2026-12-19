@@ -16,16 +16,16 @@ export function MobileGo() {
   if (!params || !p) {
     return (
       <div className="panel-scroll mobile-go">
-        <h2 className="panel-title">目的地が見つかりません</h2>
-        <p className="hint">リンクが古いか、施設の掲載が終了した可能性があります。</p>
-        <button type="button" className="btn btn-primary" onClick={() => app.go('/')}>ガイドのトップへ</button>
+        <h2 className="panel-title">{app.T.destNotFound}</h2>
+        <p className="hint">{app.T.destNotFoundNote}</p>
+        <button type="button" className="btn btn-primary" onClick={() => app.go('/')}>{app.T.toGuideTop}</button>
       </div>
     );
   }
   const h = evaluateHours(p.hours, app.now);
   return (
     <div className="panel-scroll mobile-go" data-testid="mobile-go">
-      <p className="panel-kicker">SHIKAOI 3D GUIDE ／ 目的地</p>
+      <p className="panel-kicker">SHIKAOI 3D GUIDE ／ {app.T.destination}</p>
       <h2 className="panel-title" data-testid="mobile-dest">{app.name(p)}</h2>
       <PlaceThumb p={p} size="lg" />
       <div className="detail-status"><StatusBadge h={h} /></div>
@@ -33,13 +33,13 @@ export function MobileGo() {
       <div className="seg">
         {(['car', 'walk', 'bike'] as Mode[]).map((m) => <button type="button" key={m} className={mode === m ? 'is-on' : ''} onClick={() => setMode(m)}><Icon name={m} /> {app.T[m]}</button>)}
       </div>
-      <a className="btn btn-primary btn-xl" href={googleMapsDirUrl(p, mode)} target="_blank" rel="noopener" data-testid="open-gmaps" onClick={() => track('nav_handoff', { app: 'google', place_id: p.id })}>Googleマップでナビ開始</a>
-      <a className="btn btn-ghost btn-xl" href={appleMapsDirUrl(p, mode, p.name)} target="_blank" rel="noopener" onClick={() => track('nav_handoff', { app: 'apple', place_id: p.id })}>Appleマップで開く</a>
-      <p className="hint">外部の地図アプリでは、現在地からの経路が改めて計算されます。キオスクで表示した経路と異なる場合があります。運転中の操作はおやめください。</p>
-      <button type="button" className="btn btn-ghost" onClick={() => app.go(`/place/${p.id}`)}>施設の詳しい情報を見る</button>
+      <a className="btn btn-primary btn-xl" href={googleMapsDirUrl(p, mode)} target="_blank" rel="noopener" data-testid="open-gmaps" onClick={() => track('nav_handoff', { app: 'google', place_id: p.id })}>{app.T.openGoogle}</a>
+      <a className="btn btn-ghost btn-xl" href={appleMapsDirUrl(p, mode, p.name)} target="_blank" rel="noopener" onClick={() => track('nav_handoff', { app: 'apple', place_id: p.id })}>{app.T.openApple}</a>
+      <p className="hint">{app.T.externalNavNote}</p>
+      <button type="button" className="btn btn-ghost" onClick={() => app.go(`/place/${p.id}`)}>{app.T.placeDetails}</button>
       <dl className="facts">
-        {p.address && <><dt>住所</dt><dd>{p.address}</dd></>}
-        {p.phone && <><dt>電話</dt><dd><a href={`tel:${p.phone}`}>{p.phone}</a></dd></>}
+        {p.address && <><dt>{app.T.address}</dt><dd>{p.address}</dd></>}
+        {p.phone && <><dt>{app.T.phone}</dt><dd><a href={`tel:${p.phone}`}>{p.phone}</a></dd></>}
       </dl>
       <SourceNote p={p} />
     </div>

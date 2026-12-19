@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Place, PublicBundle } from '../domain/types.ts';
-import { DICTS, type Locale } from '../app/i18n.ts';
+import { DICTS, LOCALES, isLocale, pick, intlTag, type Locale, type DictKey } from '../app/i18n.ts';
 import { track, STATIC_TRIAL } from '../app/data.ts';
 import { MapView, type MapHandle } from '../map/MapView.tsx';
 import { webglAvailable, AREAS, type AreaKey, type BaseStyle, type Season } from '../map/style.ts';
@@ -23,7 +23,7 @@ function parseHash(): { path: string; query: URLSearchParams } {
   return { path: path || '/', query: new URLSearchParams(qs ?? '') };
 }
 
-const BOTTOM: { key: string; path: string; label: keyof (typeof DICTS)['ja']; icon: string }[] = [
+const BOTTOM: { key: string; path: string; label: DictKey; icon: string }[] = [
   { key: 'gourmet', path: '/food', label: 'gourmet', icon: 'eat' },
   { key: 'explore', path: '/explore', label: 'explore', icon: 'see' },
   { key: 'events', path: '/events', label: 'events', icon: 'calendar' },
@@ -39,7 +39,8 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
   const isKiosk = STATIC_TRIAL || url.get('kiosk') === '1' || localStorage.getItem('shikaoi.kiosk') === '1';
   const [route, setRouteState] = useState(parseHash());
   const appMode: AppCtx['mode'] = isKiosk ? 'kiosk' : route.path === '/go' || matchMedia('(max-width: 760px)').matches ? 'mobile' : 'web';
-  const [locale, setLocale] = useState<Locale>((route.query.get('lang') as Locale) || bundle.kiosk.default_locale || 'ja');
+  const [locale, setLocale] = useState<Locale>(() => { const q = route.query.get('lang') ?? url.get('lang'); return isLocale(q) ? q : (isLocale(bundle.kiosk.default_locale) ? bundle.kiosk.default_locale : 'ja'); });
+  const [langOpen, setLangOpen] = useState(false);
   const [now, setNow] = useState(() => (url.get('now') ? new Date(url.get('now')!) : new Date()));
   const [online, setOnline] = useState(navigator.onLine);
   const [search, setSearch] = useState<SearchState>(EMPTY_SEARCH);
@@ -60,7 +61,7 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
   const stack = useRef<string[]>([]);
   const T = DICTS[locale];
 
-  useEffect(() => { document.documentElement.dataset.mode = appMode; document.documentElement.lang = locale; }, [appMode, locale]);
+  useEffect(() => { document.documentElement.dataset.mode = appMode; document.documentElement.lang = LOCALES.find((l) => l.id === locale)?.html ?? 'ja'; }, [appMode, locale]);
   useEffect(() => {
     const onHash = () => setRouteState(parseHash());
     addEventListener('hashchange', onHash);
@@ -72,9 +73,9 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
 
   const placeById = useMemo(() => new Map(bundle.places.filter((p) => p.publication_status === 'published').map((p) => [p.id, p])), [bundle]);
   const origin = useMemo<AppCtx['origin']>(() => {
-    if (!isKiosk && gps) return { ...gps, label: locale === 'en' ? 'Your location' : '現在地', kind: 'gps' };
+    if (!isKiosk && gps) return { ...gps, label: T.myLocation, kind: 'gps' };
     const o = bundle.kiosk.origin;
-    return { lng: o.lng, lat: o.lat, label: locale === 'en' ? 'Information desk (Roadside Station Shikaoi)' : bundle.kiosk.location_name, kind: 'kiosk' };
+    return { lng: o.lng, lat: o.lat, label: locale === 'ja' ? bundle.kiosk.location_name : T.kioskOrigin, kind: 'kiosk' };
   }, [bundle, gps, locale]);
 
   const go = useCallback((path: string, opts?: { replace?: boolean }) => {
@@ -93,7 +94,7 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
   const resetSession = useCallback(() => {
     // 待機移行時：検索・旅程・言語・位置・選択をすべて初期化（個人に紐づく情報を残さない）
     setSearch(EMPTY_SEARCH); setSelectedId(null); setHighlightIds(null); setRoute(null); setQr(null); setGps(null);
-    setLocale(bundle.kiosk.default_locale || 'ja'); setBaseStyle('tourism'); setTerrain(true); setSeason(seasonOf(new Date()));
+    setLocale(isLocale(bundle.kiosk.default_locale) ? bundle.kiosk.default_locale : 'ja'); setLangOpen(false); setBaseStyle('tourism'); setTerrain(true); setSeason(seasonOf(new Date()));
     stack.current = [];
     history.replaceState(null, '', '#/');
     setRouteState(parseHash());
@@ -128,8 +129,14 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
     highlight: (ids) => setHighlightIds(ids ? new Set(ids) : null),
     select, selectedId, map: mapRef, mapOk, route: routeState, setRoute,
     showQr: (u, title, note) => setQr({ url: u, title, note }),
-    name: (p: Place) => (locale === 'en' && p.name_en ? p.name_en : p.name),
-    summary: (p: Place) => (locale === 'en' ? p.summary_en ?? `${p.summary}（Japanese only）` : p.summary),
+    name: (p: Place) => pick(locale, p.name, p.name_en, { [locale]: p.i18n?.[locale as 'ko']?.name }),
+    summary: (p: Place) => {
+      if (locale === 'ja') return p.summary;
+      const tr = locale === 'en' ? undefined : p.i18n?.[locale]?.summary;
+      return tr ?? p.summary_en ?? `${p.summary}（Japanese only）`;
+    },
+    L: (ja: string, en?: string, extra?: Partial<Record<Locale, string>>) => pick(locale, ja, en, extra),
+    intl: intlTag(locale),
   };
 
   const seg = route.path.split('/').filter(Boolean);
@@ -165,11 +172,21 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
             <span className="brand-text"><span className="brand-name">SHIKAOI 3D GUIDE</span><span className="brand-copy">{T.tagline}</span></span>
           </button>
           <div className="topbar-right">
-            {STATIC_TRIAL && <span className="pill pill-warn" title="試用版では3D地図・管理画面との連携は使えません">試用版（3D地図なし）</span>}
-            {!online && <span className="pill pill-warn">{T.offline}・{T.lastSync} {new Date(syncedAt).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>}
+            {STATIC_TRIAL && <span className="pill pill-warn">{T.trialPill}</span>}
+            {!online && <span className="pill pill-warn">{T.offline}・{T.lastSync} {new Date(syncedAt).toLocaleString(intlTag(locale), { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>}
             {bundle.alerts.some((a) => a.publication_status === 'published' && a.level !== 'info' && (!a.end_at || Date.parse(a.end_at) > now.getTime())) && <span className="pill pill-alert"><Icon name="alert" /> {T.notices}</span>}
             <button type="button" className="btn-top" onClick={() => go('/', {})}><Icon name="home" /><span>{T.home}</span></button>
-            <button type="button" className="btn-top" onClick={() => { const l = locale === 'ja' ? 'en' : 'ja'; setLocale(l); track('language', { locale: l }); }} data-testid="lang-toggle"><Icon name="globe" /><span>{T.lang}</span></button>
+            <div className="lang-wrap">
+              <button type="button" className="btn-top" onClick={() => setLangOpen((v) => !v)} aria-expanded={langOpen} aria-haspopup="menu" data-testid="lang-toggle"><Icon name="globe" /><span>{LOCALES.find((l) => l.id === locale)?.label}</span></button>
+              {langOpen && (
+                <div className="lang-menu" role="menu" aria-label={T.lang} data-testid="lang-menu">
+                  {LOCALES.map((l) => (
+                    <button type="button" role="menuitemradio" aria-checked={locale === l.id} key={l.id} lang={l.html} className={locale === l.id ? 'is-on' : ''} data-lang={l.id}
+                      onClick={() => { setLocale(l.id); setLangOpen(false); track('language', { locale: l.id }); }}>{l.label}</button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </header>
 
@@ -188,28 +205,28 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
             )}
             {mapOk && (
               <>
-                <div className="map-areas" role="group" aria-label="エリア">
-                  {(Object.keys(AREAS) as AreaKey[]).map((a) => <button type="button" key={a} onClick={() => mapRef.current?.flyToArea(a)}>{locale === 'en' ? AREAS[a].label_en : AREAS[a].label}</button>)}
+                <div className="map-areas" role="group" aria-label={T.areas}>
+                  {(Object.keys(AREAS) as AreaKey[]).map((a) => <button type="button" key={a} onClick={() => mapRef.current?.flyToArea(a)}>{pick(locale, AREAS[a].label, AREAS[a].label_en, AREAS[a].label_i18n)}</button>)}
                 </div>
-                <div className="map-ctrl" role="group" aria-label="地図操作">
-                  <button type="button" onClick={() => mapRef.current?.zoom(1)} aria-label="拡大"><Icon name="plus" /></button>
-                  <button type="button" onClick={() => mapRef.current?.zoom(-1)} aria-label="縮小"><Icon name="minus" /></button>
-                  <button type="button" onClick={() => mapRef.current?.resetNorth()} aria-label="方位をリセット"><Icon name="compass" /></button>
-                  <button type="button" onClick={() => setLayersOpen((v) => !v)} aria-label="地図の表示切替" aria-expanded={layersOpen}><Icon name="layers" /></button>
+                <div className="map-ctrl" role="group" aria-label={T.mapControls}>
+                  <button type="button" onClick={() => mapRef.current?.zoom(1)} aria-label={T.zoomIn}><Icon name="plus" /></button>
+                  <button type="button" onClick={() => mapRef.current?.zoom(-1)} aria-label={T.zoomOut}><Icon name="minus" /></button>
+                  <button type="button" onClick={() => mapRef.current?.resetNorth()} aria-label={T.resetNorth}><Icon name="compass" /></button>
+                  <button type="button" onClick={() => setLayersOpen((v) => !v)} aria-label={T.mapLayers} aria-expanded={layersOpen}><Icon name="layers" /></button>
                   {!isKiosk && 'geolocation' in navigator && (
-                    <button type="button" aria-label="現在地" onClick={() => navigator.geolocation.getCurrentPosition((pos) => setGps({ lng: pos.coords.longitude, lat: pos.coords.latitude }), () => setGps(null), { enableHighAccuracy: true, timeout: 10000 })}><Icon name="pin" /></button>
+                    <button type="button" aria-label={T.myLocation} onClick={() => navigator.geolocation.getCurrentPosition((pos) => setGps({ lng: pos.coords.longitude, lat: pos.coords.latitude }), () => setGps(null), { enableHighAccuracy: true, timeout: 10000 })}><Icon name="pin" /></button>
                   )}
                 </div>
                 {layersOpen && (
-                  <div className="layer-sheet" role="dialog" aria-label="地図の表示">
-                    <div className="seg small">{(['tourism', 'photo', 'simple', 'flat'] as BaseStyle[]).map((s) => <button type="button" key={s} className={baseStyle === s ? 'is-on' : ''} onClick={() => setBaseStyle(s)}>{({ tourism: '観光', photo: '航空写真', simple: 'シンプル', flat: '2D' })[s]}</button>)}</div>
-                    <div className="seg small">{(['spring', 'summer', 'autumn', 'winter'] as Season[]).map((s) => <button type="button" key={s} className={season === s ? 'is-on' : ''} onClick={() => setSeason(s)}>{({ spring: '春', summer: '夏', autumn: '秋', winter: '冬' })[s]}</button>)}</div>
-                    <label className="toggle"><input type="checkbox" checked={terrain} onChange={(e) => setTerrain(e.target.checked)} /> 地形を立体表示（実標高・誇張なし）</label>
+                  <div className="layer-sheet" role="dialog" aria-label={T.mapLayers}>
+                    <div className="seg small">{(['tourism', 'photo', 'simple', 'flat'] as BaseStyle[]).map((s) => <button type="button" key={s} className={baseStyle === s ? 'is-on' : ''} onClick={() => setBaseStyle(s)}>{T[({ tourism: 'styleTourism', photo: 'stylePhoto', simple: 'styleSimple', flat: 'styleFlat' } as const)[s]]}</button>)}</div>
+                    <div className="seg small">{(['spring', 'summer', 'autumn', 'winter'] as Season[]).map((s) => <button type="button" key={s} className={season === s ? 'is-on' : ''} onClick={() => setSeason(s)}>{T[s]}</button>)}</div>
+                    <label className="toggle"><input type="checkbox" checked={terrain} onChange={(e) => setTerrain(e.target.checked)} /> {T.terrain3d}</label>
                     <p className="hint">{T.seasonFx}</p>
                   </div>
                 )}
-                {tileWarn && <div className="map-warn" role="status">地図データの一部を読み込めませんでした（通信状況をご確認ください）</div>}
-                <div className="map-legend">建物の高さは推定値です</div>
+                {tileWarn && <div className="map-warn" role="status">{T.tileWarn}</div>}
+                <div className="map-legend">{T.buildingHeight}</div>
               </>
             )}
           </div>
@@ -217,7 +234,7 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
         </main>
 
         {appMode !== 'mobile' || route.path !== '/go' ? (
-          <nav className="bottombar" aria-label="カテゴリー">
+          <nav className="bottombar" aria-label={T.categories}>
             {BOTTOM.map((b) => (
               <button type="button" key={b.key} className={`bottom-btn${activeBottom === b.key ? ' is-on' : ''}`} data-cat={b.key} onClick={() => { stack.current = []; go(b.path); }}>
                 <Icon name={b.icon as 'eat'} /><span>{T[b.label]}</span>

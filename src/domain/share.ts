@@ -1,6 +1,7 @@
 import type { Mode } from './route.ts';
+import { isLocale, type Locale } from '../app/i18n.ts';
 
-export interface ShareParams { to: string; mode?: Mode; course?: string | null; lang?: 'ja' | 'en' }
+export interface ShareParams { to: string; mode?: Mode; course?: string | null; lang?: Locale }
 
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const MODES: Mode[] = ['car', 'walk', 'bike'];
@@ -13,7 +14,7 @@ export function buildShareUrl(baseUrl: string, p: ShareParams): string {
   const q = new URLSearchParams({ to: p.to });
   if (p.mode && MODES.includes(p.mode)) q.set('mode', p.mode);
   if (p.course && ID_RE.test(p.course)) q.set('course', p.course);
-  if (p.lang) q.set('lang', p.lang);
+  if (p.lang && isLocale(p.lang)) q.set('lang', p.lang);
   q.set('src', 'qr');
   return `${u.toString()}#/go?${q.toString()}`;
 }
@@ -32,7 +33,7 @@ export function parseShareHash(hash: string): ShareParams | null {
     to,
     mode: mode && MODES.includes(mode) ? mode : undefined,
     course: course && ID_RE.test(course) ? course : null,
-    lang: lang === 'en' ? 'en' : lang === 'ja' ? 'ja' : undefined,
+    lang: isLocale(lang) ? lang : undefined,
   };
 }
 

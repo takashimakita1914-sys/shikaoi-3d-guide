@@ -60,7 +60,19 @@ export interface MenuItem {
   price_checked_at?: string | null;
   meal?: ('breakfast' | 'lunch' | 'dinner' | 'cafe')[];
   note?: string;
+  section?: string;          // メニュー内の区分（例：定食・麺類・ドリンク）
+  description?: string;      // 短い説明（出典の記載に基づく）
+  photo?: string | null;     // 料理写真（public 配下の相対パス。許諾済みのもの）
+  photo_large?: string | null;
+  name_en?: string;
+  source_url?: string | null; // 価格・品名の出典
+  tax?: 'included' | 'excluded' | null;
+  price_from?: boolean;      // 「〜」（最低価格）
 }
+
+/** 日本語・英語以外の訳（繁体字・簡体字・韓国語） */
+export type ExtraLocale = 'zh-Hant' | 'zh-Hans' | 'ko';
+export type I18nText<K extends string> = Partial<Record<ExtraLocale, Partial<Record<K, string>>>>;
 
 export interface Place {
   id: string;
@@ -88,6 +100,7 @@ export interface Place {
   walk_only?: boolean;     // 車で到達できない（徒歩のみ）
   notice?: string | null;  // 重要なお知らせ（休館など）
   media: MediaRef[];
+  i18n?: I18nText<'name' | 'summary'>;
   source: SourceRef;
   verified_at: string;      // 出典で確認した日
   field_verified_at: string | null; // 現地確認日
@@ -102,6 +115,9 @@ export interface MediaRef {
   alt: string;
   credit: string;
   rights: 'approved' | 'pending' | 'licensed_open';
+  thumb?: string;       // 一覧用の小さい画像
+  source_url?: string;  // 取得元（出典）
+  w?: number; h?: number;
 }
 
 export type EventStatus = 'scheduled' | 'tbd' | 'upcoming' | 'ongoing' | 'ended' | 'postponed' | 'cancelled' | 'changed';
@@ -135,6 +151,7 @@ export interface EventInfo {
   official_url?: string | null;
   contact?: string | null;
   editions: EventEdition[];
+  i18n?: I18nText<'name' | 'summary'>;
   publication_status: PublicationStatus;
 }
 
@@ -142,7 +159,10 @@ export interface GiftPortalLink { portal: 'choice' | 'rakuten' | 'satofull' | 'f
 
 export interface ReturnGift {
   id: string;
+  ref_no?: string;           // 町の整理番号（例：SKB002）
   name: string;
+  category?: 'meat' | 'dairy' | 'sweets' | 'experience' | 'other';
+  featured?: boolean;        // おすすめとして表示
   provider_place_id: string | null;
   provider_name: string;
   description: string;
@@ -176,6 +196,7 @@ export interface SignageItem {
   visual: 'aerial' | 'map' | 'image';
   focus?: [number, number] | null; // 地図演出の中心
   image_url?: string | null;
+  i18n?: I18nText<'title' | 'body'>;
   publication_status: PublicationStatus;
 }
 
@@ -216,7 +237,7 @@ export interface KioskSettings {
   freshness_days: number;  // 情報鮮度の閾値
 }
 
-export interface FoodCategory { id: string; label: string; label_en: string; icon: string; synonyms: string[]; group: 'meal' | 'sweets' | 'drink' | 'style' }
+export interface FoodCategory { id: string; label: string; label_en: string; label_i18n?: Partial<Record<ExtraLocale, string>>; icon: string; synonyms: string[]; group: 'meal' | 'sweets' | 'drink' | 'style' }
 
 export interface PublicBundle {
   generated_at: string;

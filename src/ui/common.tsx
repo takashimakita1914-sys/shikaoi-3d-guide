@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Place } from '../domain/types.ts';
 import { evaluateHours, formatRanges, type HoursResult } from '../domain/hours.ts';
 import { formatDistance, haversineM } from '../domain/geo.ts';
-import { ICONS, kindMeta, AREA_LABEL, AREA_LABEL_EN } from './meta.ts';
+import { ICONS, kindMeta, kindLabel, areaLabel, statusLabel } from './meta.ts';
 import { useApp } from './ctx.tsx';
 import { STATIC_TRIAL } from '../app/data.ts';
 
@@ -11,26 +11,43 @@ export const Icon = ({ name, size }: { name: keyof typeof ICONS; size?: number }
 );
 
 export function StatusBadge({ h, compact }: { h: HoursResult; compact?: boolean }) {
-  const { locale } = useApp();
+  const { locale, T } = useApp();
   const cls = h.status === 'open' ? 'ok' : h.status === 'closing_soon' || h.status === 'opening_soon' ? 'soon' : h.status === 'unknown' ? 'unknown' : 'closed';
   return (
     <span className={`status status-${cls}`} title={h.basis}>
       <span className="status-dot" aria-hidden="true" />
-      {locale === 'en' ? h.label_en : h.label}
-      {h.uncertain && h.status !== 'unknown' && !compact && <span className="status-note">{locale === 'en' ? '· irregular closures' : '・不定休あり'}</span>}
+      {statusLabel(h, locale)}
+      {h.uncertain && h.status !== 'unknown' && !compact && <span className="status-note">{T.irregularShort}</span>}
     </span>
   );
 }
 
+/** 一覧用の写真：横長バナー（比 2.2 以上）より普通の比率の写真を優先 */
+export function pickPhoto(p: Place) {
+  const ph = (p.media ?? []).filter((m) => m.rights === 'approved' || m.rights === 'licensed_open');
+  if (!ph.length) return null;
+  return ph.find((m) => m.w && m.h && m.w / m.h < 2.2) ?? ph[0];
+}
+
 export function PlaceThumb({ p, size = 'md' }: { p: Place; size?: 'sm' | 'md' | 'lg' }) {
-  // 権利確認済み写真が未提供のため、国土地理院の航空写真（出典明示で利用可）から施設周辺を表示する
+  const meta = kindMeta(p);
+  const photo = pickPhoto(p);
+  const app = useApp();
+  if (photo && !STATIC_TRIAL) {
+    return (
+      <div className={`thumb thumb-${size} thumb-photo`} style={{ ['--pin' as string]: meta.color }}>
+        <img src={size === 'lg' ? photo.url : photo.thumb ?? photo.url} alt={photo.alt || p.name} loading="lazy" draggable={false} />
+        <span className="thumb-pin" dangerouslySetInnerHTML={{ __html: meta.icon }} />
+      </div>
+    );
+  }
+  // 写真がない施設は、国土地理院の航空写真（出典明示で利用可）から施設周辺を表示する
   const z = size === 'lg' ? 17 : 16;
   const n = 2 ** z;
   const x = ((p.lng + 180) / 360) * n;
   const y = ((1 - Math.asinh(Math.tan((p.lat * Math.PI) / 180)) / Math.PI) / 2) * n;
   const tx = Math.floor(x), ty = Math.floor(y);
   const ox = (x - tx) * 256, oy = (y - ty) * 256;
-  const meta = kindMeta(p);
   if (STATIC_TRIAL) {
     // 試用版は外部画像を読み込めないため、種別の色とアイコンのみ
     return (
@@ -44,10 +61,10 @@ export function PlaceThumb({ p, size = 'md' }: { p: Place; size?: 'sm' | 'md' | 
     tiles.push(<img key={`${dx}${dy}`} alt="" loading="lazy" draggable={false} src={`https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/${z}/${tx + dx}/${ty + dy}.jpg`} style={{ left: `calc(50% + ${dx * 256 - ox}px)`, top: `calc(50% + ${dy * 256 - oy}px)` }} />);
   }
   return (
-    <div className={`thumb thumb-${size}`} style={{ ['--pin' as string]: meta.color }} role="img" aria-label={`${p.name} 周辺の航空写真（国土地理院）`}>
+    <div className={`thumb thumb-${size}`} style={{ ['--pin' as string]: meta.color }} role="img" aria-label={`${p.name} — ${app.T.aerialPhoto}`}>
       <div className="thumb-tiles">{tiles}</div>
       <span className="thumb-pin" dangerouslySetInnerHTML={{ __html: meta.icon }} />
-      <span className="thumb-credit">航空写真：国土地理院</span>
+      <span className="thumb-credit">{app.T.aerialPhoto}</span>
     </div>
   );
 }
@@ -57,17 +74,17 @@ export function PlaceCard({ p, extra, onClick, menu }: { p: Place; extra?: React
   const h = evaluateHours(p.hours, app.now);
   const d = haversineM(app.origin, p);
   const meta = kindMeta(p);
-  const area = (app.locale === 'en' ? AREA_LABEL_EN : AREA_LABEL)[p.area];
+  const area = areaLabel(p.area, app.locale);
   return (
     <button type="button" className={`card place-card${app.selectedId === p.id ? ' is-selected' : ''}`} onClick={onClick ?? (() => app.go(`/place/${p.id}`))} data-place={p.id}>
       <PlaceThumb p={p} size="sm" />
       <div className="card-body">
-        <div className="card-kicker" style={{ color: meta.color }}>{app.locale === 'en' ? meta.label_en : meta.label}<span className="sep">・</span>{area}</div>
+        <div className="card-kicker" style={{ color: meta.color }}>{kindLabel(meta.kind, app.locale)}<span className="sep">・</span>{area}</div>
         <div className="card-title">{app.name(p)}</div>
-        {menu && menu.length > 0 && <div className="card-menu">{menu.slice(0, 2).map((m) => m.name).join('／')}{menu.length > 2 ? ` ほか${menu.length - 2}品` : ''}</div>}
+        {menu && menu.length > 0 && <div className="card-menu">{menu.slice(0, 2).map((m) => m.name).join('／')}{menu.length > 2 ? ` ${app.T.more} ${menu.length - 2} ${app.T.items}` : ''}</div>}
         <div className="card-meta">
           <StatusBadge h={h} compact />
-          <span className="dist" title={app.locale === 'en' ? 'Straight-line distance' : '直線距離（道路距離ではありません）'}>{app.T.straight} {formatDistance(d)}</span>
+          <span className="dist" title={app.T.straight}>{app.T.straight} {formatDistance(d)}</span>
         </div>
         {extra}
       </div>
@@ -101,7 +118,7 @@ export function SourceNote({ p }: { p: Place }) {
   return (
     <p className="source-note">
       {app.T.source}：<a href={p.source.url} target="_blank" rel="noopener">{p.source.publisher}</a>（{app.T.verified} {p.verified_at}）
-      {p.field_verified_at ? ` ／ 現地確認 ${p.field_verified_at}` : ' ／ 現地未確認'}
+      {p.field_verified_at ? ` ／ ${app.T.fieldVerified} ${p.field_verified_at}` : ` ／ ${app.T.fieldUnverified}`}
     </p>
   );
 }
