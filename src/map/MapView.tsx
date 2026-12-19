@@ -67,8 +67,9 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
         maxPitch: 80, minZoom: 8.5, maxZoom: 20,
         maxBounds: [[142.55, 42.85], [143.55, 43.55]],
         attributionControl: { compact: false },
-        // タブレット（高解像度）では描画解像度を抑え、GPU・メモリ負荷を下げて長時間稼働を安定させる
-        pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+        // 高解像度のタブレットではアンチエイリアスを切って GPU・メモリ負荷を下げる。
+        // 描画解像度（pixelRatio）は下げない：MapLibre のピンの隠れ判定が端末の解像度を前提にしており、
+        // ずらすと山に隠れていないピンまで半透明になる（2026-12-19 実機で確認）。
         canvasContextAttributes: { antialias: (window.devicePixelRatio || 1) < 1.5 },
         fadeDuration: 150,
       });

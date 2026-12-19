@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T09:14:17.941Z",
+ "generated_at": "2026-12-19T09:42:45.134Z",
  "data_version": 1,
  "places": [
   {
@@ -4075,10 +4075,10 @@
     "see"
    ],
    "area": "town",
-   "lng": 142.986124,
-   "lat": 43.101692,
+   "lng": 142.986053,
+   "lat": 43.103007,
    "location_role": "center",
-   "location_accuracy": "source_pin",
+   "location_accuracy": "estimated",
    "address": "北海道河東郡鹿追町泉町１丁目２1",
    "phone": "0156-66-1010",
    "url": "http://art-fukuhara.jp/",
@@ -6853,10 +6853,10 @@
     "eat"
    ],
    "area": "town",
-   "lng": 142.9836989589692,
-   "lat": 43.10560645766062,
+   "lng": 142.986053,
+   "lat": 43.103007,
    "location_role": "center",
-   "location_accuracy": "source_pin",
+   "location_accuracy": "estimated",
    "address": "北海道河東郡鹿追町泉町１丁目２１",
    "phone": "0156-66-1010",
    "url": "http://art-fukuhara.jp/salon/",
