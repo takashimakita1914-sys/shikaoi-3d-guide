@@ -20,7 +20,8 @@ const BUILDING_HEIGHT = ['match', ['get', 'vt_code'], 3102, 10, 3103, 24, 3111, 
 export function buildStyle(base: BaseStyle, season: Season, opts: { terrain: boolean }): StyleSpecification {
   const tone = SEASON_TONE[season];
   const layers: LayerSpecification[] = [
-    { id: 'bg', type: 'background', paint: { 'background-color': '#EDE7DB' } },
+    // 航空写真の読み込み前に見える地色。写真の色に近づけ、読み込み途中のまだらを目立たなくする
+    { id: 'bg', type: 'background', paint: { 'background-color': base === 'tourism' || base === 'photo' ? '#5E6F5C' : '#EDE7DB' } },
   ];
   if (base === 'tourism' || base === 'photo') {
     layers.push({
@@ -36,7 +37,7 @@ export function buildStyle(base: BaseStyle, season: Season, opts: { terrain: boo
   }
   if (base !== 'flat') {
     layers.push({
-      id: 'hillshade', type: 'hillshade', source: 'gsi-dem-hs',
+      id: 'hillshade', type: 'hillshade', source: 'gsi-dem',
       paint: { 'hillshade-shadow-color': '#173D32', 'hillshade-highlight-color': '#F7F8F6', 'hillshade-accent-color': '#26332F', 'hillshade-exaggeration': base === 'simple' ? 0.55 : 0.28, 'hillshade-illumination-direction': 315 },
     });
   }
@@ -74,7 +75,6 @@ export function buildStyle(base: BaseStyle, season: Season, opts: { terrain: boo
       'gsi-std': { type: 'raster', tiles: [`${GSI}/std/{z}/{x}/{y}.png`], tileSize: 256, maxzoom: 18, attribution: ATTRIBUTION },
       'gsi-vt': { type: 'vector', tiles: [`${GSI}/optimal_bvmap-v1/{z}/{x}/{y}.pbf`], minzoom: 4, maxzoom: 16, attribution: ATTRIBUTION },
       'gsi-dem': { type: 'raster-dem', tiles: ['gsidem://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 14, encoding: 'terrarium', attribution: ATTRIBUTION },
-      'gsi-dem-hs': { type: 'raster-dem', tiles: ['gsidem://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 14, encoding: 'terrarium' },
     },
     layers,
     terrain: opts.terrain && base !== 'flat' ? { source: 'gsi-dem', exaggeration: 1 } : undefined,

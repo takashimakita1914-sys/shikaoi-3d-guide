@@ -82,6 +82,35 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
     return () => { removeEventListener('hashchange', onHash); clearInterval(tick); removeEventListener('online', on); removeEventListener('offline', off); };
   }, []);
 
+  // 地図の描画が失われたとき（タブレットのメモリ不足など）：案内端末は自動で再読み込みして3D地図に戻す。
+  // 再読み込みの繰り返しを防ぐため、30分に3回までとし、それを超えたら一覧表示で続ける。
+  const onContextLost = () => {
+    track('error', { kind: 'webgl_lost' });
+    const key = 'shikaoi.glReloads';
+    const recent = (JSON.parse(sessionStorage.getItem(key) ?? '[]') as number[]).filter((t) => Date.now() - t < 30 * 60_000);
+    if (isKiosk && recent.length < 3) {
+      sessionStorage.setItem(key, JSON.stringify([...recent, Date.now()]));
+      setTimeout(() => location.reload(), 1500);
+    } else setMapOk(false);
+  };
+  // 案内端末：待機画面の間に新しい版が公開されていれば自動で更新する（15分ごとに確認）
+  useEffect(() => {
+    if (!isKiosk || !idle || STATIC_TRIAL || !import.meta.env.PROD) return;
+    const check = async () => {
+      try {
+        const html = await (await fetch(`${import.meta.env.BASE_URL}index.html`, { cache: 'no-store' })).text();
+        const latest = html.match(/assets\/index-[\w-]+\.js/)?.[0];
+        const current = [...document.scripts].map((sc) => sc.src).find((src) => /assets\/index-[\w-]+\.js/.test(src));
+        if (latest && current && !current.includes(latest)) {
+          await navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {});
+          location.reload();
+        }
+      } catch { /* 通信できないときは次回 */ }
+    };
+    const t = setInterval(check, 15 * 60_000);
+    return () => clearInterval(t);
+  }, [idle]);
+
   const placeById = useMemo(() => new Map(bundle.places.filter((p) => p.publication_status === 'published').map((p) => [p.id, p])), [bundle]);
   const origin = useMemo<AppCtx['origin']>(() => {
     if (!isKiosk && gps) return { ...gps, label: T.myLocation, kind: 'gps' };
@@ -242,7 +271,7 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
               <MapView ref={mapRef} places={visiblePlaces} highlightIds={highlightIds} selectedId={selectedId} origin={origin} route={routeState?.result?.ok ? routeState.result.geometry : null}
                 baseStyle={baseStyle} season={season} terrain={terrain} locale={locale}
                 onSelect={(id) => go(`/place/${id}`)}
-                onError={(k) => { if (k === 'webgl') { setMapOk(false); track('error', { kind: 'webgl' }); } else setTileWarn(true); }} />
+                onError={(k) => { if (k === 'lost') onContextLost(); else if (k === 'webgl') { setMapOk(false); track('error', { kind: 'webgl' }); } else setTileWarn(true); }} />
             ) : (
               <div className="map-fallback" data-testid="map-fallback">
                 <p className="notice notice-info">{T.mapUnavailable}</p>

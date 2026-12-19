@@ -25,23 +25,22 @@ export function registerGsiDemProtocol(): void {
   maplibregl.addProtocol('gsidem', async (params, abort) => {
     const url = params.url.replace('gsidem://', 'https://');
     const res = await fetch(url, { signal: abort.signal });
+    // 変換結果は PNG に再エンコードせず ImageBitmap で返す（タブレットでの負荷を下げる。MapLibre v5 対応）
     if (res.status === 404) {
       // 海域等でタイルなし → 標高0の空タイル
-      const c = new OffscreenCanvas(256, 256);
-      const ctx = c.getContext('2d')!;
-      const img = ctx.createImageData(256, 256);
+      const img = new ImageData(256, 256);
       for (let i = 0; i < img.data.length; i += 4) { img.data[i] = 128; img.data[i + 3] = 255; } // terrarium 標高0m
-      ctx.putImageData(img, 0, 0);
-      return { data: await (await c.convertToBlob({ type: 'image/png' })).arrayBuffer() };
+      return { data: await createImageBitmap(img) };
     }
     if (!res.ok) throw new Error(`DEM ${res.status}`);
-    const bmp = await createImageBitmap(await res.blob());
+    // 標高値は色の値そのものなので、色空間変換・乗算済みアルファを無効にして読む
+    const bmp = await createImageBitmap(await res.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
     const c = new OffscreenCanvas(bmp.width, bmp.height);
     const ctx = c.getContext('2d', { willReadFrequently: true })!;
     ctx.drawImage(bmp, 0, 0);
-    const img = ctx.getImageData(0, 0, bmp.width, bmp.height);
+    bmp.close();
+    const img = ctx.getImageData(0, 0, c.width, c.height);
     gsiToTerrarium(img.data);
-    ctx.putImageData(img, 0, 0);
-    return { data: await (await c.convertToBlob({ type: 'image/png' })).arrayBuffer() };
+    return { data: await createImageBitmap(img, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }) };
   });
 }

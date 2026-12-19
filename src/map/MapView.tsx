@@ -36,7 +36,7 @@ interface Props {
   terrain: boolean;
   locale: Locale;
   onSelect(id: string): void;
-  onError(kind: 'webgl' | 'tiles'): void;
+  onError(kind: 'webgl' | 'tiles' | 'lost'): void;
   onReady?(): void;
 }
 
@@ -67,7 +67,9 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
         maxPitch: 80, minZoom: 8.5, maxZoom: 20,
         maxBounds: [[142.55, 42.85], [143.55, 43.55]],
         attributionControl: { compact: false },
-        canvasContextAttributes: { antialias: true },
+        // タブレット（高解像度）では描画解像度を抑え、GPU・メモリ負荷を下げて長時間稼働を安定させる
+        pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+        canvasContextAttributes: { antialias: (window.devicePixelRatio || 1) < 1.5 },
         fadeDuration: 150,
       });
     } catch (err) {
@@ -97,8 +99,8 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     m.on('zoom', () => syncTerrainForZoom(m));
     m.on('style.load', () => syncTerrainForZoom(m, true));
     m.on('moveend', () => updateClusters());
-    // 長時間稼働：WebGLコンテキスト喪失時はエラー扱い（2D/一覧へフォールバック）
-    const onLost = () => propsRef.current.onError('webgl');
+    // 長時間稼働：WebGLコンテキスト喪失（メモリ不足など）。案内端末は再読み込みで復旧、それ以外は一覧へフォールバック
+    const onLost = () => propsRef.current.onError('lost');
     m.getCanvas().addEventListener('webglcontextlost', onLost);
     return () => {
       // remove() は意図的にコンテキストを破棄するため、障害判定のリスナーを先に外す
@@ -308,11 +310,12 @@ export const MapView = forwardRef<MapHandle, Props>(function MapView(props, ref)
     startOrbit(center) {
       const m = map.current; if (!m || prefersReducedMotion()) return;
       stopAnim();
-      if (center) m.jumpTo({ center, zoom: 13.2, pitch: 64 });
+      // 待機画面：地平線が入りすぎない角度で、ゆっくり回す。毎フレーム描き直さず約12fpsに抑える（発熱・タイル読込の負荷対策）
+      if (center) m.jumpTo({ center, zoom: 11.4, pitch: 55 });
       let last = performance.now();
       const step = (now: number) => {
-        const dt = now - last; last = now;
-        m.setBearing(m.getBearing() + dt * 0.004);
+        const dt = now - last;
+        if (dt >= 80) { last = now; m.setBearing(m.getBearing() + Math.min(dt, 400) * 0.003); }
         orbit.current = requestAnimationFrame(step);
       };
       orbit.current = requestAnimationFrame(step);

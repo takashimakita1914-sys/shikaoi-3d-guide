@@ -3,7 +3,7 @@
 // - アプリ本体・公開データ・道路グラフ：ネットワーク優先、失敗時はキャッシュ
 // - 地理院タイル：キャッシュ優先（上限件数あり）
 // - 管理画面・管理API・分析送信はキャッシュしない
-const VERSION = 'sg-v1';
+const VERSION = 'sg-v2';
 const SHELL = `${VERSION}-shell`;
 const TILES = `${VERSION}-tiles`;
 const TILE_LIMIT = 3000;
@@ -25,7 +25,8 @@ self.addEventListener('activate', (e) => {
 async function networkFirst(req, cacheKey) {
   const cache = await caches.open(SHELL);
   try {
-    const res = await fetch(req);
+    // ブラウザのHTTPキャッシュに残った古い index.html・データを使わないよう、毎回サーバーに確認する
+    const res = await fetch(req, { cache: 'no-cache' });
     if (res.ok) cache.put(cacheKey ?? req, res.clone());
     return res;
   } catch {
@@ -36,33 +37,36 @@ async function networkFirst(req, cacheKey) {
   }
 }
 
-let tileCount = -1;
-async function tileCacheFirst(req) {
-  const cache = await caches.open(TILES);
+// ビルドごとにファイル名が変わる（内容のハッシュ付き）ので、キャッシュ優先でよい
+async function assetCacheFirst(req) {
+  const cache = await caches.open(SHELL);
   const hit = await cache.match(req);
   if (hit) return hit;
   const res = await fetch(req);
-  if (res.ok) {
-    await cache.put(req, res.clone());
-    if (tileCount < 0) tileCount = (await cache.keys()).length; else tileCount++;
-    if (tileCount > TILE_LIMIT) {
-      const keys = await cache.keys();
-      for (const k of keys.slice(0, keys.length - TILE_LIMIT)) await cache.delete(k);
-      tileCount = TILE_LIMIT;
-    }
-  }
+  if (res.ok) cache.put(req, res.clone());
   return res;
 }
 
-async function photoCacheFirst(req) {
-  const cache = await caches.open(PHOTOS);
-  const hit = await cache.match(req);
+// タイル・写真：キャッシュ優先。保存は応答を返したあとに行い、上限を超えたら古いものからまとめて削除する
+const added = {};
+async function trim(name, limit) {
+  const cache = await caches.open(name);
+  const keys = await cache.keys();
+  if (keys.length <= limit) return;
+  for (const k of keys.slice(0, keys.length - limit + Math.floor(limit / 10))) await cache.delete(k);
+}
+async function cacheFirst(e, name, limit) {
+  const cache = await caches.open(name);
+  const hit = await cache.match(e.request);
   if (hit) return hit;
-  const res = await fetch(req);
+  const res = await fetch(e.request);
   if (res.ok) {
-    await cache.put(req, res.clone());
-    const keys = await cache.keys();
-    for (const k of keys.slice(0, Math.max(0, keys.length - PHOTO_LIMIT))) await cache.delete(k);
+    const copy = res.clone();
+    e.waitUntil((async () => {
+      await cache.put(e.request, copy);
+      added[name] = (added[name] ?? 0) + 1;
+      if (added[name] % 200 === 0) await trim(name, limit);
+    })().catch(() => {}));
   }
   return res;
 }
@@ -75,8 +79,9 @@ self.addEventListener('fetch', (e) => {
     if (url.pathname.startsWith('/api/admin') || url.pathname.startsWith('/admin') || url.pathname === '/api/analytics') return;
     if (url.pathname === '/api/public/bundle') return e.respondWith(networkFirst(req, '/api/public/bundle'));
     if (req.mode === 'navigate') return e.respondWith(networkFirst(req, BASE + 'index.html'));
-    if (url.pathname.startsWith(BASE + 'photos/') || url.pathname.startsWith(BASE + 'gift-photos/')) return e.respondWith(photoCacheFirst(req).catch(() => Response.error()));
+    if (url.pathname.startsWith(BASE + 'assets/')) return e.respondWith(assetCacheFirst(req).catch(() => networkFirst(req)));
+    if (url.pathname.startsWith(BASE + 'photos/') || url.pathname.startsWith(BASE + 'gift-photos/')) return e.respondWith(cacheFirst(e, PHOTOS, PHOTO_LIMIT).catch(() => Response.error()));
     return e.respondWith(networkFirst(req));
   }
-  if (url.hostname === 'cyberjapandata.gsi.go.jp') return e.respondWith(tileCacheFirst(req).catch(() => Response.error()));
+  if (url.hostname === 'cyberjapandata.gsi.go.jp') return e.respondWith(cacheFirst(e, TILES, TILE_LIMIT).catch(() => Response.error()));
 });

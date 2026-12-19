@@ -1,3 +1,4 @@
+import { AREAS } from '../map/style.ts';
 import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'qrcode';
 import { useApp } from './ctx.tsx';
@@ -28,13 +29,16 @@ export function Signage({ onStart }: { onStart(target: string | null): void }) {
 
   useEffect(() => {
     if (!item) return;
-    if (item.focus && app.mapOk) app.map.current?.startOrbit(item.focus);
     const t = setTimeout(() => setI((x) => x + 1), item.seconds * 1000);
     if (item.qr_url) QRCode.toDataURL(item.qr_url, { margin: 1, width: 220, color: { dark: '#173D32', light: '#ffffff' } }).then(setQr).catch(() => setQr(null));
     else setQr(null);
     return () => clearTimeout(t);
   }, [i, item?.id]);
-  useEffect(() => () => app.map.current?.stopOrbit(), []);
+  // 地図はスライドごとに移動させず、町全体を1か所からゆっくり回す（読み込みを1回で済ませ、表示を安定させる）
+  useEffect(() => {
+    if (app.mapOk) app.map.current?.startOrbit(AREAS.all.center);
+    return () => app.map.current?.stopOrbit();
+  }, [app.mapOk]);
   const placeId = item?.target?.match(/^#\/place\/([\w-]+)/)?.[1];
   const placePhoto = placeId ? app.placeById.get(placeId) : undefined;
   const picked = placePhoto ? pickPhoto(placePhoto) : null;
