@@ -1,47 +1,57 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../ctx.tsx';
-import { Icon, PanelHeader, PlaceThumb, SourceNote, StatusBadge } from '../common.tsx';
+import { Icon, PanelHeader, Photo, PlaceThumb, SourceNote, StatusBadge, orderedPhotos, pickPhoto } from '../common.tsx';
 import { evaluateHours, formatRanges, rangesForDate, jstParts } from '../../domain/hours.ts';
 import { formatDistance, haversineM } from '../../domain/geo.ts';
 import { areaLabel, attrLabel, kindLabel, tagLabel, kindMeta } from '../meta.ts';
-import { DEFAULT_FOOD_CATEGORIES } from '../../domain/search.ts';
 import { STATIC_TRIAL, track } from '../../app/data.ts';
 import type { MediaRef, MenuItem, Place } from '../../domain/types.ts';
 
+function Lightbox({ src, caption, onClose }: { src: string; caption: string; onClose(): void }) {
+  const app = useApp();
+  return (
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={caption} onClick={onClose}>
+      <img src={src} alt={caption} />
+      <p className="lightbox-caption">{caption}</p>
+      <button type="button" className="btn btn-primary" onClick={onClose}><Icon name="close" /> {app.T.close}</button>
+    </div>
+  );
+}
+
+/** 写真ギャラリー：横にスワイプ（または矢印）で切替。写真は上下を切らずに 3:2 の枠へ */
 function PhotoGallery({ p }: { p: Place }) {
   const app = useApp();
-  const all = STATIC_TRIAL ? [] : p.media.filter((m) => m.rights === 'approved' || m.rights === 'licensed_open');
-  // 横長のバナー画像は後ろへ（最初の1枚は普通の比率の写真にする）
-  const wide = (m: MediaRef) => !!(m.w && m.h && m.w / m.h >= 2.2);
-  const photos = [...all.filter((m) => !wide(m)), ...all.filter(wide)];
+  const photos = STATIC_TRIAL ? [] : orderedPhotos(p);
   const [i, setI] = useState(0);
   const [zoom, setZoom] = useState<MediaRef | null>(null);
-  useEffect(() => setI(0), [p.id]);
+  const track = useRef<HTMLDivElement>(null);
+  useEffect(() => { setI(0); track.current?.scrollTo({ left: 0 }); }, [p.id]);
   if (!photos.length) return <PlaceThumb p={p} size="lg" />;
-  const cur = photos[Math.min(i, photos.length - 1)];
+  const go = (k: number) => {
+    const n = (k + photos.length) % photos.length;
+    track.current?.scrollTo({ left: n * (track.current.clientWidth), behavior: 'smooth' });
+    setI(n);
+  };
   const credits = [...new Set(photos.map((m) => m.credit))];
   return (
     <div className="gallery" data-testid="gallery">
-      <button type="button" className={`gallery-main${wide(cur) ? ' is-wide' : ''}`} onClick={() => setZoom(cur)} aria-label={`${cur.alt}（${app.T.photos}）`}>
-        <img src={cur.url} alt={cur.alt} draggable={false} />
-      </button>
+      <div className="gallery-track" ref={track} onScroll={(e) => { const el = e.currentTarget; const n = Math.round(el.scrollLeft / el.clientWidth); if (n !== i) setI(n); }}>
+        {photos.map((m, k) => (
+          <Photo key={m.id} src={m} large className="gallery-slide" alt={m.alt} onClick={() => setZoom(m)} label={`${m.alt}（${app.T.tapToEnlarge}）`}>
+            {k === 0 && <span className="gallery-credit">{credits.join(' ／ ')}</span>}
+          </Photo>
+        ))}
+      </div>
       {photos.length > 1 && (
-        <div className="gallery-strip" role="group" aria-label={app.T.photos}>
-          {photos.map((m, k) => (
-            <button type="button" key={m.id} className={k === i ? 'is-on' : ''} aria-pressed={k === i} aria-label={`${app.T.photos} ${k + 1}`} onClick={() => setI(k)}>
-              <img src={m.thumb ?? m.url} alt="" loading="lazy" draggable={false} />
-            </button>
-          ))}
-        </div>
+        <>
+          <button type="button" className="gallery-nav is-prev" aria-label="←" onClick={() => go(i - 1)}><Icon name="back" /></button>
+          <button type="button" className="gallery-nav is-next" aria-label="→" onClick={() => go(i + 1)}><Icon name="back" /></button>
+          <span className="gallery-count">{i + 1} / {photos.length}</span>
+          <div className="gallery-dots" aria-hidden="true">{photos.map((m, k) => <span key={m.id} className={k === i ? 'on' : ''} />)}</div>
+        </>
       )}
       <p className="photo-credit">{credits.join(' ／ ')}</p>
-      {zoom && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={zoom.alt} onClick={() => setZoom(null)}>
-          <img src={zoom.url} alt={zoom.alt} />
-          <p className="photo-credit">{zoom.credit}</p>
-          <button type="button" className="btn btn-primary" onClick={() => setZoom(null)}><Icon name="close" /> {app.T.close}</button>
-        </div>
-      )}
+      {zoom && <Lightbox src={zoom.url} caption={zoom.credit} onClose={() => setZoom(null)} />}
     </div>
   );
 }
@@ -55,10 +65,11 @@ function priceText(m: MenuItem, app: ReturnType<typeof useApp>): string {
 function MenuSection({ p }: { p: Place }) {
   const app = useApp();
   const [zoom, setZoom] = useState<MenuItem | null>(null);
-  const cats = app.bundle.food_categories?.length ? app.bundle.food_categories : DEFAULT_FOOD_CATEGORIES;
   const official = p.menu.some((m) => m.source_url);
+  const featured = STATIC_TRIAL ? [] : p.menu.filter((m) => m.photo);
+  const rest = p.menu.filter((m) => !featured.includes(m));
   const groups: { title: string; items: MenuItem[] }[] = [];
-  for (const m of p.menu) {
+  for (const m of rest) {
     const title = m.section ?? '';
     const g = groups.find((x) => x.title === title);
     if (g) g.items.push(m); else groups.push({ title, items: [m] });
@@ -68,23 +79,32 @@ function MenuSection({ p }: { p: Place }) {
   return (
     <section className="section" data-testid="menu">
       <h3 className="section-title">{app.T.menu}<span className="count">{p.menu.length}</span></h3>
-      {official && <p className="hint">{app.T.menuOfficial}{checked ? `（${app.T.verified} ${checked}）` : ''}</p>}
+      {featured.length > 0 && (
+        <div className={`dish-cards${featured.length === 1 ? ' is-single' : ''}`} lang="ja">
+          {featured.map((m) => (
+            <figure key={m.id} className="dish-card">
+              <Photo src={{ url: m.photo_large ?? m.photo!, thumb: m.photo, w: m.photo_w, h: m.photo_h }} className="menu-photo" alt="" onClick={() => setZoom(m)} label={`${m.name}（${app.T.tapToEnlarge}）`} />
+              <figcaption>
+                <span className="menu-name">{m.name}</span>
+                {m.section && <span className="menu-note">{m.section}</span>}
+                <span className={`menu-price${m.price_yen == null ? ' is-unknown' : ''}`}>{priceText(m, app)}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      {groups.length > 0 && featured.length > 0 && <h4 className="menu-group-title is-head">{app.T.allMenu}</h4>}
       {groups.map((g) => (
         <div key={g.title || '_'} className="menu-group">
           {g.title && <h4 className="menu-group-title">{g.title}</h4>}
-          <ul className="menu-list">
+          <ul className="menu-list" lang="ja">
             {g.items.map((m) => (
-              <li key={m.id} className={m.photo ? 'has-photo' : ''}>
-                {m.photo && !STATIC_TRIAL && (
-                  <button type="button" className="menu-photo" onClick={() => setZoom(m)} aria-label={`${m.name}（${app.T.photos}）`}>
-                    <img src={m.photo} alt="" loading="lazy" draggable={false} />
-                  </button>
-                )}
+              <li key={m.id}>
                 <div className="menu-main">
                   <span className="menu-name">{m.name}</span>
                   {(m.description || m.note) && <span className="menu-note">{[m.description, m.note].filter(Boolean).join('　')}</span>}
-                  <span className="menu-tags">{m.food.map((f) => cats.find((c) => c.id === f)?.icon).filter(Boolean).join(' ')}</span>
                 </div>
+                <span className="menu-leader" aria-hidden="true" />
                 <span className={`menu-price${m.price_yen == null ? ' is-unknown' : ''}`}>{priceText(m, app)}</span>
               </li>
             ))}
@@ -92,16 +112,11 @@ function MenuSection({ p }: { p: Place }) {
         </div>
       ))}
       {app.locale !== 'ja' && <p className="hint">{app.T.menuJaOnly}</p>}
+      {official && <p className="hint">{app.T.menuOfficial}{checked ? `（${app.T.verified} ${checked}）` : ''}</p>}
       <p className="hint">{official ? '' : app.T.menuSourceNote}{app.T.menuNote}</p>
       {src && <p className="source-note">{app.T.source}：<a href={src} target="_blank" rel="noopener">{src.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></p>}
-      {p.menu.some((m) => m.photo) && <p className="photo-credit">{p.media[0]?.credit ?? '写真：鹿追町観光協会'}</p>}
-      {zoom && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={zoom.name} onClick={() => setZoom(null)}>
-          <img src={zoom.photo_large ?? zoom.photo ?? ''} alt={zoom.name} />
-          <p className="lightbox-caption">{zoom.name}　{priceText(zoom, app)}</p>
-          <button type="button" className="btn btn-primary" onClick={() => setZoom(null)}><Icon name="close" /> {app.T.close}</button>
-        </div>
-      )}
+      {featured.length > 0 && <p className="photo-credit">{p.media[0]?.credit ?? '写真：鹿追町観光協会'}</p>}
+      {zoom && <Lightbox src={zoom.photo_large ?? zoom.photo ?? ''} caption={`${zoom.name}　${priceText(zoom, app)}`} onClose={() => setZoom(null)} />}
     </section>
   );
 }
@@ -135,6 +150,8 @@ export function PlaceDetail({ id }: { id: string }) {
   const knownAttrs = Object.entries(p.attributes).filter(([, v]) => v !== null);
   const translated = app.locale !== 'ja' && app.locale !== 'en' && !!p.i18n?.[app.locale]?.summary;
   const gifts = app.bundle.gifts.filter((g) => g.provider_place_id === p.id);
+  const todayText = h.todayRanges.length ? formatRanges(h.todayRanges) : '';
+  const dayText = (r: ReturnType<typeof rangesForDate> | null) => !r ? '—' : r.closedAs ? (r.closedAs === 'regular_holiday' ? T.regularHoliday : r.closedAs === 'no_hours_today' ? T.noBusiness : (app.locale === 'ja' ? r.reason : undefined) ?? T.closedDay) : formatRanges(r.ranges);
   return (
     <div className="panel-scroll detail" data-testid="place-detail">
       <PanelHeader title={app.name(p)} kicker={`${kindLabel(meta.kind, app.locale)}・${areaLabel(p.area, app.locale)}`} />
@@ -142,46 +159,23 @@ export function PlaceDetail({ id }: { id: string }) {
       {p.notice && <div className="notice notice-warning" role="note"><Icon name="alert" /> {p.notice}</div>}
       <div className="detail-status">
         <StatusBadge h={h} />
+        {todayText && <span className="card-hours">{T.todayShort} {todayText}</span>}
         <span className="dist">{T.straight} {formatDistance(haversineM(app.origin, p))}</span>
       </div>
       <p className="lead">{app.summary(p)}</p>
       {translated && <p className="hint">{T.translatedNote}</p>}
 
-      <div className="detail-actions">
-        {!p.walk_only && (
-          <button type="button" className="btn btn-route" data-testid="go-here" onClick={() => app.go(`/route/${p.id}`)}>
-            <Icon name="route" /> {T.goHere}
-          </button>
-        )}
-        {app.mapOk && <button type="button" className="btn btn-ghost" onClick={() => app.map.current?.flyToPlace(p)}><Icon name="pin" /> {T.showOnMap}</button>}
-        {app.mapOk && <button type="button" className="btn btn-ghost" data-testid="close-up" onClick={() => app.map.current?.closeUp(p)}><Icon name="plus" /> {T.zoomClose}</button>}
-      </div>
+      {app.mapOk && (
+        <div className="quick-actions">
+          <button type="button" className="btn btn-ghost" onClick={() => app.map.current?.flyToPlace(p)}><Icon name="pin" /> {T.showOnMap}</button>
+          <button type="button" className="btn btn-ghost" data-testid="close-up" onClick={() => app.map.current?.closeUp(p)}><Icon name="plus" /> {T.zoomClose}</button>
+        </div>
+      )}
       {p.walk_only && <p className="hint">{T.walkOnly}</p>}
 
       {p.menu.length > 0 && <MenuSection p={p} />}
 
-      <section className="section">
-        <h3 className="section-title">{T.hours}</h3>
-        {p.hours ? (
-          <>
-            <table className="week">
-              <tbody>
-                {week.map(({ d, wd, r }, i) => (
-                  <tr key={d} className={i === 0 ? 'is-today' : ''}>
-                    <th>{d.slice(5).replace('-', '/')}（{wd}）</th>
-                    <td>{!r ? '—' : r.closedAs ? (r.closedAs === 'regular_holiday' ? T.regularHoliday : r.closedAs === 'no_hours_today' ? T.noBusiness : (app.locale === 'ja' ? r.reason : undefined) ?? T.closedDay) : formatRanges(r.ranges)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="hours-text">{p.hours.text}</p>
-            {p.hours.note && <p className="hint">{p.hours.note}</p>}
-            {p.hours.irregular && <p className="hint">{T.irregular}</p>}
-          </>
-        ) : (
-          <p className="hint">{T.noHours}</p>
-        )}
-      </section>
+      <HoursSection p={p} week={week} dayText={dayText} />
 
       {p.fees && p.fees.length > 0 && (
         <section className="section">
@@ -191,6 +185,7 @@ export function PlaceDetail({ id }: { id: string }) {
       )}
 
       <section className="section">
+        <h3 className="section-title">{T.basicInfo}</h3>
         <dl className="facts">
           {p.address && <><dt>{T.address}</dt><dd>{p.address}</dd></>}
           {p.phone && <><dt>{T.phone}</dt><dd>{p.phone}</dd></>}
@@ -212,13 +207,71 @@ export function PlaceDetail({ id }: { id: string }) {
       {nearbyFood.length > 0 && (
         <section className="section">
           <h3 className="section-title">{T.foodNearby}</h3>
-          {nearbyFood.map(({ q, d }) => (
-            <button type="button" key={q.id} className="card link-card" onClick={() => app.go(`/place/${q.id}`)}>{app.name(q)} <span className="dist">{T.straight} {formatDistance(d)}</span></button>
-          ))}
+          <div className="mini-cards">
+            {nearbyFood.map(({ q, d }) => {
+              const ph = STATIC_TRIAL ? null : pickPhoto(q);
+              return (
+                <button type="button" key={q.id} className="mini-card" onClick={() => app.go(`/place/${q.id}`)}>
+                  {ph ? <Photo src={ph} alt="" /> : <PlaceThumb p={q} size="sm" />}
+                  <span className="mini-title">{app.name(q)}</span>
+                  <span className="dist">{T.straight} {formatDistance(d)}</span>
+                </button>
+              );
+            })}
+          </div>
         </section>
       )}
       <SourceNote p={p} />
       {p.location_accuracy !== 'field_verified' && <p className="hint">{T.positionNote}</p>}
+      {!p.walk_only && (
+        <div className="cta-bar">
+          <button type="button" className="btn btn-route" data-testid="go-here" onClick={() => app.go(`/route/${p.id}`)}>
+            <Icon name="route" /> {T.goHere}
+          </button>
+        </div>
+      )}
     </div>
+  );
+}
+
+function HoursSection({ p, week, dayText }: { p: Place; week: { d: string; wd: string; r: ReturnType<typeof rangesForDate> | null }[]; dayText(r: ReturnType<typeof rangesForDate> | null): string }) {
+  const app = useApp();
+  const T = app.T;
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [p.id]);
+  return (
+    <section className="section">
+      <h3 className="section-title">{T.hours}</h3>
+      {p.hours ? (
+        <>
+          <div className="hours-today">
+            <Icon name="clock" />
+            <span className="hours-today-label">{T.todayShort}（{week[0].wd}）</span>
+            <strong>{dayText(week[0].r)}</strong>
+          </div>
+          <button type="button" className="btn btn-ghost hours-toggle" aria-expanded={open} onClick={() => setOpen((x) => !x)}>
+            <Icon name="calendar" /> {open ? T.hideWeek : T.showWeek}
+          </button>
+          {open && (
+            <table className="week">
+              <caption className="sr-only">{T.weekHours}</caption>
+              <tbody>
+                {week.map(({ d, wd, r }, i) => (
+                  <tr key={d} className={i === 0 ? 'is-today' : ''}>
+                    <th>{d.slice(5).replace('-', '/')}（{wd}）</th>
+                    <td>{dayText(r)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          <p className="hours-text">{p.hours.text}</p>
+          {p.hours.note && <p className="hint">{p.hours.note}</p>}
+          {p.hours.irregular && <p className="hint">{T.irregular}</p>}
+        </>
+      ) : (
+        <p className="hint">{T.noHours}</p>
+      )}
+    </section>
   );
 }

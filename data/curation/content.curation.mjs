@@ -11,7 +11,7 @@ const ed = (event_id, year, extra) => ({
 
 export const EVENTS = [
   {
-    id: 'kotan', name: 'しかりべつ湖コタン', name_en: 'Shikaribetsu Kotan (ice village)', place_id: 'kotan-venue', season: 'winter', feature: 'kotan',
+    id: 'kotan', venue_photos: true, name: 'しかりべつ湖コタン', name_en: 'Shikaribetsu Kotan (ice village)', place_id: 'kotan-venue', season: 'winter', feature: 'kotan',
     summary: '完全結氷した然別湖の上に、冬の間だけ現れる氷と雪の村。アイスバーや氷上露天風呂などが楽しめる。',
     official_url: 'https://kotan.jp', contact: 'しかりべつ湖コタン実行委員会',
     editions: [
@@ -67,7 +67,7 @@ export const EVENTS = [
     publication_status: 'published',
   },
   {
-    id: 'great-fishing', name: 'グレートフィッシング然別湖', name_en: 'Great Fishing Lake Shikaribetsu', place_id: 'great-fishing-shikaribetsu', season: 'summer',
+    id: 'great-fishing', venue_photos: true, name: 'グレートフィッシング然別湖', name_en: 'Great Fishing Lake Shikaribetsu', place_id: 'great-fishing-shikaribetsu', season: 'summer',
     summary: '1年のうち約50日間・1日50名限定で然別湖を特別解禁するキャッチアンドリリースの釣り。', official_url: 'https://www.shikaribetsu.com',
     editions: [
       ed('great-fishing', 2026, { id: 'great-fishing-2026-spring', start_date: '2026-05-27', end_date: '2026-06-28', typical_period: '春期', source: SRC_FISH }),
@@ -77,7 +77,7 @@ export const EVENTS = [
     publication_status: 'published',
   },
   {
-    id: 'sakura', name: '桜並木の遊歩道（エゾヤマザクラ）', name_en: 'Cherry blossoms on the river promenade', place_id: 'sakura-promenade', season: 'spring',
+    id: 'sakura', venue_photos: true, name: '桜並木の遊歩道（エゾヤマザクラ）', name_en: 'Cherry blossoms on the river promenade', place_id: 'sakura-promenade', season: 'spring',
     summary: '然別川の堤防約18kmに続くエゾヤマザクラの並木。見頃は例年5月中旬（開花状況は年により異なる）。',
     editions: [ed('sakura', 2027, { typical_period: '例年5月中旬が見頃', status_note: '開花状況は年により異なります。', source: { id: 'shikaoi-net:65', url: 'https://www.shikaoi.net/detail/65', publisher: '鹿追町観光協会', retrieved_at: '2026-12-19' } })],
     publication_status: 'published',

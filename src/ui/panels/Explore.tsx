@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../ctx.tsx';
-import { Chip, Icon, PanelHeader, PlaceCard } from '../common.tsx';
+import { Chip, Icon, PanelHeader, PlaceCard, Photo } from '../common.tsx';
 import type { Place, PlaceKind, ReturnGift } from '../../domain/types.ts';
 import { haversineM } from '../../domain/geo.ts';
 import { tagLabel } from '../meta.ts';
@@ -28,7 +28,7 @@ export function PlaceList({ listKey }: { listKey: keyof typeof LISTS }) {
     <div className="panel-scroll">
       <PanelHeader title={app.T[def.title]} onBack={() => app.go('/')} />
       {tags.length > 0 && <div className="chips">{tags.map((t) => <Chip key={t} on={tag === t} onClick={() => setTag(tag === t ? null : t)}>{tagLabel(t, app.locale) ?? t}</Chip>)}</div>}
-      <div className="results-meta"><strong>{list.length}</strong> {app.T.results}<span className="sep">・</span>{app.T.sortDistance}</div>
+      <div className="results-meta"><span><strong>{list.length}</strong> {app.T.results}</span><span className="hint">{app.T.sortDistance}</span></div>
       <div className="list">{list.map((p) => <PlaceCard key={p.id} p={p} />)}</div>
     </div>
   );
@@ -47,7 +47,7 @@ function GiftCard({ g, focus }: { g: ReturnGift; focus: boolean }) {
   return (
     <article ref={ref} className={`card gift-card${focus ? ' is-selected' : ''}`} data-gift={g.id}>
       <div className="gift-photo">
-        {photo ? <img src={photo.thumb ?? photo.url} alt={photo.alt} loading="lazy" draggable={false} /> : <span className="gift-emoji" aria-hidden="true">{cat[1]}</span>}
+        {photo ? <Photo src={photo} alt={photo.alt} /> : <span className="gift-emoji" aria-hidden="true">{cat[1]}</span>}
         <span className="gift-cat">{cat[1]} {T[cat[0]]}</span>
       </div>
       <div className="gift-body">
@@ -57,14 +57,14 @@ function GiftCard({ g, focus }: { g: ReturnGift; focus: boolean }) {
         {g.amount_yen != null
           ? <div className="gift-amount">{T.donation} <strong>{g.amount_yen.toLocaleString()}</strong> {T.yen}</div>
           : <div className="gift-amount is-ask">{T.giftAmountAsk}</div>}
-        <div className="gift-actions">
+      </div>
+      <div className="gift-actions">
           {g.links.map((l, k) => (
             <button type="button" key={l.portal} className={`btn ${k === 0 ? 'btn-primary' : 'btn-ghost'}`} data-testid="gift-qr" onClick={() => { track('gift_link', { gift_id: g.id, portal: l.portal }); app.showQr(l.url, g.name, T.giftQrNote); }}>
               <Icon name="qr" /> {l.portal === 'choice' ? T.giftOpenChoice : l.portal === 'town' ? T.giftOpenTown : l.portal}
             </button>
           ))}
           {provider && <button type="button" className="btn btn-ghost" onClick={() => app.go(`/place/${provider.id}`)}><Icon name="pin" /> {app.name(provider)}</button>}
-        </div>
       </div>
     </article>
   );
@@ -130,9 +130,9 @@ export function UsefulInfo() {
       <section className="section">
         <h3 className="section-title">{app.T.emergency}</h3>
         <ul className="emergency">
-          <li><strong>110</strong> {app.T.police}</li>
-          <li><strong>119</strong> {app.T.fireAmbulance}</li>
-          <li><strong>0156-66-1135</strong> {app.T.infoDesk}</li>
+          <li><strong>110</strong><span>{app.T.police}</span></li>
+          <li><strong>119</strong><span>{app.T.fireAmbulance}</span></li>
+          <li><strong>0156-66-1135</strong><span>{app.T.infoDesk}</span></li>
         </ul>
       </section>
       <section className="section">
@@ -149,8 +149,12 @@ export function Courses() {
   return (
     <div className="panel-scroll">
       <PanelHeader title={app.T.courses} onBack={() => app.go('/')} />
-      <div className="notice notice-info">{app.T.coursesPending}</div>
-      <p className="hint">{app.T.coursesHint}</p>
+      <div className="empty-state">
+        <Icon name="route" />
+        <h3>{app.T.coursesPending}</h3>
+        <p>{app.T.coursesHint}</p>
+        <button type="button" className="btn btn-primary" onClick={() => app.go('/explore')}><Icon name="see" /> {app.T.explore}</button>
+      </div>
     </div>
   );
 }

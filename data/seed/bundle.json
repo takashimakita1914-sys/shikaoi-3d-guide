@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T07:10:52.230Z",
+ "generated_at": "2026-12-19T08:30:26.366Z",
  "data_version": 1,
  "places": [
   {
@@ -163,7 +163,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/daisougen-no-chiisana-ie/5-s.jpg",
-     "photo_large": "photos/daisougen-no-chiisana-ie/5.jpg"
+     "photo_large": "photos/daisougen-no-chiisana-ie/5.jpg",
+     "photo_w": 640,
+     "photo_h": 426
     }
    ],
    "tags": [
@@ -333,7 +335,9 @@
      "price_checked_at": "2026-12-19",
      "source_url": "https://sikaoi-roku.com/menu",
      "photo": "photos/shikaoi-roku/4-s.jpg",
-     "photo_large": "photos/shikaoi-roku/4.jpg"
+     "photo_large": "photos/shikaoi-roku/4.jpg",
+     "photo_w": 640,
+     "photo_h": 427
     },
     {
      "id": "shikaoi-roku--roll-cake",
@@ -702,9 +706,7 @@
      "meal": [
       "dinner"
      ],
-     "price_checked_at": null,
-     "photo": "photos/torisei-shikaoi/1-s.jpg",
-     "photo_large": "photos/torisei-shikaoi/1.jpg"
+     "price_checked_at": null
     },
     {
      "id": "torisei-shikaoi--karaage",
@@ -863,7 +865,9 @@
      "price_yen": null,
      "price_checked_at": null,
      "photo": "photos/bikkuri-sushi/4-s.jpg",
-     "photo_large": "photos/bikkuri-sushi/4.jpg"
+     "photo_large": "photos/bikkuri-sushi/4.jpg",
+     "photo_w": 640,
+     "photo_h": 427
     }
    ],
    "tags": [],
@@ -1037,7 +1041,9 @@
      "price_yen": null,
      "price_checked_at": null,
      "photo": "photos/osakaya/4-s.jpg",
-     "photo_large": "photos/osakaya/4.jpg"
+     "photo_large": "photos/osakaya/4.jpg",
+     "photo_w": 750,
+     "photo_h": 500
     }
    ],
    "tags": [
@@ -1323,7 +1329,9 @@
      "price_yen": null,
      "price_checked_at": null,
      "photo": "photos/shokujidokoro-spot/6-s.jpg",
-     "photo_large": "photos/shokujidokoro-spot/6.jpg"
+     "photo_large": "photos/shokujidokoro-spot/6.jpg",
+     "photo_w": 640,
+     "photo_h": 427
     },
     {
      "id": "shokujidokoro-spot--misoyaki",
@@ -1332,9 +1340,7 @@
       "teishoku"
      ],
      "price_yen": null,
-     "price_checked_at": null,
-     "photo": "photos/shokujidokoro-spot/1-s.jpg",
-     "photo_large": "photos/shokujidokoro-spot/1.jpg"
+     "price_checked_at": null
     },
     {
      "id": "shokujidokoro-spot--butadon",
@@ -1529,7 +1535,9 @@
      "price_checked_at": "2026-12-19",
      "source_url": "https://www.yamabe-en.com/",
      "photo": "photos/yamabe-en/6-s.jpg",
-     "photo_large": "photos/yamabe-en/6.jpg"
+     "photo_large": "photos/yamabe-en/6.jpg",
+     "photo_w": 643,
+     "photo_h": 429
     },
     {
      "meal": [
@@ -1589,9 +1597,7 @@
       "teishoku"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/",
-     "photo": "photos/yamabe-en/1-s.jpg",
-     "photo_large": "photos/yamabe-en/1.jpg"
+     "source_url": "https://www.yamabe-en.com/"
     },
     {
      "meal": [
@@ -1672,9 +1678,7 @@
       "fish"
      ],
      "price_checked_at": "2026-12-19",
-     "source_url": "https://www.yamabe-en.com/",
-     "photo": "photos/yamabe-en/2-s.jpg",
-     "photo_large": "photos/yamabe-en/2.jpg"
+     "source_url": "https://www.yamabe-en.com/"
     },
     {
      "id": "yamabe-en--salmon-shioyaki",
@@ -1942,9 +1946,7 @@
      "meal": [
       "lunch"
      ],
-     "price_checked_at": null,
-     "photo": "photos/country-home-fukei/1-s.jpg",
-     "photo_large": "photos/country-home-fukei/1.jpg"
+     "price_checked_at": null
     },
     {
      "id": "country-home-fukei--ham",
@@ -2126,7 +2128,9 @@
      "price_yen": null,
      "price_checked_at": null,
      "photo": "photos/mori-no-kitchen-kawai/4-s.jpg",
-     "photo_large": "photos/mori-no-kitchen-kawai/4.jpg"
+     "photo_large": "photos/mori-no-kitchen-kawai/4.jpg",
+     "photo_w": 640,
+     "photo_h": 427
     },
     {
      "id": "mori-no-kitchen-kawai--hamburg",
@@ -2265,9 +2269,7 @@
       "western"
      ],
      "price_yen": null,
-     "price_checked_at": null,
-     "photo": "photos/roadhouse-nest/2-s.jpg",
-     "photo_large": "photos/roadhouse-nest/2.jpg"
+     "price_checked_at": null
     }
    ],
    "tags": [
@@ -2572,7 +2574,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/michinoeki-urimaku/5-s.jpg",
-     "photo_large": "photos/michinoeki-urimaku/5.jpg"
+     "photo_large": "photos/michinoeki-urimaku/5.jpg",
+     "photo_w": 640,
+     "photo_h": 427
     },
     {
      "id": "michinoeki-urimaku--nikujaga-manju",
@@ -2866,7 +2870,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/tokachi-shikaoi-soba/4-s.jpg",
-     "photo_large": "photos/tokachi-shikaoi-soba/4.jpg"
+     "photo_large": "photos/tokachi-shikaoi-soba/4.jpg",
+     "photo_w": 640,
+     "photo_h": 427
     },
     {
      "id": "tokachi-shikaoi-soba--nihachi",
@@ -2880,7 +2886,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/tokachi-shikaoi-soba/5-s.jpg",
-     "photo_large": "photos/tokachi-shikaoi-soba/5.jpg"
+     "photo_large": "photos/tokachi-shikaoi-soba/5.jpg",
+     "photo_w": 750,
+     "photo_h": 500
     }
    ],
    "tags": [
@@ -4687,7 +4695,9 @@
      "price_yen": null,
      "price_checked_at": null,
      "photo": "photos/shinki-itten/4-s.jpg",
-     "photo_large": "photos/shinki-itten/4.jpg"
+     "photo_large": "photos/shinki-itten/4.jpg",
+     "photo_w": 643,
+     "photo_h": 492
     },
     {
      "id": "shinki-itten--tempura",
@@ -4698,7 +4708,9 @@
      "price_yen": null,
      "price_checked_at": null,
      "photo": "photos/shinki-itten/5-s.jpg",
-     "photo_large": "photos/shinki-itten/5.jpg"
+     "photo_large": "photos/shinki-itten/5.jpg",
+     "photo_w": 643,
+     "photo_h": 492
     },
     {
      "id": "shinki-itten--butadon",
@@ -4886,7 +4898,9 @@
      "price_yen": null,
      "price_checked_at": null,
      "photo": "photos/hananeko-bakery/6-s.jpg",
-     "photo_large": "photos/hananeko-bakery/6.jpg"
+     "photo_large": "photos/hananeko-bakery/6.jpg",
+     "photo_w": 640,
+     "photo_h": 427
     }
    ],
    "tags": [
@@ -5282,9 +5296,7 @@
      "meal": [
       "cafe"
      ],
-     "price_checked_at": null,
-     "photo": "photos/cafe-mahalo/2-s.jpg",
-     "photo_large": "photos/cafe-mahalo/2.jpg"
+     "price_checked_at": null
     },
     {
      "id": "cafe-mahalo--bento",
@@ -5913,7 +5925,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/cafe-enju/3-s.jpg",
-     "photo_large": "photos/cafe-enju/3.jpg"
+     "photo_large": "photos/cafe-enju/3.jpg",
+     "photo_w": 640,
+     "photo_h": 427
     },
     {
      "id": "cafe-enju--cake-set",
@@ -6584,7 +6598,9 @@
      "price_yen": null,
      "price_checked_at": null,
      "photo": "photos/kamokudo/3-s.jpg",
-     "photo_large": "photos/kamokudo/3.jpg"
+     "photo_large": "photos/kamokudo/3.jpg",
+     "photo_w": 640,
+     "photo_h": 427
     }
    ],
    "tags": [
@@ -7105,9 +7121,7 @@
      "meal": [
       "cafe"
      ],
-     "price_checked_at": null,
-     "photo": "photos/cafe-mubanchi/3-s.jpg",
-     "photo_large": "photos/cafe-mubanchi/3.jpg"
+     "price_checked_at": null
     },
     {
      "id": "cafe-mubanchi--yaki-curry",
@@ -7816,9 +7830,7 @@
      "meal": [
       "lunch"
      ],
-     "price_checked_at": null,
-     "photo": "photos/nizen/2-s.jpg",
-     "photo_large": "photos/nizen/2.jpg"
+     "price_checked_at": null
     }
    ],
    "tags": [],
@@ -7990,7 +8002,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/yakiniku-maruyoshi/5-s.jpg",
-     "photo_large": "photos/yakiniku-maruyoshi/5.jpg"
+     "photo_large": "photos/yakiniku-maruyoshi/5.jpg",
+     "photo_w": 640,
+     "photo_h": 427
     },
     {
      "id": "yakiniku-maruyoshi--sagari",
@@ -8016,7 +8030,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/yakiniku-maruyoshi/4-s.jpg",
-     "photo_large": "photos/yakiniku-maruyoshi/4.jpg"
+     "photo_large": "photos/yakiniku-maruyoshi/4.jpg",
+     "photo_w": 640,
+     "photo_h": 427
     },
     {
      "id": "yakiniku-maruyoshi--mino",
@@ -8452,7 +8468,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/izakaya-shinmachi/4-s.jpg",
-     "photo_large": "photos/izakaya-shinmachi/4.jpg"
+     "photo_large": "photos/izakaya-shinmachi/4.jpg",
+     "photo_w": 640,
+     "photo_h": 425
     },
     {
      "id": "izakaya-shinmachi--okonomiyaki",
@@ -8466,7 +8484,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/izakaya-shinmachi/3-s.jpg",
-     "photo_large": "photos/izakaya-shinmachi/3.jpg"
+     "photo_large": "photos/izakaya-shinmachi/3.jpg",
+     "photo_w": 640,
+     "photo_h": 425
     },
     {
      "id": "izakaya-shinmachi--butakushi",
@@ -8481,7 +8501,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/izakaya-shinmachi/2-s.jpg",
-     "photo_large": "photos/izakaya-shinmachi/2.jpg"
+     "photo_large": "photos/izakaya-shinmachi/2.jpg",
+     "photo_w": 640,
+     "photo_h": 425
     },
     {
      "id": "izakaya-shinmachi--gyoza",
@@ -8744,7 +8766,9 @@
      "price_yen": null,
      "price_checked_at": null,
      "photo": "photos/soba-kato/4-s.jpg",
-     "photo_large": "photos/soba-kato/4.jpg"
+     "photo_large": "photos/soba-kato/4.jpg",
+     "photo_w": 1280,
+     "photo_h": 852
     }
    ],
    "tags": [
@@ -8920,7 +8944,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/bouzuyama/6-s.jpg",
-     "photo_large": "photos/bouzuyama/6.jpg"
+     "photo_large": "photos/bouzuyama/6.jpg",
+     "photo_w": 488,
+     "photo_h": 328
     },
     {
      "id": "bouzuyama--butadon",
@@ -8932,9 +8958,7 @@
      "meal": [
       "lunch"
      ],
-     "price_checked_at": null,
-     "photo": "photos/bouzuyama/2-s.jpg",
-     "photo_large": "photos/bouzuyama/2.jpg"
+     "price_checked_at": null
     }
    ],
    "tags": [],
@@ -9103,7 +9127,9 @@
      ],
      "price_checked_at": null,
      "photo": "photos/hareruya/6-s.jpg",
-     "photo_large": "photos/hareruya/6.jpg"
+     "photo_large": "photos/hareruya/6.jpg",
+     "photo_w": 488,
+     "photo_h": 328
     },
     {
      "id": "hareruya--pudding",
@@ -9295,9 +9321,7 @@
      "meal": [
       "dinner"
      ],
-     "price_checked_at": null,
-     "photo": "photos/kuma-sakaba/2-s.jpg",
-     "photo_large": "photos/kuma-sakaba/2.jpg"
+     "price_checked_at": null
     },
     {
      "id": "kuma-sakaba--gyopao",
@@ -10088,6 +10112,7 @@
  "events": [
   {
    "id": "kotan",
+   "venue_photos": true,
    "name": "しかりべつ湖コタン",
    "name_en": "Shikaribetsu Kotan (ice village)",
    "place_id": "kotan-venue",
@@ -10376,6 +10401,7 @@
   },
   {
    "id": "great-fishing",
+   "venue_photos": true,
    "name": "グレートフィッシング然別湖",
    "name_en": "Great Fishing Lake Shikaribetsu",
    "place_id": "great-fishing-shikaribetsu",
@@ -10462,6 +10488,7 @@
   },
   {
    "id": "sakura",
+   "venue_photos": true,
    "name": "桜並木の遊歩道（エゾヤマザクラ）",
    "name_en": "Cherry blossoms on the river promenade",
    "place_id": "sakura-promenade",

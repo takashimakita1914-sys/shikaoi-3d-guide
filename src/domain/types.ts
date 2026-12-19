@@ -64,6 +64,8 @@ export interface MenuItem {
   description?: string;      // 短い説明（出典の記載に基づく）
   photo?: string | null;     // 料理写真（public 配下の相対パス。許諾済みのもの）
   photo_large?: string | null;
+  photo_w?: number | null;
+  photo_h?: number | null;
   name_en?: string;
   source_url?: string | null; // 価格・品名の出典
   tax?: 'included' | 'excluded' | null;
@@ -148,6 +150,8 @@ export interface EventInfo {
   season: 'spring' | 'summer' | 'autumn' | 'winter';
   summary: string;
   feature?: 'fukuhara' | 'kotan' | null;
+  /** 会場ページの写真がこの行事そのものを写している場合のみ true（例：コタン会場、桜並木） */
+  venue_photos?: boolean;
   official_url?: string | null;
   contact?: string | null;
   editions: EventEdition[];

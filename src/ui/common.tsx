@@ -1,10 +1,13 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { Place } from '../domain/types.ts';
 import { evaluateHours, formatRanges, type HoursResult } from '../domain/hours.ts';
 import { formatDistance, haversineM } from '../domain/geo.ts';
 import { ICONS, kindMeta, kindLabel, areaLabel, statusLabel } from './meta.ts';
 import { useApp } from './ctx.tsx';
 import { STATIC_TRIAL } from '../app/data.ts';
+import { DEFAULT_FOOD_CATEGORIES } from '../domain/search.ts';
+import { isBanner, photoFit } from './photo.ts';
+export { isBanner, photoFit };
 
 export const Icon = ({ name, size }: { name: keyof typeof ICONS; size?: number }) => (
   <span className="icon" aria-hidden="true" style={size ? { width: size, height: size } : undefined} dangerouslySetInnerHTML={{ __html: ICONS[name] }} />
@@ -22,11 +25,47 @@ export function StatusBadge({ h, compact }: { h: HoursResult; compact?: boolean 
   );
 }
 
-/** 一覧用の写真：横長バナー（比 2.2 以上）より普通の比率の写真を優先 */
-export function pickPhoto(p: Place) {
+export interface PhotoSrc { url: string; thumb?: string | null; w?: number | null; h?: number | null; alt?: string }
+
+/** 写真：比率 ratio の枠に、上下を切らずに表示する。ratio='auto' は写真自身の比率（1〜1.6 に制限） */
+export function Photo({ src, ratio = 1.5, large, className, alt, children, onClick, label }: {
+  src: PhotoSrc; ratio?: number | 'auto'; large?: boolean; className?: string; alt?: string; children?: ReactNode; onClick?: () => void; label?: string;
+}) {
+  const known = src.w && src.h ? src.w / src.h : null;
+  const [nat, setNat] = useState<number | null>(known);
+  useEffect(() => setNat(known), [src.url]);
+  const frame = ratio === 'auto' ? Math.min(1.6, Math.max(1, nat ?? 1.5)) : ratio;
+  const fit = photoFit(nat, frame);
+  const url = large ? src.url : src.thumb ?? src.url;
+  const inner = (
+    <>
+      {fit === 'contain' && <img className="photo-bg" src={url} alt="" aria-hidden="true" draggable={false} />}
+      <img className="photo-img" src={url} alt={alt ?? src.alt ?? ''} loading="lazy" draggable={false}
+        onLoad={(e) => { if (!known && e.currentTarget.naturalWidth) setNat(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight); }} />
+      {children}
+    </>
+  );
+  const cls = `photo photo-${fit}${className ? ` ${className}` : ''}`;
+  const style = { aspectRatio: String(frame) };
+  return onClick
+    ? <button type="button" className={cls} style={style} onClick={onClick} aria-label={label}>{inner}</button>
+    : <div className={cls} style={style}>{inner}</div>;
+}
+
+/** 施設の代表写真：枠（既定 3:2）にそのまま収まる写真を優先し、横長バナーは後回し */
+export function pickPhoto(p: Place, ratio = 1.5) {
   const ph = (p.media ?? []).filter((m) => m.rights === 'approved' || m.rights === 'licensed_open');
   if (!ph.length) return null;
-  return ph.find((m) => m.w && m.h && m.w / m.h < 2.2) ?? ph[0];
+  return ph.find((m) => photoFit(m.w && m.h ? m.w / m.h : null, ratio) === 'cover') ?? ph.find((m) => !isBanner(m)) ?? ph[0];
+}
+
+/** 施設の写真を、枠に収まりのよい順に並べる。普通の比率の写真が2枚以上あればバナーは使わない */
+export function orderedPhotos(p: Place, ratio = 1.5) {
+  const ph = (p.media ?? []).filter((m) => m.rights === 'approved' || m.rights === 'licensed_open');
+  const good = (m: (typeof ph)[number]) => photoFit(m.w && m.h ? m.w / m.h : null, ratio) === 'cover';
+  const normal = ph.filter((m) => !isBanner(m));
+  const list = normal.length >= 2 ? normal : ph;
+  return [...list.filter(good), ...list.filter((m) => !good(m))];
 }
 
 export function PlaceThumb({ p, size = 'md' }: { p: Place; size?: 'sm' | 'md' | 'lg' }) {
@@ -35,10 +74,9 @@ export function PlaceThumb({ p, size = 'md' }: { p: Place; size?: 'sm' | 'md' | 
   const app = useApp();
   if (photo && !STATIC_TRIAL) {
     return (
-      <div className={`thumb thumb-${size} thumb-photo`} style={{ ['--pin' as string]: meta.color }}>
-        <img src={size === 'lg' ? photo.url : photo.thumb ?? photo.url} alt={photo.alt || p.name} loading="lazy" draggable={false} />
-        <span className="thumb-pin" dangerouslySetInnerHTML={{ __html: meta.icon }} />
-      </div>
+      <Photo src={photo} large={size === 'lg'} alt={photo.alt || p.name} className={`thumb thumb-${size} thumb-photo`}>
+        <span className="thumb-pin" style={{ ['--pin' as string]: meta.color }} dangerouslySetInnerHTML={{ __html: meta.icon }} />
+      </Photo>
     );
   }
   // 写真がない施設は、国土地理院の航空写真（出典明示で利用可）から施設周辺を表示する
@@ -69,25 +107,47 @@ export function PlaceThumb({ p, size = 'md' }: { p: Place; size?: 'sm' | 'md' | 
   );
 }
 
-export function PlaceCard({ p, extra, onClick, menu }: { p: Place; extra?: ReactNode; onClick?: () => void; menu?: { name: string; price_yen: number | null }[] }) {
+/** 一覧の紹介文：要約の最初の1文（長い場合は CSS で2行に省略） */
+function catchCopy(text: string): string {
+  const m = text.match(/^.+?[。．.!！?？](?=\s|$|[^」』）)])/u);
+  return (m ? m[0] : text).trim();
+}
+
+export function PlaceCard({ p, extra, onClick, menu }: { p: Place; extra?: ReactNode; onClick?: () => void; menu?: { name: string; price_yen: number | null; food?: string[] }[] }) {
   const app = useApp();
   const h = evaluateHours(p.hours, app.now);
   const d = haversineM(app.origin, p);
   const meta = kindMeta(p);
   const area = areaLabel(p.area, app.locale);
+  const cats = app.bundle.food_categories?.length ? app.bundle.food_categories : DEFAULT_FOOD_CATEGORIES;
+  // 料理で検索したときは一致したメニューを、それ以外は写真付き・先頭のメニューを「名物」として見せる
+  const dishes = (menu && menu.length ? menu : [...p.menu].sort((a, b) => Number(!!b.photo) - Number(!!a.photo))).slice(0, 2);
+  // 一覧ではラストオーダーを省いて短く（詳細画面に表示）
+  const today = h.todayRanges.length ? h.todayRanges.map((r) => `${r.open}–${r.close}`).join(' / ') : '';
+  const summary = app.summary(p);
   return (
     <button type="button" className={`card place-card${app.selectedId === p.id ? ' is-selected' : ''}`} onClick={onClick ?? (() => app.go(`/place/${p.id}`))} data-place={p.id}>
       <PlaceThumb p={p} size="sm" />
       <div className="card-body">
         <div className="card-kicker" style={{ color: meta.color }}>{kindLabel(meta.kind, app.locale)}<span className="sep">・</span>{area}</div>
         <div className="card-title">{app.name(p)}</div>
-        {menu && menu.length > 0 && <div className="card-menu">{menu.slice(0, 2).map((m) => m.name).join('／')}{menu.length > 2 ? ` ${app.T.more} ${menu.length - 2} ${app.T.items}` : ''}</div>}
-        <div className="card-meta">
-          <StatusBadge h={h} compact />
-          <span className="dist" title={app.T.straight}>{app.T.straight} {formatDistance(d)}</span>
-        </div>
-        {extra}
+        {summary && <p className="card-catch">{catchCopy(summary)}</p>}
       </div>
+      <div className="card-foot">
+        <StatusBadge h={h} compact />
+        {today && <span className="card-hours">{app.T.todayShort} {today}</span>}
+        <span className="dist" title={app.T.straight}>{app.T.straight} {formatDistance(d)}</span>
+      </div>
+      {dishes.length > 0 && (
+        <div className="card-dishes" lang="ja">
+          {dishes.map((m) => {
+            const icon = (m.food ?? []).map((f) => cats.find((c) => c.id === f)?.icon).find(Boolean);
+            return <span key={m.name} className="dish">{icon && <span aria-hidden="true">{icon}</span>}{m.name}{m.price_yen != null && <b>¥{m.price_yen.toLocaleString()}</b>}</span>;
+          })}
+          {(menu?.length ?? p.menu.length) > 2 && <span className="dish-more">+{(menu?.length ?? p.menu.length) - 2}</span>}
+        </div>
+      )}
+      {extra}
     </button>
   );
 }

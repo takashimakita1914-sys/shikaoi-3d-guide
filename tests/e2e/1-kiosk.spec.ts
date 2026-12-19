@@ -87,7 +87,7 @@ test('繁体字・簡体字・韓国語に切り替えられ、施設名・メ�
     await page.locator(`[data-lang="${lang}"]`).click();
     await expect(page.locator('html')).toHaveAttribute('lang', htmlLang);
     await expect(page.getByTestId('menu').locator('.section-title')).toContainText(menu);
-    await expect(page.locator('.bottombar')).not.toContainText('グルメ');
+    await expect(page.locator('nav.nav')).not.toContainText('グルメ');
     void findByDish;
   }
   await shot(page, '08b-korean-detail');

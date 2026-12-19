@@ -21,7 +21,9 @@ const withPhoto = (pid, items) => items.map((it) => {
   const n = MENU_PHOTOS[pid]?.[it.id.slice(pid.length + 2)];
   const ph = n ? PHOTOS.places[pid]?.[n - 1] : null;
   if (n && !ph) errors.push(`メニュー写真が見つからない ${it.id} #${n}`);
-  return ph ? { ...it, photo: ph.thumb, photo_large: ph.file } : it;
+  // 横長のバナー画像（比 2.2 以上）は元画像の上下が切り取られているため、料理写真には使わない
+  if (ph && ph.w && ph.h && ph.w / ph.h >= 2.2) return it;
+  return ph ? { ...it, photo: ph.thumb, photo_large: ph.file, photo_w: ph.w, photo_h: ph.h } : it;
 });
 const menuOf = (id, base) => withPhoto(id, menuRaw(id, base));
 const menuRaw = (id, base) => {

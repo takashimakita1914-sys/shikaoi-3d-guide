@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Place, PublicBundle } from '../domain/types.ts';
 import { DICTS, LOCALES, isLocale, pick, intlTag, type Locale, type DictKey } from '../app/i18n.ts';
 import { track, STATIC_TRIAL } from '../app/data.ts';
@@ -57,6 +57,10 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
   const [warn, setWarn] = useState<number | null>(null);
   const [gps, setGps] = useState<{ lng: number; lat: number } | null>(null);
   const [layersOpen, setLayersOpen] = useState(false);
+  // 横向きタブレット：左の縦型ナビ／縦向き・スマートフォン：上ヘッダー＋下ナビ
+  const compactQuery = '(orientation: portrait), (max-width: 760px)';
+  const [compact, setCompact] = useState(() => matchMedia(compactQuery).matches);
+  useEffect(() => { const mq = matchMedia(compactQuery); const f = () => setCompact(mq.matches); mq.addEventListener('change', f); return () => mq.removeEventListener('change', f); }, []);
   const mapRef = useRef<MapHandle | null>(null);
   const stack = useRef<string[]>([]);
   const T = DICTS[locale];
@@ -163,33 +167,63 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
   const listFallback = !mapOk;
   const activeBottom = BOTTOM.find((b) => route.path.startsWith(b.path) || (b.key === 'gourmet' && (route.path.startsWith('/results'))))?.key;
 
+  const brand = (
+    <button type="button" className="brand" onClick={() => { resetSession(); mapRef.current?.flyToArea('all'); }} aria-label={`SHIKAOI 3D GUIDE — ${T.home}`}>
+      <span className="brand-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 25L12 11l5 7 4-5 8 12z" fill="#8DB37F" /><circle cx="23" cy="8" r="3" fill="#F6D58E" /><path d="M3 25h26" stroke="#F7F4EC" strokeWidth="2" /></svg></span>
+      <span className="brand-text"><span className="brand-name">SHIKAOI</span><span className="brand-copy">3D GUIDE</span></span>
+    </button>
+  );
+  const alertOn = bundle.alerts.some((a) => a.publication_status === 'published' && a.level !== 'info' && (!a.end_at || Date.parse(a.end_at) > now.getTime()));
+  const pills = (
+    <>
+      {STATIC_TRIAL && <span className="pill pill-warn">{T.trialPill}</span>}
+      {!online && <span className="pill pill-warn">{T.offline}・{T.lastSync} {new Date(syncedAt).toLocaleString(intlTag(locale), { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>}
+      {alertOn && <button type="button" className="pill pill-alert" onClick={() => go('/')}><Icon name="alert" /> {T.notices}</button>}
+    </>
+  );
+  const curLang = LOCALES.find((l) => l.id === locale)?.label;
+  const langButton = (
+    <div className="lang-wrap">
+      <button type="button" className="lang-btn" onClick={() => setLangOpen((v) => !v)} aria-expanded={langOpen} aria-haspopup="menu" aria-label={`${T.lang}：${curLang}`} data-testid="lang-toggle">
+        <Icon name="globe" /><span className="lang-cur">{curLang}</span>
+      </button>
+      {langOpen && (
+        <div className="lang-menu" role="menu" aria-label={T.lang} data-testid="lang-menu">
+          <p className="lang-head">Language・言語</p>
+          {LOCALES.map((l) => (
+            <button type="button" role="menuitemradio" aria-checked={locale === l.id} key={l.id} lang={l.html} className={locale === l.id ? 'is-on' : ''} data-lang={l.id}
+              onClick={() => { setLocale(l.id); setLangOpen(false); track('language', { locale: l.id }); }}>{l.label}{locale === l.id && <Icon name="check" />}</button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <Ctx.Provider value={ctx}>
-      <div className={`app mode-${appMode}${listFallback ? ' no-map' : ''}${idle ? ' is-idle' : ''}`}>
-        <header className="topbar">
-          <button type="button" className="brand" onClick={() => { resetSession(); mapRef.current?.flyToArea('all'); }} aria-label={T.home}>
-            <span className="brand-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 25L12 11l5 7 4-5 8 12z" fill="#72956B" /><circle cx="23" cy="8" r="3" fill="#F6D58E" /><path d="M3 25h26" stroke="#F7F8F6" strokeWidth="2" /></svg></span>
-            <span className="brand-text"><span className="brand-name">SHIKAOI 3D GUIDE</span><span className="brand-copy">{T.tagline}</span></span>
-          </button>
-          <div className="topbar-right">
-            {STATIC_TRIAL && <span className="pill pill-warn">{T.trialPill}</span>}
-            {!online && <span className="pill pill-warn">{T.offline}・{T.lastSync} {new Date(syncedAt).toLocaleString(intlTag(locale), { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>}
-            {bundle.alerts.some((a) => a.publication_status === 'published' && a.level !== 'info' && (!a.end_at || Date.parse(a.end_at) > now.getTime())) && <span className="pill pill-alert"><Icon name="alert" /> {T.notices}</span>}
-            <button type="button" className="btn-top" onClick={() => go('/', {})}><Icon name="home" /><span>{T.home}</span></button>
-            <div className="lang-wrap">
-              <button type="button" className="btn-top" onClick={() => setLangOpen((v) => !v)} aria-expanded={langOpen} aria-haspopup="menu" data-testid="lang-toggle"><Icon name="globe" /><span>{LOCALES.find((l) => l.id === locale)?.label}</span></button>
-              {langOpen && (
-                <div className="lang-menu" role="menu" aria-label={T.lang} data-testid="lang-menu">
-                  {LOCALES.map((l) => (
-                    <button type="button" role="menuitemradio" aria-checked={locale === l.id} key={l.id} lang={l.html} className={locale === l.id ? 'is-on' : ''} data-lang={l.id}
-                      onClick={() => { setLocale(l.id); setLangOpen(false); track('language', { locale: l.id }); }}>{l.label}</button>
-                  ))}
-                </div>
-              )}
+      <div className={`app mode-${appMode}${compact ? ' is-compact' : ' is-wide'}${listFallback ? ' no-map' : ''}${idle ? ' is-idle' : ''}`}>
+        {compact && (
+          <header className="topbar">
+            {brand}
+            <div className="topbar-right">{pills}{langButton}</div>
+          </header>
+        )}
+        {(appMode !== 'mobile' || route.path !== '/go') && (
+          <nav className={`nav ${compact ? 'is-bar' : 'is-rail'}`} aria-label={T.categories}>
+            {!compact && brand}
+            <div className="nav-items">
+              <button type="button" className={`nav-btn${route.path === '/' ? ' is-on' : ''}`} data-cat="home" aria-label={T.home} onClick={() => { stack.current = []; go('/'); }}>
+                <span className="nav-ico"><Icon name="home" /></span><span className="nav-label">{T.home}</span>
+              </button>
+              {BOTTOM.map((b) => (
+                <button type="button" key={b.key} className={`nav-btn${activeBottom === b.key ? ' is-on' : ''}`} data-cat={b.key} onClick={() => { stack.current = []; go(b.path); }}>
+                  <span className="nav-ico"><Icon name={b.icon as 'eat'} /></span><span className="nav-label">{T[b.label]}</span>
+                </button>
+              ))}
             </div>
-          </div>
-        </header>
-
+            {!compact && <div className="nav-foot">{langButton}</div>}
+          </nav>
+        )}
         <main className="stage">
           <div className="map-wrap">
             {mapOk ? (
@@ -225,23 +259,15 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
                     <p className="hint">{T.seasonFx}</p>
                   </div>
                 )}
+                {!compact && <div className="map-status">{pills}</div>}
                 {tileWarn && <div className="map-warn" role="status">{T.tileWarn}</div>}
                 <div className="map-legend">{T.buildingHeight}</div>
               </>
             )}
           </div>
-          <aside className="panel" aria-live="polite">{panel}</aside>
+          <aside className="panel" aria-live="polite"><Fragment key={route.path}>{panel}</Fragment></aside>
         </main>
 
-        {appMode !== 'mobile' || route.path !== '/go' ? (
-          <nav className="bottombar" aria-label={T.categories}>
-            {BOTTOM.map((b) => (
-              <button type="button" key={b.key} className={`bottom-btn${activeBottom === b.key ? ' is-on' : ''}`} data-cat={b.key} onClick={() => { stack.current = []; go(b.path); }}>
-                <Icon name={b.icon as 'eat'} /><span>{T[b.label]}</span>
-              </button>
-            ))}
-          </nav>
-        ) : null}
 
         {qr && <QrModal url={qr.url} title={qr.title} note={qr.note} onClose={() => setQr(null)} />}
         {warn != null && !idle && (

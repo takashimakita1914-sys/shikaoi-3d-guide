@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useApp } from '../ctx.tsx';
-import { Chip, Icon, PanelHeader, PlaceCard } from '../common.tsx';
+import { Chip, Icon, PanelHeader, Photo, PlaceCard } from '../common.tsx';
+import { STATIC_TRIAL } from '../../app/data.ts';
 import { DEFAULT_FOOD_CATEGORIES, searchPlaces, type SearchFilters } from '../../domain/search.ts';
 import { track } from '../../app/data.ts';
 
@@ -10,6 +11,19 @@ export function FoodPicker() {
   const count = useMemo(() => {
     const m = new Map<string, number>();
     for (const p of app.bundle.places) if (p.publication_status === 'published') for (const f of p.food) m.set(f, (m.get(f) ?? 0) + 1);
+    return m;
+  }, [app.bundle]);
+  // 料理ごとの代表写真：その料理に当たるメニューの写真（なければ絵文字）
+  const photoOf = useMemo(() => {
+    const m = new Map<string, { url: string; thumb?: string | null; w?: number | null; h?: number | null }>();
+    if (STATIC_TRIAL) return m;
+    for (const p of app.bundle.places) {
+      if (p.publication_status !== 'published') continue;
+      for (const it of p.menu) {
+        if (!it.photo) continue;
+        for (const f of it.food) if (!m.has(f)) m.set(f, { url: it.photo_large ?? it.photo, thumb: it.photo, w: it.photo_w, h: it.photo_h });
+      }
+    }
     return m;
   }, [app.bundle]);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -30,7 +44,8 @@ export function FoodPicker() {
             <h3 className="section-title">{app.T[key]}</h3>
             <div className="food-grid">
               {list.map((c) => (
-                <button type="button" key={c.id} className="food-tile" data-food={c.id} onClick={() => { app.setSearch((s) => ({ ...s, q: '', food: [c.id] })); track('category_search', { category: c.id }); app.go(`/food/${c.id}`); }}>
+                <button type="button" key={c.id} className={`food-tile${photoOf.has(c.id) ? ' has-photo' : ''}`} data-food={c.id} onClick={() => { app.setSearch((s) => ({ ...s, q: '', food: [c.id] })); track('category_search', { category: c.id }); app.go(`/food/${c.id}`); }}>
+                  {photoOf.has(c.id) && <Photo src={photoOf.get(c.id)!} alt="" ratio={1.2} />}
                   <span className="food-emoji" aria-hidden="true">{c.icon}</span>
                   <span className="food-label">{app.L(c.label, c.label_en, c.label_i18n)}</span>
                   <span className="food-count">{count.get(c.id)}</span>
@@ -81,16 +96,16 @@ export function Results({ food }: { food?: string }) {
   const setFilters = (fn: (f: SearchFilters) => SearchFilters) => app.setSearch((x) => ({ ...x, filters: fn(x.filters) }));
   return (
     <div className="panel-scroll">
-      <PanelHeader title={title} kicker={app.T.gourmet} onBack={() => app.go('/food')} />
+      <PanelHeader title={title} kicker={title === app.T.gourmet ? undefined : app.T.gourmet} onBack={() => app.go('/food')} />
       <div className="chips" role="group" aria-label={app.T.filters}>
         {FILTERS.map((f) => <Chip key={f.key} on={f.on(s.filters)} onClick={() => setFilters(f.apply)}>{app.T[f.label]}</Chip>)}
       </div>
       <div className="results-meta" aria-live="polite">
-        <strong data-testid="result-count">{res.hits.length}</strong> {app.T.results}
-        <span className="sep">・</span>
-        <button type="button" className="link" onClick={() => app.setSearch((x) => ({ ...x, sort: x.sort === 'distance' ? 'recommended' : 'distance' }))}>
-          {app.T.sortBasis}：{s.sort === 'distance' ? app.T.sortDistance : app.T.sortRelevance}
-        </button>
+        <span><strong data-testid="result-count">{res.hits.length}</strong> {app.T.results}</span>
+        <div className="seg small sort-seg" role="group" aria-label={app.T.sortBasis}>
+          <button type="button" className={s.sort !== 'distance' ? 'is-on' : ''} aria-pressed={s.sort !== 'distance'} title={app.T.sortRelevance} onClick={() => app.setSearch((x) => ({ ...x, sort: 'recommended' }))}>{app.T.sortRecommended}</button>
+          <button type="button" className={s.sort === 'distance' ? 'is-on' : ''} aria-pressed={s.sort === 'distance'} title={app.T.sortDistance} onClick={() => app.setSearch((x) => ({ ...x, sort: 'distance' }))}>{app.T.sortNear}</button>
+        </div>
       </div>
       {res.excludedUnknown > 0 && (
         <p className="hint">{app.locale === 'ja' ? `条件が未確認（価格・駐車場など）のため${res.excludedUnknown}件を除外しています。未確認は「対応」とみなしません。` : `${res.excludedUnknown} ${app.T.excludedUnknown}`}</p>

@@ -48,13 +48,15 @@ export function RoutePanel({ id }: { id: string }) {
   return (
     <div className="panel-scroll" data-testid="route-panel">
       <PanelHeader title={app.name(p)} kicker={app.T.routeTitle} onBack={() => app.go(`/place/${p.id}`)} />
-      <div className="route-from"><span className="dot-origin" /> {app.origin.label}<br /><span className="dot-dest" /> {app.name(p)}</div>
+      <div className="route-card">
+      <div className="route-from"><span><span className="dot-origin" />{app.origin.label}</span><span><span className="dot-dest" />{app.name(p)}</span></div>
       <div className="seg" role="tablist" aria-label={app.T.travelMode}>
         {MODES.map((m) => (
           <button type="button" key={m} role="tab" aria-selected={mode === m} className={mode === m ? 'is-on' : ''} onClick={() => app.go(`/route/${p.id}?mode=${m}`, { replace: true })}>
             <Icon name={m} /> {app.T[m]}
           </button>
         ))}
+      </div>
       </div>
       {(!r || r.loading) && <div className="loading" role="status">{app.T.calculating}</div>}
       {res && res.ok && (

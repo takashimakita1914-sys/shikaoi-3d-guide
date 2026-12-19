@@ -4,7 +4,7 @@ import { useApp } from './ctx.tsx';
 import { buildPlaylist } from '../domain/signage.ts';
 import type { SignageItem } from '../domain/types.ts';
 import { STATIC_TRIAL } from '../app/data.ts';
-import { pickPhoto } from './common.tsx';
+import { Photo, pickPhoto } from './common.tsx';
 
 /** 待機画面（S01）：3Dマップのゆっくりした周回カメラ＋ふるさと納税・観光PRのスライド（無音） */
 export function Signage({ onStart }: { onStart(target: string | null): void }) {
@@ -37,7 +37,8 @@ export function Signage({ onStart }: { onStart(target: string | null): void }) {
   useEffect(() => () => app.map.current?.stopOrbit(), []);
   const placeId = item?.target?.match(/^#\/place\/([\w-]+)/)?.[1];
   const placePhoto = placeId ? app.placeById.get(placeId) : undefined;
-  const image = STATIC_TRIAL ? null : item?.image_url ?? (placePhoto ? pickPhoto(placePhoto)?.url : null) ?? null;
+  const picked = placePhoto ? pickPhoto(placePhoto) : null;
+  const image = STATIC_TRIAL ? null : item?.image_url ? { url: item.image_url } : picked ? { url: picked.url, w: picked.w, h: picked.h } : null;
   const tr = item?.i18n?.[app.locale as 'ko'];
   const isGift = !!item?.id.startsWith('gift-');
   const amount = (item as { gift_amount?: number | null } | undefined)?.gift_amount;
@@ -54,14 +55,16 @@ export function Signage({ onStart }: { onStart(target: string | null): void }) {
         <span className="signage-copy">{app.T.tagline}</span>
       </div>
       {item && (
-        <div key={item.id + i} className={`slide slide-${item.kind}`}>
-          {image && <div className="slide-photo"><img src={image} alt="" draggable={false} /><span className="photo-credit">{isGift ? (item as { credit?: string }).credit ?? '' : '写真：鹿追町観光協会'}</span></div>}
+        <div key={item.id + i} className={`slide slide-${item.kind}${image ? ' has-photo' : ''}`}>
+          {image && <div className="slide-photo"><Photo src={image} ratio="auto" large alt="" /><span className="photo-credit">{isGift ? (item as { credit?: string }).credit ?? '' : '写真：鹿追町観光協会'}</span></div>}
+          <div className="slide-text">
           <span className="slide-kind">{app.T[({ furusato: 'kindFurusato', tourism: 'kindTourism', gourmet: 'kindGourmet', event: 'kindEvent', alert: 'kindAlert' } as const)[item.kind]]}{item.id.startsWith('gift-') ? `｜${app.T.recommendedGifts}` : ''}</span>
           <h2 className="slide-title">{title}</h2>
           <p className="slide-body">{body}</p>
           <div className="slide-foot">
             {item.target && <button type="button" className="btn btn-primary btn-xl" onClick={(e) => { e.stopPropagation(); onStart(item.target); }}>{app.T.seeMore}</button>}
             {qr && <figure className="slide-qr"><img src={qr} alt={app.T.qrTitle} width={110} height={110} /><figcaption>{app.T.openOnPhone}</figcaption></figure>}
+          </div>
           </div>
         </div>
       )}

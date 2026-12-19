@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useApp } from '../ctx.tsx';
-import { Chip, Icon, PanelHeader, PlaceCard } from '../common.tsx';
+import { Chip, Icon, PanelHeader, PlaceCard, Photo, pickPhoto } from '../common.tsx';
+import { STATIC_TRIAL } from '../../app/data.ts';
 import { currentEdition, editionStatus, mayInviteVisit } from '../../domain/events.ts';
 import { eventStatusLabel } from '../meta.ts';
 import type { EventInfo } from '../../domain/types.ts';
@@ -19,7 +20,7 @@ export function EventsList() {
   return (
     <div className="panel-scroll">
       <PanelHeader title={app.T.events} onBack={() => app.go('/')} />
-      <div className="chips">
+      <div className="chips chips-wrap">
         {SEASONS.map(([k, key]) => <Chip key={k} on={season === k} onClick={() => setSeason(k)}>{app.T[key]}</Chip>)}
         <Chip onClick={() => app.go('/calendar')}><Icon name="calendar" /> {app.T.calendar}</Chip>
       </div>
@@ -30,17 +31,31 @@ export function EventsList() {
   );
 }
 
-function EventCard({ e }: { e: EventInfo }) {
+/** 行事の写真：会場ページの写真がその行事を写している場合（venue_photos）だけ使う */
+function eventPhoto(app: ReturnType<typeof useApp>, e: EventInfo) {
+  if (STATIC_TRIAL || !e.venue_photos || !e.place_id) return null;
+  const venue = app.placeById.get(e.place_id);
+  return venue ? pickPhoto(venue) : null;
+}
+
+const SEASON_EMOJI: Record<string, string> = { spring: '🌸', summer: '🌿', autumn: '🍁', winter: '❄️' };
+
+export function EventCard({ e }: { e: EventInfo }) {
   const app = useApp();
+  const photo = eventPhoto(app, e);
   const { edition, status } = currentEdition(e, app.now);
+  const seasonKey = SEASONS.find((s) => s[0] === e.season)?.[1] ?? 'allSeasons';
   return (
     <button type="button" className={`card event-card ev-feature-${e.feature ?? 'none'}`} onClick={() => app.go(`/event/${e.id}`)} data-event={e.id}>
-      <div className="event-card-top">
+      <span className={`event-tile season-${e.season}`} aria-hidden="true">
+        {photo ? <Photo src={photo} alt="" /> : <><span className="event-tile-emoji">{SEASON_EMOJI[e.season]}</span><span className="event-tile-season">{app.T[seasonKey]}</span></>}
+      </span>
+      <span className="event-card-top">
         {status && <span className={`ev-badge ev-${status}`}>{eventStatusLabel(status, app.locale)}</span>}
-        <span className="ev-season">{e.season ? app.T[SEASONS.find((s) => s[0] === e.season)?.[1] ?? 'allSeasons'] : ''}</span>
-      </div>
-      <div className="card-title">{evName(app, e)}</div>
-      <div className="card-menu">{edition?.start_date ? `${edition.year}${app.T.yearSuffix} ${edition.start_date.slice(5)} 〜 ${edition.end_date?.slice(5) ?? ''}` : edition?.typical_period}</div>
+        {photo && <span className="ev-season">{app.T[seasonKey]}</span>}
+      </span>
+      <span className="card-title">{evName(app, e)}</span>
+      <span className="card-menu">{edition?.start_date ? `${edition.year}${app.T.yearSuffix} ${edition.start_date.slice(5)} 〜 ${edition.end_date?.slice(5) ?? ''}` : edition?.typical_period}</span>
     </button>
   );
 }
@@ -53,10 +68,24 @@ export function EventDetail({ id }: { id: string }) {
   const { edition, status } = currentEdition(e, app.now);
   const venue = e.place_id ? app.placeById.get(e.place_id) : null;
   const invite = mayInviteVisit(e, app.now);
+  const photo = eventPhoto(app, e);
   return (
     <div className={`panel-scroll event-detail feature-${e.feature ?? 'none'}`} data-testid="event-detail">
       <PanelHeader title={evName(app, e)} kicker={app.T.events} />
-      {e.feature && (
+      {photo && (
+        <figure className="event-hero">
+          <Photo src={photo} large alt="">
+            {e.feature && (
+              <span className={`event-hero-copy feature-${e.feature}`}>
+                <span className="feature-label">{e.feature === 'kotan' ? app.T.featureKotan : app.T.featureFukuhara}</span>
+                <strong>{e.feature === 'kotan' ? app.T.kotanCopy : app.T.fukuharaCopy}</strong>
+              </span>
+            )}
+          </Photo>
+          <figcaption className="photo-credit">{app.T.venuePhoto}・{photo.credit}</figcaption>
+        </figure>
+      )}
+      {e.feature && !photo && (
         <div className={`feature-hero feature-hero-${e.feature}`}>
           <span className="feature-label">{e.feature === 'kotan' ? app.T.featureKotan : app.T.featureFukuhara}</span>
           <strong>{e.feature === 'kotan' ? app.T.kotanCopy : app.T.fukuharaCopy}</strong>
