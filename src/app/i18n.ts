@@ -1,0 +1,61 @@
+export type Locale = 'ja' | 'en';
+
+const ja = {
+  appName: 'SHIKAOI 3D GUIDE',
+  tagline: '鹿追を、旅しよう。',
+  tagline2: '見つける。味わう。体験する。',
+  home: 'ホーム',
+  touchToStart: '画面にタッチしてスタート',
+  lang: 'English',
+  notices: 'お知らせ',
+  gourmet: 'グルメ', explore: '観光・体験', events: 'イベント', courses: 'モデルコース', souvenir: 'お土産', stay: '宿泊・温泉', info: '便利情報', furusato: 'ふるさと納税',
+  findByDish: '食べたい料理から探す',
+  searchPlaceholder: '料理・お店・食材で検索（例：そば、ソフト）',
+  openNow: '営業中', lunch: 'ランチ', dinner: 'ディナー', cafe: 'カフェタイム', takeout: 'テイクアウト', parking: '駐車場', kids: '子ども連れ', budget1000: '予算1,000円以内', localIngredients: '地元食材',
+  results: '件', noResults: '条件に合うお店が見つかりませんでした',
+  straight: '直線', road: '道路', distanceFromHere: 'ここから',
+  goHere: 'ここへ行く', back: '戻る', close: '閉じる',
+  hours: '営業時間', closedDays: '定休日', address: '住所', phone: '電話', website: '公式サイト', menu: '主なメニュー', price: '価格', priceUnknown: '価格未確認', source: '出典', verified: '確認日',
+  car: '車', walk: '徒歩', bike: '自転車',
+  routeTitle: '道案内', sendToPhone: 'スマートフォンで道案内', scanQr: 'スマートフォンのカメラで読み取ってください',
+  estimate: '所要時間は推定値です', play: 'ルートを再生', stop: '停止',
+  idleWarn: 'まもなく最初の画面に戻ります', keepUsing: '続けて使う',
+  mapUnavailable: '3D地図を表示できないため、一覧で案内しています',
+  offline: 'オフライン表示中', lastSync: '最終同期',
+  seasonFx: '季節演出（実際の積雪・紅葉状況ではありません）',
+  unknown: '未確認', yes: 'あり', no: 'なし',
+  sortBasis: '並び順',
+  featured: 'おすすめ',
+};
+export type Dict = typeof ja;
+
+const en: Dict = {
+  appName: 'SHIKAOI 3D GUIDE',
+  tagline: 'Travel Shikaoi.',
+  tagline2: 'Discover. Taste. Experience.',
+  home: 'Home',
+  touchToStart: 'Touch the screen to start',
+  lang: '日本語',
+  notices: 'Notices',
+  gourmet: 'Food', explore: 'Sightseeing', events: 'Events', courses: 'Courses', souvenir: 'Souvenirs', stay: 'Stay & Onsen', info: 'Useful info', furusato: 'Furusato Nozei',
+  findByDish: 'Find by dish',
+  searchPlaceholder: 'Search dishes, shops, ingredients (e.g. soba)',
+  openNow: 'Open now', lunch: 'Lunch', dinner: 'Dinner', cafe: 'Cafe time', takeout: 'Takeout', parking: 'Parking', kids: 'With kids', budget1000: 'Under ¥1,000', localIngredients: 'Local ingredients',
+  results: 'results', noResults: 'No places match these conditions',
+  straight: 'straight-line', road: 'by road', distanceFromHere: 'from here',
+  goHere: 'Directions', back: 'Back', close: 'Close',
+  hours: 'Hours', closedDays: 'Closed', address: 'Address', phone: 'Phone', website: 'Website', menu: 'Menu highlights', price: 'Price', priceUnknown: 'Price unconfirmed', source: 'Source', verified: 'Checked',
+  car: 'Car', walk: 'Walk', bike: 'Bike',
+  routeTitle: 'Directions', sendToPhone: 'Continue on your phone', scanQr: 'Scan with your smartphone camera',
+  estimate: 'Travel times are estimates', play: 'Play route', stop: 'Stop',
+  idleWarn: 'Returning to the start screen soon', keepUsing: 'Keep using',
+  mapUnavailable: '3D map is unavailable; showing the list instead',
+  offline: 'Offline', lastSync: 'Last synced',
+  seasonFx: 'Seasonal tint (not actual snow or foliage conditions)',
+  unknown: 'Unconfirmed', yes: 'Yes', no: 'No',
+  sortBasis: 'Sorted by',
+  featured: 'Featured',
+};
+
+export const DICTS: Record<Locale, Dict> = { ja, en };
+export const t = (locale: Locale) => DICTS[locale];

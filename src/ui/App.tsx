@@ -1,0 +1,240 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { Place, PublicBundle } from '../domain/types.ts';
+import { DICTS, type Locale } from '../app/i18n.ts';
+import { track, STATIC_TRIAL } from '../app/data.ts';
+import { MapView, type MapHandle } from '../map/MapView.tsx';
+import { webglAvailable, AREAS, type AreaKey, type BaseStyle, type Season } from '../map/style.ts';
+import { seasonOf } from '../domain/events.ts';
+import { Ctx, EMPTY_SEARCH, type AppCtx, type RouteState, type SearchState } from './ctx.tsx';
+import { Icon, PlaceCard } from './common.tsx';
+import { Home } from './panels/Home.tsx';
+import { FoodPicker, Results } from './panels/Food.tsx';
+import { PlaceDetail } from './panels/PlaceDetail.tsx';
+import { RoutePanel } from './panels/RoutePanel.tsx';
+import { EventsList, EventDetail, EventCalendar } from './panels/Events.tsx';
+import { PlaceList, Furusato, UsefulInfo, Courses } from './panels/Explore.tsx';
+import { MobileGo } from './panels/MobileGo.tsx';
+import { Signage } from './Signage.tsx';
+import { QrModal } from './QrModal.tsx';
+
+function parseHash(): { path: string; query: URLSearchParams } {
+  const h = location.hash.replace(/^#/, '') || '/';
+  const [path, qs] = h.split('?');
+  return { path: path || '/', query: new URLSearchParams(qs ?? '') };
+}
+
+const BOTTOM: { key: string; path: string; label: keyof (typeof DICTS)['ja']; icon: string }[] = [
+  { key: 'gourmet', path: '/food', label: 'gourmet', icon: 'eat' },
+  { key: 'explore', path: '/explore', label: 'explore', icon: 'see' },
+  { key: 'events', path: '/events', label: 'events', icon: 'calendar' },
+  { key: 'courses', path: '/courses', label: 'courses', icon: 'route' },
+  { key: 'souvenir', path: '/souvenir', label: 'souvenir', icon: 'shop' },
+  { key: 'stay', path: '/stay', label: 'stay', icon: 'onsen' },
+  { key: 'info', path: '/info', label: 'info', icon: 'info' },
+  { key: 'furusato', path: '/furusato', label: 'furusato', icon: 'gift' },
+];
+
+export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: string; syncedAt: string }) {
+  const url = new URLSearchParams(location.search);
+  const isKiosk = STATIC_TRIAL || url.get('kiosk') === '1' || localStorage.getItem('shikaoi.kiosk') === '1';
+  const [route, setRouteState] = useState(parseHash());
+  const appMode: AppCtx['mode'] = isKiosk ? 'kiosk' : route.path === '/go' || matchMedia('(max-width: 760px)').matches ? 'mobile' : 'web';
+  const [locale, setLocale] = useState<Locale>((route.query.get('lang') as Locale) || bundle.kiosk.default_locale || 'ja');
+  const [now, setNow] = useState(() => (url.get('now') ? new Date(url.get('now')!) : new Date()));
+  const [online, setOnline] = useState(navigator.onLine);
+  const [search, setSearch] = useState<SearchState>(EMPTY_SEARCH);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [highlightIds, setHighlightIds] = useState<Set<string> | null>(null);
+  const [routeState, setRoute] = useState<RouteState | null>(null);
+  const [qr, setQr] = useState<{ url: string; title: string; note?: string } | null>(null);
+  const [mapOk, setMapOk] = useState(() => !STATIC_TRIAL && webglAvailable() && url.get('nomap') !== '1');
+  const [tileWarn, setTileWarn] = useState(false);
+  const [baseStyle, setBaseStyle] = useState<BaseStyle>('tourism');
+  const [season, setSeason] = useState<Season>(seasonOf(now));
+  const [terrain, setTerrain] = useState(true);
+  const [idle, setIdle] = useState(isKiosk && url.get('nosignage') !== '1');
+  const [warn, setWarn] = useState<number | null>(null);
+  const [gps, setGps] = useState<{ lng: number; lat: number } | null>(null);
+  const [layersOpen, setLayersOpen] = useState(false);
+  const mapRef = useRef<MapHandle | null>(null);
+  const stack = useRef<string[]>([]);
+  const T = DICTS[locale];
+
+  useEffect(() => { document.documentElement.dataset.mode = appMode; document.documentElement.lang = locale; }, [appMode, locale]);
+  useEffect(() => {
+    const onHash = () => setRouteState(parseHash());
+    addEventListener('hashchange', onHash);
+    const tick = setInterval(() => { if (!url.get('now')) setNow(new Date()); }, 30_000);
+    const on = () => setOnline(true), off = () => setOnline(false);
+    addEventListener('online', on); addEventListener('offline', off);
+    return () => { removeEventListener('hashchange', onHash); clearInterval(tick); removeEventListener('online', on); removeEventListener('offline', off); };
+  }, []);
+
+  const placeById = useMemo(() => new Map(bundle.places.filter((p) => p.publication_status === 'published').map((p) => [p.id, p])), [bundle]);
+  const origin = useMemo<AppCtx['origin']>(() => {
+    if (!isKiosk && gps) return { ...gps, label: locale === 'en' ? 'Your location' : '現在地', kind: 'gps' };
+    const o = bundle.kiosk.origin;
+    return { lng: o.lng, lat: o.lat, label: locale === 'en' ? 'Information desk (Roadside Station Shikaoi)' : bundle.kiosk.location_name, kind: 'kiosk' };
+  }, [bundle, gps, locale]);
+
+  const go = useCallback((path: string, opts?: { replace?: boolean }) => {
+    const target = '#' + path;
+    if (location.hash === target) return;
+    if (!opts?.replace) stack.current.push(location.hash || '#/');
+    if (opts?.replace) history.replaceState(null, '', target); else history.pushState(null, '', target);
+    setRouteState(parseHash());
+  }, []);
+  const back = useCallback(() => {
+    const prev = stack.current.pop();
+    if (prev) { history.replaceState(null, '', prev); setRouteState(parseHash()); }
+    else go('/', { replace: true });
+  }, [go]);
+
+  const resetSession = useCallback(() => {
+    // 待機移行時：検索・旅程・言語・位置・選択をすべて初期化（個人に紐づく情報を残さない）
+    setSearch(EMPTY_SEARCH); setSelectedId(null); setHighlightIds(null); setRoute(null); setQr(null); setGps(null);
+    setLocale(bundle.kiosk.default_locale || 'ja'); setBaseStyle('tourism'); setTerrain(true); setSeason(seasonOf(new Date()));
+    stack.current = [];
+    history.replaceState(null, '', '#/');
+    setRouteState(parseHash());
+    try { sessionStorage.clear(); } catch { /* noop */ }
+  }, [bundle]);
+
+  // 無操作タイマー（キオスクのみ）。QR表示中は猶予を延長する。
+  useEffect(() => {
+    if (!isKiosk || idle) return;
+    let last = Date.now();
+    const bump = () => { last = Date.now(); setWarn(null); };
+    const evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    evs.forEach((e) => addEventListener(e, bump, { passive: true }));
+    const limit = (bundle.kiosk.idle_seconds || 90) * 1000 * (qr ? 2 : 1);
+    const warnMs = (bundle.kiosk.idle_warning_seconds || 15) * 1000;
+    const timer = setInterval(() => {
+      const left = limit - (Date.now() - last);
+      if (left <= 0) { resetSession(); setIdle(true); setWarn(null); mapRef.current?.flyToArea('all'); }
+      else if (left <= warnMs) setWarn(Math.ceil(left / 1000));
+    }, 500);
+    return () => { evs.forEach((e) => removeEventListener(e, bump)); clearInterval(timer); };
+  }, [isKiosk, idle, qr, bundle, resetSession]);
+
+  const select = useCallback((id: string | null, fly?: boolean) => {
+    setSelectedId(id);
+    if (id && fly) { const p = placeById.get(id); if (p) mapRef.current?.flyToPlace(p); }
+  }, [placeById]);
+
+  const ctx: AppCtx = {
+    bundle, placeById, locale, T, now, mode: appMode, origin, online, syncedAt, dataFrom: from,
+    path: route.path, query: route.query, go, back, search, setSearch,
+    highlight: (ids) => setHighlightIds(ids ? new Set(ids) : null),
+    select, selectedId, map: mapRef, mapOk, route: routeState, setRoute,
+    showQr: (u, title, note) => setQr({ url: u, title, note }),
+    name: (p: Place) => (locale === 'en' && p.name_en ? p.name_en : p.name),
+    summary: (p: Place) => (locale === 'en' ? p.summary_en ?? `${p.summary}（Japanese only）` : p.summary),
+  };
+
+  const seg = route.path.split('/').filter(Boolean);
+  let panel: React.ReactNode;
+  switch (seg[0]) {
+    case undefined: panel = <Home />; break;
+    case 'food': panel = seg[1] ? <Results food={seg[1]} /> : <FoodPicker />; break;
+    case 'results': panel = <Results />; break;
+    case 'place': panel = <PlaceDetail id={seg[1]} />; break;
+    case 'route': panel = <RoutePanel id={seg[1]} />; break;
+    case 'events': panel = <EventsList />; break;
+    case 'event': panel = <EventDetail id={seg[1]} />; break;
+    case 'calendar': panel = <EventCalendar />; break;
+    case 'explore': panel = <PlaceList listKey="explore" />; break;
+    case 'stay': panel = <PlaceList listKey="stay" />; break;
+    case 'souvenir': panel = <PlaceList listKey="souvenir" />; break;
+    case 'furusato': panel = <Furusato />; break;
+    case 'info': panel = <UsefulInfo />; break;
+    case 'courses': panel = <Courses />; break;
+    case 'go': panel = <MobileGo />; break;
+    default: panel = <Home />;
+  }
+  const visiblePlaces = useMemo(() => [...placeById.values()], [placeById]);
+  const listFallback = !mapOk;
+  const activeBottom = BOTTOM.find((b) => route.path.startsWith(b.path) || (b.key === 'gourmet' && (route.path.startsWith('/results'))))?.key;
+
+  return (
+    <Ctx.Provider value={ctx}>
+      <div className={`app mode-${appMode}${listFallback ? ' no-map' : ''}${idle ? ' is-idle' : ''}`}>
+        <header className="topbar">
+          <button type="button" className="brand" onClick={() => { resetSession(); mapRef.current?.flyToArea('all'); }} aria-label={T.home}>
+            <span className="brand-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 25L12 11l5 7 4-5 8 12z" fill="#72956B" /><circle cx="23" cy="8" r="3" fill="#F6D58E" /><path d="M3 25h26" stroke="#F7F8F6" strokeWidth="2" /></svg></span>
+            <span className="brand-text"><span className="brand-name">SHIKAOI 3D GUIDE</span><span className="brand-copy">{T.tagline}</span></span>
+          </button>
+          <div className="topbar-right">
+            {STATIC_TRIAL && <span className="pill pill-warn" title="試用版では3D地図・管理画面との連携は使えません">試用版（3D地図なし）</span>}
+            {!online && <span className="pill pill-warn">{T.offline}・{T.lastSync} {new Date(syncedAt).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>}
+            {bundle.alerts.some((a) => a.publication_status === 'published' && a.level !== 'info' && (!a.end_at || Date.parse(a.end_at) > now.getTime())) && <span className="pill pill-alert"><Icon name="alert" /> {T.notices}</span>}
+            <button type="button" className="btn-top" onClick={() => go('/', {})}><Icon name="home" /><span>{T.home}</span></button>
+            <button type="button" className="btn-top" onClick={() => { const l = locale === 'ja' ? 'en' : 'ja'; setLocale(l); track('language', { locale: l }); }} data-testid="lang-toggle"><Icon name="globe" /><span>{T.lang}</span></button>
+          </div>
+        </header>
+
+        <main className="stage">
+          <div className="map-wrap">
+            {mapOk ? (
+              <MapView ref={mapRef} places={visiblePlaces} highlightIds={highlightIds} selectedId={selectedId} origin={origin} route={routeState?.result?.ok ? routeState.result.geometry : null}
+                baseStyle={baseStyle} season={season} terrain={terrain} locale={locale}
+                onSelect={(id) => go(`/place/${id}`)}
+                onError={(k) => { if (k === 'webgl') { setMapOk(false); track('error', { kind: 'webgl' }); } else setTileWarn(true); }} />
+            ) : (
+              <div className="map-fallback" data-testid="map-fallback">
+                <p className="notice notice-info">{T.mapUnavailable}</p>
+                <div className="list">{visiblePlaces.filter((p) => !highlightIds || highlightIds.has(p.id)).slice(0, 40).map((p) => <PlaceCard key={p.id} p={p} />)}</div>
+              </div>
+            )}
+            {mapOk && (
+              <>
+                <div className="map-areas" role="group" aria-label="エリア">
+                  {(Object.keys(AREAS) as AreaKey[]).map((a) => <button type="button" key={a} onClick={() => mapRef.current?.flyToArea(a)}>{locale === 'en' ? AREAS[a].label_en : AREAS[a].label}</button>)}
+                </div>
+                <div className="map-ctrl" role="group" aria-label="地図操作">
+                  <button type="button" onClick={() => mapRef.current?.zoom(1)} aria-label="拡大"><Icon name="plus" /></button>
+                  <button type="button" onClick={() => mapRef.current?.zoom(-1)} aria-label="縮小"><Icon name="minus" /></button>
+                  <button type="button" onClick={() => mapRef.current?.resetNorth()} aria-label="方位をリセット"><Icon name="compass" /></button>
+                  <button type="button" onClick={() => setLayersOpen((v) => !v)} aria-label="地図の表示切替" aria-expanded={layersOpen}><Icon name="layers" /></button>
+                  {!isKiosk && 'geolocation' in navigator && (
+                    <button type="button" aria-label="現在地" onClick={() => navigator.geolocation.getCurrentPosition((pos) => setGps({ lng: pos.coords.longitude, lat: pos.coords.latitude }), () => setGps(null), { enableHighAccuracy: true, timeout: 10000 })}><Icon name="pin" /></button>
+                  )}
+                </div>
+                {layersOpen && (
+                  <div className="layer-sheet" role="dialog" aria-label="地図の表示">
+                    <div className="seg small">{(['tourism', 'photo', 'simple', 'flat'] as BaseStyle[]).map((s) => <button type="button" key={s} className={baseStyle === s ? 'is-on' : ''} onClick={() => setBaseStyle(s)}>{({ tourism: '観光', photo: '航空写真', simple: 'シンプル', flat: '2D' })[s]}</button>)}</div>
+                    <div className="seg small">{(['spring', 'summer', 'autumn', 'winter'] as Season[]).map((s) => <button type="button" key={s} className={season === s ? 'is-on' : ''} onClick={() => setSeason(s)}>{({ spring: '春', summer: '夏', autumn: '秋', winter: '冬' })[s]}</button>)}</div>
+                    <label className="toggle"><input type="checkbox" checked={terrain} onChange={(e) => setTerrain(e.target.checked)} /> 地形を立体表示（実標高・誇張なし）</label>
+                    <p className="hint">{T.seasonFx}</p>
+                  </div>
+                )}
+                {tileWarn && <div className="map-warn" role="status">地図データの一部を読み込めませんでした（通信状況をご確認ください）</div>}
+                <div className="map-legend">建物の高さは推定値です</div>
+              </>
+            )}
+          </div>
+          <aside className="panel" aria-live="polite">{panel}</aside>
+        </main>
+
+        {appMode !== 'mobile' || route.path !== '/go' ? (
+          <nav className="bottombar" aria-label="カテゴリー">
+            {BOTTOM.map((b) => (
+              <button type="button" key={b.key} className={`bottom-btn${activeBottom === b.key ? ' is-on' : ''}`} data-cat={b.key} onClick={() => { stack.current = []; go(b.path); }}>
+                <Icon name={b.icon as 'eat'} /><span>{T[b.label]}</span>
+              </button>
+            ))}
+          </nav>
+        ) : null}
+
+        {qr && <QrModal url={qr.url} title={qr.title} note={qr.note} onClose={() => setQr(null)} />}
+        {warn != null && !idle && (
+          <div className="idle-warn" role="alertdialog" aria-live="assertive" data-testid="idle-warning">
+            <p>{T.idleWarn}（{warn}）</p>
+            <button type="button" className="btn btn-primary btn-xl" onClick={() => setWarn(null)}>{T.keepUsing}</button>
+          </div>
+        )}
+        {idle && <Signage onStart={(target) => { setIdle(false); track('session_start', {}); mapRef.current?.stopOrbit(); mapRef.current?.flyToArea('all'); if (target) location.hash = target; }} />}
+      </div>
+    </Ctx.Provider>
+  );
+}

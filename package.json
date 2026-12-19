@@ -1,0 +1,43 @@
+{
+  "name": "shikaoi-3d-guide",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite",
+    "dev:api": "node --disable-warning=ExperimentalWarning server/index.ts",
+    "build": "tsc -p tsconfig.json && vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test --trace off",
+    "start": "node --disable-warning=ExperimentalWarning server/index.ts",
+    "data:import": "node scripts/import-shikaoi-net.mjs",
+    "data:roads": "node scripts/build-road-graph.mjs",
+    "db:seed": "node --disable-warning=ExperimentalWarning server/seed.ts"
+  },
+  "dependencies": {
+    "maplibre-gl": "^5.24.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "pbf": "^5.2.1",
+    "typescript": "~5.9",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

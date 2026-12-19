@@ -1,0 +1,1743 @@
+{
+  "source": "https://www.shikaoi.net/",
+  "publisher": "鹿追町観光協会",
+  "retrieved_at": "2026-12-19",
+  "count": 71,
+  "items": [
+    {
+      "source_id": "shikaoi-net:2",
+      "source_url": "https://www.shikaoi.net/detail/2",
+      "retrieved_at": "2026-12-19",
+      "name": "グレートフィッシング然別湖",
+      "lat": 43.273343,
+      "lng": 143.105729,
+      "address": "北海道河東郡鹿追町然別湖畔（グレートフィッシング然別湖事務局）",
+      "phones": [
+        "080-5599-9591"
+      ],
+      "official_url": "http://www.shikaribetsu.com/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/lake.shikaribetsu",
+        "https://www.instagram.com/gf.lakeshikaribetsu/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:3",
+      "source_url": "https://www.shikaoi.net/detail/3",
+      "retrieved_at": "2026-12-19",
+      "name": "大草原の小さな家",
+      "lat": 43.12704,
+      "lng": 142.987543,
+      "address": "北海道河東郡鹿追町笹川北７線１１ー３",
+      "phones": [
+        "0156-66-2200"
+      ],
+      "official_url": "http://daisougen.jp/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.instagram.com/daisougen1989/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "stay",
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 4
+    },
+    {
+      "source_id": "shikaoi-net:4",
+      "source_url": "https://www.shikaoi.net/detail/4",
+      "retrieved_at": "2026-12-19",
+      "name": "お菓子のアトリエ shikaoi roku",
+      "lat": 43.126617,
+      "lng": 142.987458,
+      "address": "北海道河東郡鹿追町笹川北７線１１−３",
+      "phones": [
+        "0156-66-4666"
+      ],
+      "official_url": "http://sikaoi-roku.com",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:6",
+      "source_url": "https://www.shikaoi.net/detail/6",
+      "retrieved_at": "2026-12-19",
+      "name": "西上経営組合",
+      "lat": 43.16748385176293,
+      "lng": 142.94549089155205,
+      "address": "北海道河東郡鹿追町上幌内4線北2番地1",
+      "phones": [
+        "0156-66-3197"
+      ],
+      "official_url": "http://www.nishikami.com/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "shop"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:7",
+      "source_url": "https://www.shikaoi.net/detail/7",
+      "retrieved_at": "2026-12-19",
+      "name": "鳥せい鹿追店",
+      "lat": 43.101547,
+      "lng": 142.988262,
+      "address": "北海道河東郡鹿追町栄町１丁目６３",
+      "phones": [
+        "0156-66-2989"
+      ],
+      "official_url": "http://www.torisei.co.jp/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:8",
+      "source_url": "https://www.shikaoi.net/detail/8",
+      "retrieved_at": "2026-12-19",
+      "name": "びっくり寿司",
+      "lat": 43.099612,
+      "lng": 142.988058,
+      "address": "北海道河東郡鹿追町東町１丁目１８",
+      "phones": [
+        "0156-66-2941"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:9",
+      "source_url": "https://www.shikaoi.net/detail/9",
+      "retrieved_at": "2026-12-19",
+      "name": "大阪屋",
+      "lat": 43.100372,
+      "lng": 142.987103,
+      "address": "北海道河東郡鹿追町栄町１丁目９",
+      "phones": [
+        "0156-66-2115‎"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:14",
+      "source_url": "https://www.shikaoi.net/detail/14",
+      "retrieved_at": "2026-12-19",
+      "name": "ファミリーレストランはやかわ",
+      "lat": 43.100337,
+      "lng": 142.986436,
+      "address": "北海道河東郡鹿追町元町１丁目１４",
+      "phones": [
+        "0156-66-2740"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:15",
+      "source_url": "https://www.shikaoi.net/detail/15",
+      "retrieved_at": "2026-12-19",
+      "name": "食事処すぽっと",
+      "lat": 43.100773,
+      "lng": 142.986747,
+      "address": "北海道河東郡鹿追町栄町１丁目１４",
+      "phones": [
+        "0156-66-2640"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:17",
+      "source_url": "https://www.shikaoi.net/detail/17",
+      "retrieved_at": "2026-12-19",
+      "name": "鹿追やまべ園",
+      "lat": 43.177621,
+      "lng": 143.112931,
+      "address": "北海道河東郡鹿追町東瓜幕西１６線２７−７",
+      "phones": [
+        "0156-67-2014"
+      ],
+      "official_url": "http://www.yamabe-en.com/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play",
+        "eat"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 4
+    },
+    {
+      "source_id": "shikaoi-net:18",
+      "source_url": "https://www.shikaoi.net/detail/18",
+      "retrieved_at": "2026-12-19",
+      "name": "カントリーホーム風景",
+      "lat": 43.18739,
+      "lng": 143.09628,
+      "address": "北海道河東郡鹿追町東瓜幕西１８線２８-２６",
+      "phones": [
+        "0156-67-2382"
+      ],
+      "official_url": "http://www.countryhomefukei.jp/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/KantorihomuFengJing/",
+        "https://www.instagram.com/countryhomefukei/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play",
+        "eat"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:19",
+      "source_url": "https://www.shikaoi.net/detail/19",
+      "retrieved_at": "2026-12-19",
+      "name": "森のキッチンかわい",
+      "lat": 43.194977,
+      "lng": 143.028517,
+      "address": "北海道河東郡鹿追町瓜幕西２８線２７",
+      "phones": [
+        "0156-67-2327"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:20",
+      "source_url": "https://www.shikaoi.net/detail/20",
+      "retrieved_at": "2026-12-19",
+      "name": "ロードハウスネスト",
+      "lat": 43.181507,
+      "lng": 143.048108,
+      "address": "北海道河東郡鹿追町瓜幕西２５線２５-５５",
+      "phones": [
+        "0156-67-2292"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:22",
+      "source_url": "https://www.shikaoi.net/detail/22",
+      "retrieved_at": "2026-12-19",
+      "name": "道の駅しかおい",
+      "lat": 43.098977,
+      "lng": 142.988863,
+      "address": "北海道河東郡鹿追町東町３丁目２",
+      "phones": [
+        "0156-66-1125 (道の駅直売所 )",
+        "0156-66-1135 （観光インフォメーションデスク）"
+      ],
+      "official_url": "http://www.michinoeki-shikaoi.com/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/michinoekishikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat",
+        "shop",
+        "roadside_station"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:23",
+      "source_url": "https://www.shikaoi.net/detail/23",
+      "retrieved_at": "2026-12-19",
+      "name": "道の駅うりまく",
+      "lat": 43.17132,
+      "lng": 143.025427,
+      "address": "北海道河東郡鹿追町瓜幕西３丁目",
+      "phones": [
+        "0156-67-2626"
+      ],
+      "official_url": "http://www.urimaku.net/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://bit.ly/31sxJrW",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play",
+        "eat",
+        "shop",
+        "roadside_station"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:25",
+      "source_url": "https://www.shikaoi.net/detail/25",
+      "retrieved_at": "2026-12-19",
+      "name": "然別湖畔温泉ホテル風水",
+      "lat": 43.273569,
+      "lng": 143.105566,
+      "address": "北海道河東郡鹿追町字然別湖畔",
+      "phones": [
+        "0156-67-2211"
+      ],
+      "official_url": "http://www.hotelfusui.com/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/hotelfusui/",
+        "https://www.instagram.com/hotelfusui/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "stay"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 1
+    },
+    {
+      "source_id": "shikaoi-net:26",
+      "source_url": "https://www.shikaoi.net/detail/26",
+      "retrieved_at": "2026-12-19",
+      "name": "十勝しかおいそば",
+      "lat": 43.108415,
+      "lng": 142.982977,
+      "address": "河東郡鹿追町西町３丁目９番地",
+      "phones": [
+        "0156-67-7308"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/profile.php?id=100037254727407",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:27",
+      "source_url": "https://www.shikaoi.net/detail/27",
+      "retrieved_at": "2026-12-19",
+      "name": "平山旅館",
+      "lat": 43.09979061353638,
+      "lng": 142.98783291361337,
+      "address": "北海道河東郡鹿追町栄町１丁目６１ー１",
+      "phones": [
+        "0156-66-3611"
+      ],
+      "official_url": "http://www.hirayamaryokan.com",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoihirayamaryokan",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "stay"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:29",
+      "source_url": "https://www.shikaoi.net/detail/29",
+      "retrieved_at": "2026-12-19",
+      "name": "",
+      "lat": 43.18741,
+      "lng": 143.0437,
+      "address": null,
+      "phones": [],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:31",
+      "source_url": "https://www.shikaoi.net/detail/31",
+      "retrieved_at": "2026-12-19",
+      "name": "神田日勝記念美術館",
+      "lat": 43.097751,
+      "lng": 142.990231,
+      "address": "北海道河東郡鹿追町東町３丁目２",
+      "phones": [
+        "0156-66-1555"
+      ],
+      "official_url": "http://kandanissho.com/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/kandanissho",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "see"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 4
+    },
+    {
+      "source_id": "shikaoi-net:32",
+      "source_url": "https://www.shikaoi.net/detail/32",
+      "retrieved_at": "2026-12-19",
+      "name": "福原記念美術館",
+      "lat": 43.101692,
+      "lng": 142.986124,
+      "address": "北海道河東郡鹿追町泉町１丁目２1",
+      "phones": [
+        "0156-66-1010"
+      ],
+      "official_url": "http://art-fukuhara.jp/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "see"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 5
+    },
+    {
+      "source_id": "shikaoi-net:33",
+      "source_url": "https://www.shikaoi.net/detail/33",
+      "retrieved_at": "2026-12-19",
+      "name": "鹿追町ライディングパーク",
+      "lat": 43.169239,
+      "lng": 143.023351,
+      "address": "北海道河東郡鹿追町瓜幕西３丁目",
+      "phones": [
+        "0156-67-2345"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://bit.ly/31sxJrW",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play",
+        "see"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 7
+    },
+    {
+      "source_id": "shikaoi-net:34",
+      "source_url": "https://www.shikaoi.net/detail/34",
+      "retrieved_at": "2026-12-19",
+      "name": "然別湖ネイチャーセンター",
+      "lat": 43.273192,
+      "lng": 143.104635,
+      "address": "北海道河東郡鹿追町然別湖畔",
+      "phones": [
+        "0156-69-8181"
+      ],
+      "official_url": "https://www.nature-center.jp",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/SkyLakeShikaribetsu/",
+        "https://www.instagram.com/lake804m/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:36",
+      "source_url": "https://www.shikaoi.net/detail/36",
+      "retrieved_at": "2026-12-19",
+      "name": "大雪山国立公園「然別湖」",
+      "lat": 43.277143,
+      "lng": 143.115892,
+      "address": "北海道河東郡鹿追町然別湖畔",
+      "phones": [
+        "0156-69-8181"
+      ],
+      "official_url": "https://kotan.jp",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play",
+        "see"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 1
+    },
+    {
+      "source_id": "shikaoi-net:38",
+      "source_url": "https://www.shikaoi.net/detail/38",
+      "retrieved_at": "2026-12-19",
+      "name": "扇ヶ原展望台",
+      "lat": 43.243302559882366,
+      "lng": 143.07690706334122,
+      "address": null,
+      "phones": [],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "see"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:42",
+      "source_url": "https://www.shikaoi.net/detail/42",
+      "retrieved_at": "2026-12-19",
+      "name": "然別峡野営場（鹿の湯）",
+      "lat": 43.326313,
+      "lng": 143.043604,
+      "address": null,
+      "phones": [],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "camp",
+        "onsen"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 6
+    },
+    {
+      "source_id": "shikaoi-net:43",
+      "source_url": "https://www.shikaoi.net/detail/43",
+      "retrieved_at": "2026-12-19",
+      "name": "然別湖北岸野営場",
+      "lat": 43.297938,
+      "lng": 143.116158,
+      "address": null,
+      "phones": [],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "camp"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 5
+    },
+    {
+      "source_id": "shikaoi-net:44",
+      "source_url": "https://www.shikaoi.net/detail/44",
+      "retrieved_at": "2026-12-19",
+      "name": "ボレアルフォレスト",
+      "lat": 43.168651744481515,
+      "lng": 143.0262200184823,
+      "address": "北海道河東郡鹿追町瓜幕西1丁目16番地2",
+      "phones": [
+        "0156-67-2677"
+      ],
+      "official_url": "https://www.boreal-forest.jp/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/hokkaidoborealforest/",
+        "https://www.instagram.com/boreal_forest_hokkaido/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:45",
+      "source_url": "https://www.shikaoi.net/detail/45",
+      "retrieved_at": "2026-12-19",
+      "name": "Hot air",
+      "lat": 43.16976,
+      "lng": 143.025025,
+      "address": "【集合場所】北海道河東郡鹿追町瓜幕西３丁目（道の駅 うりまく駐車場）",
+      "phones": [
+        "0156-66-3535"
+      ],
+      "official_url": "https://www.hotair-h.com",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:47",
+      "source_url": "https://www.shikaoi.net/detail/47",
+      "retrieved_at": "2026-12-19",
+      "name": "マイステーブル",
+      "lat": 43.12438532957032,
+      "lng": 142.98822384557732,
+      "address": "北海道河東郡鹿追町笹川北７線１１－3",
+      "phones": [
+        "090-1646-9307"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/mystable.shikaoi/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 1
+    },
+    {
+      "source_id": "shikaoi-net:48",
+      "source_url": "https://www.shikaoi.net/detail/48",
+      "retrieved_at": "2026-12-19",
+      "name": "ワイルドウエストライダーズクラブ",
+      "lat": 43.169407,
+      "lng": 142.984733,
+      "address": "北海道河東郡鹿追町瓜幕西33線21番地7",
+      "phones": [
+        "090-7052-7198"
+      ],
+      "official_url": "http://wwrc.sub.jp/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:49",
+      "source_url": "https://www.shikaoi.net/detail/49",
+      "retrieved_at": "2026-12-19",
+      "name": "心喜一天",
+      "lat": 43.099954,
+      "lng": 142.988624,
+      "address": "北海道河東郡鹿追町栄町２丁目２",
+      "phones": [
+        "0156-66-1710"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:50",
+      "source_url": "https://www.shikaoi.net/detail/50",
+      "retrieved_at": "2026-12-19",
+      "name": "花ねこパン屋",
+      "lat": 43.10028561093669,
+      "lng": 142.9868854232789,
+      "address": "北海道河東郡鹿追町栄町1-18",
+      "phones": [
+        "0156-66-3782"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/profile.php?id=100057036776415",
+        "https://www.instagram.com/hananekopan/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 3
+    },
+    {
+      "source_id": "shikaoi-net:51",
+      "source_url": "https://www.shikaoi.net/detail/51",
+      "retrieved_at": "2026-12-19",
+      "name": "千畳くずれ",
+      "lat": 43.24413392078039,
+      "lng": 143.07813417396554,
+      "address": null,
+      "phones": [],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "see"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:52",
+      "source_url": "https://www.shikaoi.net/detail/52",
+      "retrieved_at": "2026-12-19",
+      "name": "東雲湖",
+      "lat": 43.26850309049636,
+      "lng": 143.13768457851418,
+      "address": "然別湖畔から徒歩約1時間30分",
+      "phones": [
+        "0156-69-8181"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "see"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 1
+    },
+    {
+      "source_id": "shikaoi-net:53",
+      "source_url": "https://www.shikaoi.net/detail/53",
+      "retrieved_at": "2026-12-19",
+      "name": "然別峡",
+      "lat": 43.31756538959349,
+      "lng": 143.04207455596932,
+      "address": null,
+      "phones": [],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "see"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:55",
+      "source_url": "https://www.shikaoi.net/detail/55",
+      "retrieved_at": "2026-12-19",
+      "name": "Cafe Mahalo",
+      "lat": 43.098660085216636,
+      "lng": 142.99428630850323,
+      "address": "北海道河東郡鹿追町東町2丁目6",
+      "phones": [
+        "0156-66-3678"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/mahalo.shikaoi/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 5
+    },
+    {
+      "source_id": "shikaoi-net:60",
+      "source_url": "https://www.shikaoi.net/detail/60",
+      "retrieved_at": "2026-12-19",
+      "name": "鹿追チーズ工房",
+      "lat": 43.16465890668903,
+      "lng": 143.02383285245904,
+      "address": "北海道河東郡鹿追町瓜幕南2丁目２６番の２",
+      "phones": [
+        "01566-7-2537"
+      ],
+      "official_url": "http://www.shikaoi-cheese.com/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "shop"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 1
+    },
+    {
+      "source_id": "shikaoi-net:61",
+      "source_url": "https://www.shikaoi.net/detail/61",
+      "retrieved_at": "2026-12-19",
+      "name": "然別湖温泉",
+      "lat": 43.273634511955485,
+      "lng": 143.10544308505067,
+      "address": "北海道河東郡鹿追町然別湖畔",
+      "phones": [],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "onsen"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 1
+    },
+    {
+      "source_id": "shikaoi-net:63",
+      "source_url": "https://www.shikaoi.net/detail/63",
+      "retrieved_at": "2026-12-19",
+      "name": "しかりべつ川公園パークゴルフ場",
+      "lat": 43.09908899317774,
+      "lng": 142.98071634254464,
+      "address": "北海道河東郡鹿追町元町3丁目15番地1",
+      "phones": [
+        "0156-66-2311"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 3
+    },
+    {
+      "source_id": "shikaoi-net:65",
+      "source_url": "https://www.shikaoi.net/detail/65",
+      "retrieved_at": "2026-12-19",
+      "name": "おすすめウォーキングコース【桜並木の遊歩道】",
+      "lat": 43.128,
+      "lng": 142.98,
+      "address": "鹿追町観光協会",
+      "phones": [
+        "0156-66-4034"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "see",
+        "event"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:66",
+      "source_url": "https://www.shikaoi.net/detail/66",
+      "retrieved_at": "2026-12-19",
+      "name": "ランチ＆カフェ えんじゅ",
+      "lat": 43.10560645766062,
+      "lng": 142.9836989589692,
+      "address": "北海道河東郡鹿追町泉町１丁目２１",
+      "phones": [
+        "0156-66-1010"
+      ],
+      "official_url": "http://art-fukuhara.jp/salon/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:67",
+      "source_url": "https://www.shikaoi.net/detail/67",
+      "retrieved_at": "2026-12-19",
+      "name": "ホクレンガソリンスタンド鹿追店",
+      "lat": 43.108363637616414,
+      "lng": 142.98367213687905,
+      "address": "北海道河東郡鹿追町西町４丁目",
+      "phones": [
+        "0156-66-2430"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "shop"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:68",
+      "source_url": "https://www.shikaoi.net/detail/68",
+      "retrieved_at": "2026-12-19",
+      "name": "Aコープ鹿追店",
+      "lat": 43.10671825450485,
+      "lng": 142.9926045634509,
+      "address": "北海道河東郡鹿追町新町４丁目",
+      "phones": [
+        "0156-66-2250"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/acoop.shikaoi",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "shop"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 1
+    },
+    {
+      "source_id": "shikaoi-net:69",
+      "source_url": "https://www.shikaoi.net/detail/69",
+      "retrieved_at": "2026-12-19",
+      "name": "マッシングワークス",
+      "lat": 43.18855921699516,
+      "lng": 143.00806749842175,
+      "address": "北海道河東郡鹿追町瓜幕西31線25",
+      "phones": [
+        "080-3232-8119"
+      ],
+      "official_url": "http://www.mushingworks.com",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/mushingworks",
+        "https://www.instagram.com/mushingworks/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:70",
+      "source_url": "https://www.shikaoi.net/detail/70",
+      "retrieved_at": "2026-12-19",
+      "name": "しかりべつ湖コタン",
+      "lat": 43.272245018448366,
+      "lng": 143.10447681925305,
+      "address": "北海道河東郡鹿追町然別湖畔",
+      "phones": [
+        "0156-69-8181"
+      ],
+      "official_url": "https://kotan.jp",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "event"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:72",
+      "source_url": "https://www.shikaoi.net/detail/72",
+      "retrieved_at": "2026-12-19",
+      "name": "村瀬ファーム［ファームステイ］",
+      "lat": 43.134806,
+      "lng": 143.042778,
+      "address": "北海道河東郡鹿追町北鹿追北11線3番地7",
+      "phones": [
+        "090-4498-5783（受付時間 9:00〜17:00）"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "stay"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:73",
+      "source_url": "https://www.shikaoi.net/detail/73",
+      "retrieved_at": "2026-12-19",
+      "name": "自家製酵母パン カモク堂",
+      "lat": 43.097658,
+      "lng": 142.993077,
+      "address": "北海道河東郡 鹿追町東町2丁目6番地60",
+      "phones": [
+        "0156-67-7033"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.instagram.com/kamokudo_681/",
+        "https://www.facebook.com/kamokudo56",
+        "https://www.instagram.com/kamokudo_681/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat",
+        "shop"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:74",
+      "source_url": "https://www.shikaoi.net/detail/74",
+      "retrieved_at": "2026-12-19",
+      "name": "然別峡 かんの温泉",
+      "lat": 43.325309,
+      "lng": 143.047242,
+      "address": "北海道河東郡鹿追町字然別国有林145林班",
+      "phones": [
+        "050-1721-9098"
+      ],
+      "official_url": "http://www.kanno-onsen.com/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/kannoonsen",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "stay",
+        "onsen"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 6
+    },
+    {
+      "source_id": "shikaoi-net:76",
+      "source_url": "https://www.shikaoi.net/detail/76",
+      "retrieved_at": "2026-12-19",
+      "name": "鹿追ソーセージファクトリー",
+      "lat": 43.090164,
+      "lng": 142.982854,
+      "address": "北海道河東郡鹿追町柏ヶ丘 2-15",
+      "phones": [
+        "0156‐66‐1121"
+      ],
+      "official_url": "https://shikaoisausagefactory.amebaownd.com",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoisausagefactory/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "shop"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:78",
+      "source_url": "https://www.shikaoi.net/detail/78",
+      "retrieved_at": "2026-12-19",
+      "name": "Bell Veggy",
+      "lat": 43.167154,
+      "lng": 143.017168,
+      "address": "北海道河東郡鹿追町瓜幕西２９線２２-１８",
+      "phones": [
+        "0156-67-2286"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.instagram.com/bellveggy/",
+        "https://www.instagram.com/bellveggy/",
+        "https://www.facebook.com/bellveggy/",
+        "https://www.instagram.com/bellveggy/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:79",
+      "source_url": "https://www.shikaoi.net/detail/79",
+      "retrieved_at": "2026-12-19",
+      "name": "Cafe mubanchi",
+      "lat": 43.273527,
+      "lng": 143.104775,
+      "address": "北海道河東郡鹿追町北瓜幕無番地然別湖畔",
+      "phones": [
+        "0156-67-2992"
+      ],
+      "official_url": "https://www.nature-center.jp/mubanchi.html",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:81",
+      "source_url": "https://www.shikaoi.net/detail/81",
+      "retrieved_at": "2026-12-19",
+      "name": "浅野青果",
+      "lat": 43.101947,
+      "lng": 142.98173,
+      "address": "北海道河東郡鹿追町元町４ー１０",
+      "phones": [
+        "0156-66-2256"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "shop"
+      ],
+      "furusato_listed": true,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:82",
+      "source_url": "https://www.shikaoi.net/detail/82",
+      "retrieved_at": "2026-12-19",
+      "name": "Bed&Breakfast  白樺と風",
+      "lat": 43.157668,
+      "lng": 143.018802,
+      "address": "北海道河東郡鹿追町笹川北１５線８−１２ 白樺林の中",
+      "phones": [
+        "090-7584-1131"
+      ],
+      "official_url": "https://www.chillnn.com/19b351e66563ac",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.instagram.com/shirakabatokaze/",
+        "https://www.instagram.com/shirakabatokaze/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "stay"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 1
+    },
+    {
+      "source_id": "shikaoi-net:83",
+      "source_url": "https://www.shikaoi.net/detail/83",
+      "retrieved_at": "2026-12-19",
+      "name": "レストラン&コテージ カントリーパパ",
+      "lat": 43.11574,
+      "lng": 142.983801,
+      "address": "北海道河東郡鹿追町鹿追北５線11-1",
+      "phones": [
+        "0156-66-2888"
+      ],
+      "official_url": "https://www.countrypapa.com",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/countypapa/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "stay",
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 6
+    },
+    {
+      "source_id": "shikaoi-net:85",
+      "source_url": "https://www.shikaoi.net/detail/85",
+      "retrieved_at": "2026-12-19",
+      "name": "マインファーム",
+      "lat": 43.163874111759284,
+      "lng": 143.00437823631714,
+      "address": "北海道河東郡鹿追町瓜幕西３０線２０番地１５",
+      "phones": [
+        "0156-69-8015"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:86",
+      "source_url": "https://www.shikaoi.net/detail/86",
+      "retrieved_at": "2026-12-19",
+      "name": "二善",
+      "lat": 43.099813,
+      "lng": 142.98644,
+      "address": "鹿追町元町1丁目10",
+      "phones": [
+        "0156-66-2441"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.instagram.com/nizen.hayashi",
+        "https://www.instagram.com/nizen.hayashi",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 4
+    },
+    {
+      "source_id": "shikaoi-net:87",
+      "source_url": "https://www.shikaoi.net/detail/87",
+      "retrieved_at": "2026-12-19",
+      "name": "焼肉 まるよし",
+      "lat": 43.099597,
+      "lng": 142.986581,
+      "address": "北海道河東郡鹿追町元町1丁目5",
+      "phones": [
+        "0156-66-2019"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:88",
+      "source_url": "https://www.shikaoi.net/detail/88",
+      "retrieved_at": "2026-12-19",
+      "name": "トマルカフェ鹿追",
+      "lat": 43.091073,
+      "lng": 142.982458,
+      "address": "鹿追町柏ケ丘2丁目14番地",
+      "phones": [
+        "090-7583-8927"
+      ],
+      "official_url": "https://tomaru-cafe-shikaoi.com",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "stay"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 3
+    },
+    {
+      "source_id": "shikaoi-net:89",
+      "source_url": "https://www.shikaoi.net/detail/89",
+      "retrieved_at": "2026-12-19",
+      "name": "株式会社 雪あかり［十勝放牧黒豚］",
+      "lat": 43.126403,
+      "lng": 142.99,
+      "address": "鹿追町笹川北8-10",
+      "phones": [
+        "0156-66-3184"
+      ],
+      "official_url": "https://yukiakari-tokachi.com",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/yukiakari.tokachi",
+        "https://www.instagram.com/tokachigrazingpork/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "shop"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 4
+    },
+    {
+      "source_id": "shikaoi-net:91",
+      "source_url": "https://www.shikaoi.net/detail/91",
+      "retrieved_at": "2026-12-19",
+      "name": "",
+      "lat": 43.18741,
+      "lng": 143.0437,
+      "address": null,
+      "phones": [],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:92",
+      "source_url": "https://www.shikaoi.net/detail/92",
+      "retrieved_at": "2026-12-19",
+      "name": "居酒屋　新町",
+      "lat": 43.101070581000656,
+      "lng": 142.9905618463078,
+      "address": "北海道河東郡鹿追町新町１丁目７",
+      "phones": [
+        "0156-66-3656"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:93",
+      "source_url": "https://www.shikaoi.net/detail/93",
+      "retrieved_at": "2026-12-19",
+      "name": "スナック麗",
+      "lat": 43.10067945647573,
+      "lng": 142.99099503410022,
+      "address": "北海道河東郡鹿追町新町１丁目４６－１",
+      "phones": [
+        "0156-69-7807"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:94",
+      "source_url": "https://www.shikaoi.net/detail/94",
+      "retrieved_at": "2026-12-19",
+      "name": "そば かとう",
+      "lat": 43.09745618690543,
+      "lng": 142.98789094559785,
+      "address": "北海道河東郡鹿追町南町２丁目６番地1",
+      "phones": [
+        "0156-67-7270"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.instagram.com/shikaoi.soba_katou?igsh=YTlrNmJvMDYybTN1",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 4
+    },
+    {
+      "source_id": "shikaoi-net:95",
+      "source_url": "https://www.shikaoi.net/detail/95",
+      "retrieved_at": "2026-12-19",
+      "name": "ぼうず山",
+      "lat": 43.17798378522936,
+      "lng": 143.0718771730334,
+      "address": "北海道河東郡鹿追町中瓜幕21線26",
+      "phones": [
+        "090-1386-6625"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:96",
+      "source_url": "https://www.shikaoi.net/detail/96",
+      "retrieved_at": "2026-12-19",
+      "name": "カフェ・ギャラリー はれる家",
+      "lat": 43.10286450906115,
+      "lng": 142.99110742647142,
+      "address": "北海道河東郡鹿追町新町1丁目26−1",
+      "phones": [
+        "070-5609-7598"
+      ],
+      "official_url": null,
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [],
+      "furusato_listed": false,
+      "info_line_count": 4
+    },
+    {
+      "source_id": "shikaoi-net:97",
+      "source_url": "https://www.shikaoi.net/detail/97",
+      "retrieved_at": "2026-12-19",
+      "name": "熊酒場2丁目店",
+      "lat": 43.16794966448247,
+      "lng": 143.02528981101983,
+      "address": "北海道河東郡鹿追町瓜幕西2-8",
+      "phones": [],
+      "official_url": "https://x.gd/miQQs",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:98",
+      "source_url": "https://www.shikaoi.net/detail/98",
+      "retrieved_at": "2026-12-19",
+      "name": "カントリーファーマーズ藤田牧場",
+      "lat": 43.18650780849803,
+      "lng": 143.02669748831852,
+      "address": "〒081-0341 北海道河東郡鹿追町瓜幕西２８−２６−５",
+      "phones": [],
+      "official_url": "https://www.fujitafarm.com",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/countryfarmersfujitafarm",
+        "https://www.instagram.com/country.fujitafarm/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "play",
+        "see",
+        "stay"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 0
+    },
+    {
+      "source_id": "shikaoi-net:99",
+      "source_url": "https://www.shikaoi.net/detail/99",
+      "retrieved_at": "2026-12-19",
+      "name": "鹿追窯",
+      "lat": 43.09748888785839,
+      "lng": 142.99022225006746,
+      "address": "北海道河東郡鹿追町東町３丁目２(鹿追町陶芸工作館)",
+      "phones": [
+        "0156-66-3738"
+      ],
+      "official_url": "https://www.youtube.com/embed/TsZZJuINxGQ?si=g3DaS9GG-DbvzWxE?version=3&amp;hl=ja_JP&amp;rel=0&amp;autoplay=1",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "shop"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 2
+    },
+    {
+      "source_id": "shikaoi-net:100",
+      "source_url": "https://www.shikaoi.net/detail/100",
+      "retrieved_at": "2026-12-19",
+      "name": "Pika Shikaoi",
+      "lat": 43.10459032188272,
+      "lng": 142.99067837706124,
+      "address": "北海道鹿追町仲町2丁目32",
+      "phones": [],
+      "official_url": "https://pika-shikaoi.jp/",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "stay"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 4
+    },
+    {
+      "source_id": "shikaoi-net:101",
+      "source_url": "https://www.shikaoi.net/detail/101",
+      "retrieved_at": "2026-12-19",
+      "name": "CAFEおしゃべりな写真館",
+      "lat": 43.10349700019742,
+      "lng": 142.99138158650834,
+      "address": "北海道河東郡鹿追町新町2丁目4-1",
+      "phones": [],
+      "official_url": "https://warabifilm.co.jp",
+      "sns": [
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/",
+        "https://www.facebook.com/shikaoi/",
+        "https://www.instagram.com/shikaoi_kankoukyoukai/"
+      ],
+      "site_categories": [
+        "eat"
+      ],
+      "furusato_listed": false,
+      "info_line_count": 3
+    }
+  ],
+  "note": "施設紹介文・営業情報の本文は著作物のため保存しない（行数のみ記録）。内容は source_url の原ページで確認する。"
+}

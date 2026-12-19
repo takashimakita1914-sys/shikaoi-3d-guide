@@ -1,0 +1,1 @@
+{ "name": "SHIKAOI 3D GUIDE", "short_name": "鹿追ガイド", "start_url": "./?kiosk=1", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#F7F8F6", "theme_color": "#173D32", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

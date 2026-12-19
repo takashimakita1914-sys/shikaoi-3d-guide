@@ -1,0 +1,52 @@
+import type { Mode } from './route.ts';
+
+export interface ShareParams { to: string; mode?: Mode; course?: string | null; lang?: 'ja' | 'en' }
+
+const ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const MODES: Mode[] = ['car', 'walk', 'bike'];
+
+/** スマホ引継ぎ用URL。施設ID・移動手段・言語のみ。個人情報・トークンは含めない。 */
+export function buildShareUrl(baseUrl: string, p: ShareParams): string {
+  if (!ID_RE.test(p.to)) throw new Error('invalid place id');
+  const u = new URL(baseUrl.replace(/\/+$/, '') + '/');
+  u.hash = '';
+  const q = new URLSearchParams({ to: p.to });
+  if (p.mode && MODES.includes(p.mode)) q.set('mode', p.mode);
+  if (p.course && ID_RE.test(p.course)) q.set('course', p.course);
+  if (p.lang) q.set('lang', p.lang);
+  q.set('src', 'qr');
+  return `${u.toString()}#/go?${q.toString()}`;
+}
+
+/** 共有URL（hash 部分）を検証つきで復元 */
+export function parseShareHash(hash: string): ShareParams | null {
+  const m = hash.match(/^#\/go\?(.*)$/);
+  if (!m) return null;
+  const q = new URLSearchParams(m[1]);
+  const to = q.get('to') ?? '';
+  if (!ID_RE.test(to)) return null;
+  const mode = q.get('mode') as Mode | null;
+  const lang = q.get('lang');
+  const course = q.get('course');
+  return {
+    to,
+    mode: mode && MODES.includes(mode) ? mode : undefined,
+    course: course && ID_RE.test(course) ? course : null,
+    lang: lang === 'en' ? 'en' : lang === 'ja' ? 'ja' : undefined,
+  };
+}
+
+const GMODE: Record<Mode, string> = { car: 'driving', walk: 'walking', bike: 'bicycling' };
+const AMODE: Record<Mode, string> = { car: 'd', walk: 'w', bike: 'd' };
+
+export function googleMapsDirUrl(dest: { lat: number; lng: number }, mode: Mode, origin?: { lat: number; lng: number } | null): string {
+  const q = new URLSearchParams({ api: '1', destination: `${dest.lat},${dest.lng}`, travelmode: GMODE[mode] });
+  if (origin) q.set('origin', `${origin.lat},${origin.lng}`);
+  return `https://www.google.com/maps/dir/?${q.toString()}`;
+}
+
+export function appleMapsDirUrl(dest: { lat: number; lng: number }, mode: Mode, name?: string): string {
+  const q = new URLSearchParams({ daddr: `${dest.lat},${dest.lng}`, dirflg: AMODE[mode] });
+  if (name) q.set('q', name);
+  return `https://maps.apple.com/?${q.toString()}`;
+}
