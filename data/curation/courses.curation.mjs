@@ -1,11 +1,12 @@
 // モデルコース（案）。掲載中の施設だけで組み、移動時間は道路データで計算する（直線は使わない）。
 // status: 'review'＝発注者・観光協会の確認前（案内画面には出さず、?preview=1 のときだけ表示）。確認後に 'published'。
+// 2026-12-21：3コースとも発注者の承認により公開。
 // 文言は [ja, en, zh-Hant, zh-Hans, ko]。営業日・季節の注意は各施設の営業時間から画面で判定して表示する。
 // 作成 2026-12-20
 
 export const COURSES = [
   {
-    id: 'lake-drive', status: 'review', mode: 'car',
+    id: 'lake-drive', status: 'published', mode: 'car',
     title: ['天空の湖・然別湖ドライブ', 'Drive to Lake Shikaribetsu, the "lake in the sky"', '天空之湖・然別湖自駕', '天空之湖・然别湖自驾', '하늘의 호수・시카리베쓰호 드라이브'],
     summary: ['展望台で十勝平野を見下ろし、標高約800mの然別湖へ。湖畔の温泉で日帰り入浴。',
       'See the Tokachi Plain from a lookout, then head up to Lake Shikaribetsu (about 800 m). Finish with a day-use lakeside hot spring.',
@@ -19,7 +20,7 @@ export const COURSES = [
     ],
   },
   {
-    id: 'town-art-sweets', status: 'review', mode: 'car',
+    id: 'town-art-sweets', status: 'published', mode: 'car',
     title: ['まちなかアートとスイーツ', 'Art and sweets in town', '市區藝術與甜點', '市区艺术与甜点', '시내 아트와 디저트'],
     summary: ['美術館で絵画を鑑賞し、併設のカフェでランチ。十勝の素材のケーキを味わい、道の駅でおみやげを。',
       'Enjoy paintings at the art museum and lunch at its café, taste cakes made with Tokachi ingredients, then shop for souvenirs at the roadside station.',
@@ -34,7 +35,7 @@ export const COURSES = [
     ],
   },
   {
-    id: 'urimaku-horse-farm', status: 'review', mode: 'car',
+    id: 'urimaku-horse-farm', status: 'published', mode: 'car',
     title: ['瓜幕 馬と牧場めぐり', 'Horses and farms of Urimaku', '瓜幕 馬與牧場之旅', '瓜幕 马与牧场之旅', '우리마쿠 말과 목장 둘러보기'],
     summary: ['馬の道の駅とライディングパーク、酪農家のファームレストラン、湧き水のチーズ工房をめぐる。',
       "Visit the horse-themed roadside station and riding park, a dairy farm's restaurant, and a cheese workshop using spring water.",

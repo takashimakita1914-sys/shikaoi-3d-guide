@@ -166,7 +166,7 @@
 | 3 | 食材マーク（多言語） | 済：`scripts/lib/menu-marks.mjs`・`src/domain/marks.ts`。品名からの推定なので注意文を併記 |
 | 4 | 季節営業の自動表示 | 済：`hours.seasonalOpen`。CalCal（12〜4月）に適用 |
 | 5 | Pages 版で使える管理画面 | 未着手：常時動くサーバー（DB・認証）が必要で、費用と運用者の決定が要る。現状は管理画面（ローカル/社内サーバー）＋データ反映→Pages 公開 |
-| 6 | モデルコース | 済（案3件・確認待ち）：`data/curation/courses.curation.mjs`、`src/ui/panels/Courses.tsx`。`status:'published'` にすると全端末に表示 |
+| 6 | モデルコース | 済（3件公開、2026-12-21 発注者承認）：`data/curation/courses.curation.mjs`、`src/ui/panels/Courses.tsx`。`status:'published'` にすると全端末に表示 |
 | 7 | 道路・天気の注意 | 保留：公式の道路情報・気象情報の配信元がこの環境の通信許可先になく、取得できない。推測では出さない。通行止め等は既存の「規制」データ（管理画面）で職員が登録可能 |
 | 8 | 利用状況 | 済（端末ごと）：`#/stats`。全端末の集計はサーバー版の分析画面 |
 

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T06:50:07.756Z",
+ "generated_at": "2026-12-20T07:13:39.689Z",
  "data_version": 1,
  "places": [
   {
@@ -22431,7 +22431,7 @@
  "courses": [
   {
    "id": "lake-drive",
-   "status": "review",
+   "status": "published",
    "mode": "car",
    "title": [
     "天空の湖・然別湖ドライブ",
@@ -22471,7 +22471,7 @@
   },
   {
    "id": "town-art-sweets",
-   "status": "review",
+   "status": "published",
    "mode": "car",
    "title": [
     "まちなかアートとスイーツ",
@@ -22515,7 +22515,7 @@
   },
   {
    "id": "urimaku-horse-farm",
-   "status": "review",
+   "status": "published",
    "mode": "car",
    "title": [
     "瓜幕 馬と牧場めぐり",

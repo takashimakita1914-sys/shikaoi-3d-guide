@@ -207,14 +207,13 @@ test('利用状況（管理用 #/stats）：この端末で数えた回数を表
   await expect(page.getByTestId('stats')).toContainText('大阪屋');
 });
 
-test('モデルコース：確認前は通常表示せず、プレビューで所要時間と道路経路・QRを出す', async ({ page }) => {
+test('モデルコース：公開済みの3コースを表示し、所要時間と道路経路・経由地QRを出す', async ({ page }) => {
   await page.goto(`/?now=${NOW}#/courses`);
-  await expect(page.locator('[data-course]')).toHaveCount(0);
-  await page.goto(`/?now=${NOW}&preview=1#/courses`);
   await expect(page.locator('[data-course]')).toHaveCount(3);
+  await expect(page.locator('.badge-draft')).toHaveCount(0);
   await page.locator('[data-course="lake-drive"]').click();
   await expect(page.getByTestId('course-detail')).toContainText('然別湖');
-  await expect(page.getByTestId('course-draft')).toBeVisible();
+  await expect(page.getByTestId('course-draft')).toHaveCount(0);
   await expect(page.getByTestId('course-total')).toContainText('時間', { timeout: 30_000 });
   await expect(page.locator('.map[data-route="drawn"]')).toHaveCount(1, { timeout: 15_000 });
   await page.waitForTimeout(3500);
@@ -223,5 +222,4 @@ test('モデルコース：確認前は通常表示せず、プレビューで�
   await expect(page.getByTestId('qr-modal')).toBeVisible();
   const url = await page.getByTestId('qr-url').textContent();
   expect(url).toContain('waypoints=');
-  await page.evaluate(() => localStorage.removeItem('shikaoi.preview'));
 });

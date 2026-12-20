@@ -28,10 +28,12 @@ export function seedIfEmpty(store: Store, opts: { bundlePath?: string; quiet?: b
     });
     if (!opts.quiet) console.log(`[seed] 初期データを投入しました（施設 ${b.places.length}件）`);
   }
-  // モデルコース（後から追加した項目）。既存DBにも未登録なら初期データから入れる
-  if (!store.getSetting('courses')) {
+  // モデルコース：管理画面では編集しないため、起動時に初期データ（data/curation/courses.curation.mjs 由来）と同期する
+  {
     const b = JSON.parse(readFileSync(opts.bundlePath ?? join(ROOT, 'data/seed/bundle.json'), 'utf8')) as PublicBundle;
-    if (b.courses?.length) store.db.prepare('INSERT INTO settings (key, data) VALUES (?, ?) ON CONFLICT(key) DO NOTHING').run('courses', JSON.stringify(b.courses));
+    const body = JSON.stringify(b.courses ?? []);
+    const cur = store.db.prepare('SELECT data FROM settings WHERE key = ?').get('courses') as { data: string } | undefined;
+    if (cur?.data !== body) store.db.prepare('INSERT INTO settings (key, data) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET data=excluded.data').run('courses', body);
   }
   if (!users) {
     const auth = new Auth(store);
