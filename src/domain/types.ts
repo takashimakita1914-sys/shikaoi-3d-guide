@@ -108,6 +108,7 @@ export interface Place {
   fees?: { label: string; yen: number }[] | null;
   walk_only?: boolean;     // 車で到達できない（徒歩のみ）
   notice?: string | null;  // 重要なお知らせ（休館など）
+  hidden?: boolean;  // 案内画面に表示しない（発注者の選択。データは残し、管理画面からは見える）
   media: MediaRef[];
   i18n?: I18nText<'name' | 'summary'>;
   source: SourceRef;

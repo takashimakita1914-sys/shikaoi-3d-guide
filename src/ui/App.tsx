@@ -17,6 +17,8 @@ import { MobileGo } from './panels/MobileGo.tsx';
 import { MobileMenu } from './panels/MobileMenu.tsx';
 import { PositionEditor } from './panels/PositionEditor.tsx';
 import { Signage } from './Signage.tsx';
+
+const VIS_KEY = 'shikaoi.visibility';
 import { QrModal } from './QrModal.tsx';
 
 function parseHash(): { path: string; query: URLSearchParams } {
@@ -112,7 +114,18 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
     return () => clearInterval(t);
   }, [idle]);
 
-  const placeById = useMemo(() => new Map(bundle.places.filter((p) => p.publication_status === 'published').map((p) => [p.id, p])), [bundle]);
+  const allPlaceById = useMemo(() => new Map(bundle.places.filter((p) => p.publication_status === 'published').map((p) => [p.id, p])), [bundle]);
+  // 表示・非表示：データの hidden に、この端末での切り替え（管理用の画面）を重ねる
+  const [visOverride, setVisOverride] = useState<Record<string, boolean>>(() => { try { return JSON.parse(localStorage.getItem(VIS_KEY) ?? '{}') as Record<string, boolean>; } catch { return {}; } });
+  useEffect(() => { try { localStorage.setItem(VIS_KEY, JSON.stringify(visOverride)); } catch { /* noop */ } }, [visOverride]);
+  const isHidden = useCallback((id: string) => { const o = visOverride[id]; return o === undefined ? !!allPlaceById.get(id)?.hidden : !o; }, [visOverride, allPlaceById]);
+  const setShown = useCallback((id: string, shown: boolean | null) => setVisOverride((v) => {
+    const n = { ...v };
+    if (shown === null || shown === !allPlaceById.get(id)?.hidden) delete n[id]; else n[id] = shown;
+    return n;
+  }), [allPlaceById]);
+  const viewBundle = useMemo(() => (bundle.places.some((p) => isHidden(p.id)) ? { ...bundle, places: bundle.places.filter((p) => !isHidden(p.id)) } : bundle), [bundle, isHidden]);
+  const placeById = useMemo(() => new Map([...allPlaceById].filter(([id]) => !isHidden(id))), [allPlaceById, isHidden]);
   const origin = useMemo<AppCtx['origin']>(() => {
     if (!isKiosk && gps) return { ...gps, label: T.myLocation, kind: 'gps' };
     const o = bundle.kiosk.origin;
@@ -165,7 +178,7 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
   }, [placeById]);
 
   const ctx: AppCtx = {
-    bundle, placeById, locale, T, now, mode: appMode, origin, online, syncedAt, dataFrom: from,
+    bundle: viewBundle, placeById, allPlaceById, isHidden, setShown, visOverride, locale, T, now, mode: appMode, origin, online, syncedAt, dataFrom: from,
     path: route.path, query: route.query, go, back, search, setSearch,
     highlight: (ids) => setHighlightIds(ids ? new Set(ids) : null),
     select, selectedId, map: mapRef, mapOk, route: routeState, setRoute,
@@ -201,7 +214,8 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
     case 'pos': panel = <PositionEditor />; break; // 管理用：ピンの位置調整（リンクなし）
     default: panel = <Home />;
   }
-  const visiblePlaces = useMemo(() => [...placeById.values()], [placeById]);
+  // 管理用の画面では非表示の施設も地図に出す（位置の確認・表示の切り替えのため）
+  const visiblePlaces = useMemo(() => [...(route.path === '/pos' ? allPlaceById : placeById).values()], [placeById, allPlaceById, route.path]);
   const listFallback = !mapOk;
   const activeBottom = BOTTOM.find((b) => route.path.startsWith(b.path) || (b.key === 'gourmet' && (route.path.startsWith('/results'))))?.key;
 

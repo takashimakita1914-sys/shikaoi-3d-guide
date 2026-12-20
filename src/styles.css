@@ -646,3 +646,12 @@ a { color: var(--lake); }
 .pos-row.is-moved .pos-state { color: var(--route); }
 .pos-okbtn { flex: none; padding: 0 14px; border-radius: var(--radius-sm); border: 0; background: var(--ok); color: #fff; font-size: 14px; font-weight: 800; }
 .pos-group { margin-bottom: 6px; }
+.pos-vis { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 64px; min-height: 52px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ok); font-size: 12px; font-weight: 800; }
+.pos-vis-knob { position: relative; width: 40px; height: 22px; border-radius: 11px; background: var(--ok); transition: background .2s; }
+.pos-vis-knob::after { content: ''; position: absolute; top: 3px; left: 21px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .2s; }
+.pos-vis[aria-checked="false"] { color: var(--ink-3); }
+.pos-vis[aria-checked="false"] .pos-vis-knob { background: #B9B5AA; }
+.pos-vis[aria-checked="false"] .pos-vis-knob::after { left: 3px; }
+.pos-vis.is-changed .pos-vis-label::after { content: '＊'; }
+.pos-row.is-hidden .pos-pick { opacity: .55; }
+.pos-vis-sum { margin: 4px 0 8px; font-size: 14px; }

@@ -13,6 +13,13 @@ export interface RouteState { placeId: string; mode: Mode; result: RouteResult |
 export interface AppCtx {
   bundle: PublicBundle;
   placeById: Map<string, Place>;
+  /** 非表示のものも含む公開中の全施設（管理用の画面で使う） */
+  allPlaceById: Map<string, Place>;
+  /** 表示・非表示：データの設定に、この端末での切り替えを重ねたもの */
+  isHidden(id: string): boolean;
+  /** この端末での表示切り替え（null でデータの設定に戻す） */
+  setShown(id: string, shown: boolean | null): void;
+  visOverride: Record<string, boolean>;
   locale: Locale;
   T: Dict;
   now: Date;

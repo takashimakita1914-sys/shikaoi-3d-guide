@@ -157,16 +157,41 @@ test('位置調整（管理用 #/pos）：ご指摘のお店を選べ、デー�
   await page.goto(`/?now=${NOW}#/pos`);
   await expect(page.getByTestId('pos-editor')).toBeVisible();
   // 全施設が並び、反映済みの施設は確認済みとして数える
-  await expect(page.locator('.pos-pick')).toHaveCount(69);
+  await expect(page.locator('.pos-pick')).toHaveCount(70);
   await expect(page.locator('.pos-row.is-done .pos-pick[data-id="osakaya"]')).toBeVisible();
-  await expect(page.getByTestId('pos-progress')).toContainText('確認 10 / 69');
+  await expect(page.getByTestId('pos-progress')).toContainText('確認 65 / 70');
   await expect(page.getByTestId('pos-out')).toHaveValue(/まだ確認した施設はありません/);
-  await page.locator('.pos-pick[data-id="hananeko-bakery"]').click();
-  await expect(page.locator('.pos-row.is-on')).toContainText('花ねこパン屋');
+  await page.locator('.pos-pick[data-id="senjo-kuzure"]').click();
+  await expect(page.locator('.pos-row.is-on')).toContainText('千畳くずれ');
   // 「この位置でOK」で確認済みにし、書き出しに含める
   await page.getByTestId('pos-ok').click();
-  await expect(page.getByTestId('pos-out')).toHaveValue(/hananeko-bakery OK/);
-  await expect(page.getByTestId('pos-progress')).toContainText('確認 11 / 69');
+  await expect(page.getByTestId('pos-out')).toHaveValue(/senjo-kuzure OK/);
+  await expect(page.getByTestId('pos-progress')).toContainText('確認 66 / 70');
   // 位置調整中はピンを押しても施設詳細へ移らない
   await expect(page).toHaveURL(/#\/pos$/);
+});
+
+test('スポットの管理（#/pos）：非表示にしたスポットは案内画面に出ず、表示に戻せる', async ({ page }) => {
+  await page.goto(`/?now=${NOW}#/place/osakaya`);
+  await expect(page.getByTestId('menu')).toBeVisible();
+  await page.goto(`/?now=${NOW}#/pos`);
+  await expect(page.getByTestId('pos-vis-sum')).toContainText('非表示 0 件');
+  const sw = page.locator('[data-testid="pos-vis"][data-id="osakaya"]');
+  await expect(sw).toHaveAttribute('aria-checked', 'true');
+  await sw.click();
+  await expect(sw).toHaveAttribute('aria-checked', 'false');
+  await expect(page.getByTestId('pos-vis-sum')).toContainText('非表示 1 件');
+  await expect(page.getByTestId('pos-out')).toHaveValue(/osakaya 非表示/);
+  // 管理画面には残る（表示に戻せる）が、案内画面では見つからない
+  await expect(page.locator('.pos-pick[data-id="osakaya"]')).toBeVisible();
+  await page.goto(`/?now=${NOW}#/place/osakaya`);
+  await expect(page.getByTestId('menu')).toHaveCount(0);
+  // 再読み込み後も保たれ、表示に戻すと書き出しからも消える
+  await page.goto(`/?now=${NOW}#/pos`);
+  await expect(sw).toHaveAttribute('aria-checked', 'false');
+  await sw.click();
+  await expect(page.getByTestId('pos-vis-sum')).toContainText('非表示 0 件');
+  await expect(page.getByTestId('pos-out')).not.toHaveValue(/osakaya/);
+  await page.goto(`/?now=${NOW}#/place/osakaya`);
+  await expect(page.getByTestId('menu')).toBeVisible();
 });

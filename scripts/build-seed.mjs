@@ -97,6 +97,7 @@ for (const it of extract.items) {
     furusato_listed: it.furusato_listed,
     stay_minutes: c.stay_minutes,
     notice: c.notice ?? null,
+    hidden: c.hidden ?? false,
     media: mediaOf(c.id, it.name),
     i18n: i18nOf(TR.places[c.id]),
     source: { id: it.source_id, url: it.source_url, publisher: '鹿追町観光協会', retrieved_at: it.retrieved_at },
