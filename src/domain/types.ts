@@ -52,13 +52,16 @@ export interface HoursSpec {
   note?: string;                 // 補足（例: 麺がなくなり次第終了）
 }
 
+export type MenuMark = 'pork' | 'beef' | 'chicken' | 'lamb' | 'venison' | 'seafood' | 'alcohol' | 'spicy' | 'soba';
+
 export interface MenuItem {
   id: string;
   name: string;
   food: string[];          // food category ids
   price_yen: number | null; // 未確認は null
   price_checked_at?: string | null;
-  draft?: boolean;           // 店舗確認前の下書き（掲載写真などから作成）。価格は公開しない
+  draft?: boolean;
+  marks?: MenuMark[];        // 主な食材・注意（目安。含むものだけ示す。アレルギー表示ではない）           // 店舗確認前の下書き（掲載写真などから作成）。価格は公開しない
   meal?: ('breakfast' | 'lunch' | 'dinner' | 'cafe')[];
   note?: string;
   section?: string;          // メニュー内の区分（例：定食・麺類・ドリンク）
@@ -252,6 +255,17 @@ export interface KioskSettings {
 
 export interface FoodCategory { id: string; label: string; label_en: string; label_i18n?: Partial<Record<ExtraLocale, string>>; icon: string; synonyms: string[]; group: 'meal' | 'sweets' | 'drink' | 'style' }
 
+/** モデルコース。文言は [ja, en, zh-Hant, zh-Hans, ko] */
+export type Text5 = [string, string, string, string, string];
+export interface Course {
+  id: string;
+  status: 'review' | 'published' | 'archived'; // review＝確認前（プレビュー時だけ表示）
+  mode: 'car' | 'walk' | 'bike';
+  title: Text5;
+  summary: Text5;
+  stops: { place_id: string; stay_min: number; note?: Text5 }[];
+}
+
 export interface PublicBundle {
   generated_at: string;
   data_version: number;
@@ -260,6 +274,7 @@ export interface PublicBundle {
   events: EventInfo[];
   gifts: ReturnGift[];
   signage: SignageItem[];
+  courses?: Course[];
   alerts: Alert[];
   restrictions: RoadRestriction[];
   kiosk: KioskSettings;

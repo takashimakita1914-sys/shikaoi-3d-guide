@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../ctx.tsx';
-import { Icon, PanelHeader, Photo, PlaceThumb, SourceNote, StatusBadge, menuText, orderedPhotos, pickPhoto } from '../common.tsx';
+import { Icon, Marks, PanelHeader, Photo, PlaceThumb, SourceNote, StatusBadge, menuText, orderedPhotos, pickPhoto } from '../common.tsx';
 import { buildMenuUrl } from '../../domain/share.ts';
 import { evaluateHours, formatRanges, rangesForDate, jstParts } from '../../domain/hours.ts';
 import { formatDistance, haversineM } from '../../domain/geo.ts';
@@ -90,6 +90,7 @@ function MenuSection({ p }: { p: Place }) {
                 <span className="menu-name">{menuText(m, app.locale).name}</span>
                 {menuText(m, app.locale).tr && <span className="menu-ja" lang="ja">{m.name}</span>}
                 {m.section && <span className="menu-note">{menuText(m, app.locale).section}</span>}
+                <Marks m={m} locale={app.locale} />
                 <span className={`menu-price${m.price_yen == null ? ' is-unknown' : ''}`}>{priceText(m, app)}</span>
               </figcaption>
             </figure>
@@ -107,6 +108,7 @@ function MenuSection({ p }: { p: Place }) {
                   <span className="menu-name">{t.name}</span>
                   {t.tr && <span className="menu-ja" lang="ja">{m.name}</span>}
                   {(t.description || t.note) && <span className="menu-note">{[t.description, t.note].filter(Boolean).join('　')}</span>}
+                  <Marks m={m} locale={app.locale} />
                 </div>
                 <span className="menu-leader" aria-hidden="true" />
                 <span className={`menu-price${m.price_yen == null ? ' is-unknown' : ''}`}>{priceText(m, app)}</span>
@@ -115,6 +117,7 @@ function MenuSection({ p }: { p: Place }) {
           </ul>
         </div>
       ))}
+      {p.menu.some((m) => m.marks?.length) && <p className="hint" data-testid="marks-note">{app.T.marksNote}</p>}
       {app.locale !== 'ja' && <p className="hint">{p.menu.some((m) => menuText(m, app.locale).tr) ? (p.menu.some((m) => m.tr_status === 'draft') ? app.T.menuTrDraft : '') : app.T.menuJaOnly}</p>}
       {!STATIC_TRIAL && (
         <button type="button" className="btn btn-ghost btn-block" data-testid="menu-qr" onClick={() => {

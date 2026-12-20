@@ -340,8 +340,10 @@ export const EXTRA_PLACES = [
     summary: 'いちご農場 Bell Veggy が冬（12月〜4月）に営業する、まちなかのお店。',
     summary_en: 'Winter shop (December to April) run by Bell Veggy, a local strawberry farm.',
     notice: '営業は12月〜4月。営業日・時間は未確認です。',
+    // 営業期間（発注者より）。期間外は「季節休業」と表示。曜日・時間は未確認のため rules は空
+    hours: { text: '営業期間 12月〜4月（営業日・時間は未確認）', rules: [], closed: [], special: [], seasonalOpen: { from: '12-01', to: '04-30' } },
     source: { id: 'client:calcal-machinaka', url: 'https://maps.app.goo.gl/PmYrZ6oVPCv9wGTy9', publisher: '発注者（店舗情報の共有）', retrieved_at: '2026-12-20' },
-    tags: [], hours: null,
+    tags: [],
   },
   {
     // 位置：発注者が位置確認画面（#/pos）で確認済み（OK、2026-12-20）

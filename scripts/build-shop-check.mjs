@@ -16,6 +16,8 @@ const BLANK = ['calcal-machinaka'];
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const MARK_JA = { pork: '豚肉', beef: '牛肉', chicken: '鶏肉', lamb: '羊肉', venison: '鹿肉', seafood: '魚介', alcohol: 'お酒', spicy: '辛い', soba: 'そば粉' };
+const marksJa = (m) => (m?.marks?.length ? m.marks.map((k) => MARK_JA[k]).join('・') : '');
 const yen = (n, from) => (n == null ? '（判読できず）' : `${n.toLocaleString()}円${from ? '〜' : ''}`);
 
 function sheet(id) {
@@ -26,14 +28,14 @@ function sheet(id) {
   const pub = new Map(p.menu.map((m) => [m.id.slice(id.length + 2), m]));
   // 確認する品目：下書き（写真の価格つき）＋ 残している既存の紹介品目（価格なし）
   const rows = [
-    ...(draft?.keep ?? []).map((k) => ({ section: '紹介（観光協会の掲載より）', name: pub.get(k)?.name ?? k, en: pub.get(k)?.name_en, price: '—' })),
-    ...(draft?.items ?? []).map((it) => ({ section: it.section, name: it.name, en: pub.get(it.id)?.name_en, price: yen(it.price_yen, it.price_from), tax: it.tax })),
+    ...(draft?.keep ?? []).map((k) => ({ section: '紹介（観光協会の掲載より）', name: pub.get(k)?.name ?? k, en: pub.get(k)?.name_en, mk: marksJa(pub.get(k)), price: '—' })),
+    ...(draft?.items ?? []).map((it) => ({ section: it.section, name: it.name, en: pub.get(it.id)?.name_en, mk: marksJa(pub.get(it.id)), price: yen(it.price_yen, it.price_from), tax: it.tax })),
   ];
   let lastSec = null;
   const body = rows.map((r) => {
     const head = r.section !== lastSec ? `<tr class="sec"><th colspan="4">${esc(r.section)}</th></tr>` : '';
     lastSec = r.section;
-    return `${head}<tr><td class="ck">□</td><td class="nm">${esc(r.name)}${r.en ? `<span class="en">${esc(r.en)}</span>` : ''}</td><td class="pr">${esc(r.price)}</td><td class="fix"></td></tr>`;
+    return `${head}<tr><td class="ck">□</td><td class="nm">${esc(r.name)}${r.en ? `<span class="en">${esc(r.en)}</span>` : ''}${r.mk ? `<span class="mk">食材マーク：${esc(r.mk)}</span>` : ''}</td><td class="pr">${esc(r.price)}</td><td class="fix"></td></tr>`;
   }).join('\n');
   const blankRows = Array.from({ length: draft ? 6 : 18 }, () => '<tr class="blank"><td class="ck">□</td><td class="nm"></td><td class="pr"></td><td class="fix"></td></tr>').join('');
   const src = draft ? `${esc(draft.source_label)}をもとに作成` : 'メニューが未登録です';
@@ -49,6 +51,7 @@ function sheet(id) {
       <li>品名・価格が違うときは、右の「直すところ」に正しい内容を書いてください。</li>
       <li>今は出していない品は、品名に <b>線を引いて</b> ください。</li>
       <li>載っていない品・おすすめの品は、最後の空欄に書き足してください。</li>
+      <li>「食材マーク」（豚肉・そば粉・お酒など。外国の方向けの目安）が違うとき・足りないときも、右に書いてください。</li>
     </ol>
   </header>
   <table class="info">
@@ -96,6 +99,7 @@ th, td { border: 1px solid #b9c2bb; padding: 3px 6px; vertical-align: top; }
 .ck { width: 7mm; text-align: center; font-size: 12pt; }
 .nm { width: auto; }
 .nm .en { display: block; font-size: 7.5pt; color: #5d6b62; }
+.nm .mk { display: block; font-size: 7.5pt; color: #8A4B12; }
 .pr { width: 27mm; text-align: right; white-space: nowrap; }
 .fix { width: 52mm; }
 tr.blank td { height: 8.5mm; }

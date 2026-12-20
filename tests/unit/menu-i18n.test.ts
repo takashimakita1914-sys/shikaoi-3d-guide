@@ -58,3 +58,19 @@ describe('店舗確認前のメニュー（下書き）', () => {
     for (const [id, mm] of Object.entries(src.places)) expect([undefined, 'draft'], id).toContain(mm.status);
   });
 });
+
+describe('主な食材・注意のマーク（目安）', () => {
+  const find = (place: string, name: string) => pub.places.find((p) => p.id === place)!.menu.find((m) => m.name === name)!;
+  it('品名から分かるものに付く', () => {
+    expect(find('hayakawa', '豚丼').marks).toContain('pork');
+    expect(find('hayakawa', '鹿肉ジンギスカン').marks).toEqual(['venison']);
+    expect(find('osakaya', 'ジンギスカン').marks).toContain('lamb');
+    expect(find('soba-kato', 'かしわ').marks).toEqual(expect.arrayContaining(['chicken', 'soba']));
+    expect(find('osakaya', '生ビール（中）').marks).toContain('alcohol');
+  });
+  it('紛らわしい品名には付けない', () => {
+    expect(find('country-home-fukei', '牛乳').marks ?? []).not.toContain('beef');
+    expect(find('osakaya', 'ノンアルコールビール').marks ?? []).not.toContain('alcohol');
+    expect(find('cafe-mubanchi', '辛口ジンジャーエール').marks ?? []).not.toContain('spicy');
+  });
+});

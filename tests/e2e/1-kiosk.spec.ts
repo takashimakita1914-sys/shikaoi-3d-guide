@@ -195,3 +195,33 @@ test('スポットの管理（#/pos）：非表示にしたスポットは案内
   await page.goto(`/?now=${NOW}#/place/osakaya`);
   await expect(page.getByTestId('menu')).toBeVisible();
 });
+
+test('利用状況（管理用 #/stats）：この端末で数えた回数を表示し、自由入力は記録しない', async ({ page }) => {
+  await page.goto(`/?now=${NOW}#/place/osakaya`);
+  await expect(page.getByTestId('menu')).toBeVisible();
+  const stored = await page.evaluate(() => localStorage.getItem('shikaoi.stats') ?? '');
+  expect(stored).toContain('p:place_view:osakaya');
+  await page.goto(`/?now=${NOW}#/stats`);
+  await expect(page.getByTestId('stats')).toBeVisible();
+  await page.getByRole('radio', { name: '90日' }).click();
+  await expect(page.getByTestId('stats')).toContainText('大阪屋');
+});
+
+test('モデルコース：確認前は通常表示せず、プレビューで所要時間と道路経路・QRを出す', async ({ page }) => {
+  await page.goto(`/?now=${NOW}#/courses`);
+  await expect(page.locator('[data-course]')).toHaveCount(0);
+  await page.goto(`/?now=${NOW}&preview=1#/courses`);
+  await expect(page.locator('[data-course]')).toHaveCount(3);
+  await page.locator('[data-course="lake-drive"]').click();
+  await expect(page.getByTestId('course-detail')).toContainText('然別湖');
+  await expect(page.getByTestId('course-draft')).toBeVisible();
+  await expect(page.getByTestId('course-total')).toContainText('時間', { timeout: 30_000 });
+  await expect(page.locator('.map[data-route="drawn"]')).toHaveCount(1, { timeout: 15_000 });
+  await page.waitForTimeout(3500);
+  await shot(page, '12-course');
+  await page.getByTestId('course-qr').click();
+  await expect(page.getByTestId('qr-modal')).toBeVisible();
+  const url = await page.getByTestId('qr-url').textContent();
+  expect(url).toContain('waypoints=');
+  await page.evaluate(() => localStorage.removeItem('shikaoi.preview'));
+});

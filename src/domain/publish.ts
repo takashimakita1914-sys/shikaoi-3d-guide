@@ -15,6 +15,8 @@ export function toPublicBundle(src: PublicBundle, now: Date): PublicBundle {
       .map((e) => ({ ...e, editions: e.editions.filter((x) => x.publication_status === 'published') })),
     gifts: src.gifts.filter((g) => g.publication_status === 'published' && g.accepting === true && g.supervision !== 'pending' && (!g.release_at || Date.parse(g.release_at) <= t) && live(g.accept_from, g.accept_to)),
     signage: src.signage.filter((s) => s.publication_status === 'published' && (!s.end_at || Date.parse(s.end_at) >= t)),
+    // モデルコースは確認前（review）も含める：案内画面では ?preview=1 のときだけ表示する（施設はすべて公開中のもの）
+    courses: (src.courses ?? []).filter((c) => c.status === 'published' || c.status === 'review'),
     alerts: src.alerts.filter((a) => a.publication_status === 'published' && (!a.end_at || Date.parse(a.end_at) >= t)),
     restrictions: src.restrictions.filter((r) => r.publication_status === 'published' && (!r.end_at || Date.parse(r.end_at) >= t)),
   };

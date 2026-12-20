@@ -64,8 +64,33 @@ export function loadRoadGraph(): Promise<RoadGraph> {
   return graphPromise;
 }
 
-/** 匿名の利用イベント（個人情報・自由入力・位置履歴は送らない） */
+export const STATS_KEY = 'shikaoi.stats';
+/** 端末内の利用集計：{ 'YYYY-MM-DD': { 't:種類': 回数, 'p:種類:施設ID': 回数, 'l:言語': 回数, 'c:料理カテゴリー': 回数 } }（90日分） */
+export type DayStats = Record<string, number>;
+const SAFE = /^[a-z0-9][a-z0-9_-]{0,63}$/i;
+function bumpLocal(type: string, data: Record<string, string | number | null | undefined>) {
+  try {
+    const day = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+    const all = JSON.parse(localStorage.getItem(STATS_KEY) ?? '{}') as Record<string, DayStats>;
+    const d = (all[day] ??= {});
+    const inc = (k: string) => { d[k] = (d[k] ?? 0) + 1; };
+    if (!SAFE.test(type)) return;
+    inc(`t:${type}`);
+    if (typeof data.place_id === 'string' && SAFE.test(data.place_id)) inc(`p:${type}:${data.place_id}`);
+    if (typeof data.category === 'string' && SAFE.test(data.category)) inc(`c:${data.category}`);
+    if (type === 'session_start' || type === 'language' || type === 'shop_kiosk_view' || type === 'menu_view') {
+      const l = typeof data.locale === 'string' ? data.locale : document.documentElement.lang;
+      if (SAFE.test(l)) inc(`l:${type}:${l}`);
+    }
+    const days = Object.keys(all).sort();
+    for (const k of days.slice(0, Math.max(0, days.length - 90))) delete all[k];
+    localStorage.setItem(STATS_KEY, JSON.stringify(all));
+  } catch { /* 容量超過などは無視 */ }
+}
+
+/** 匿名の利用イベント（個人情報・自由入力・位置履歴は送らない）。端末内にも回数だけを集計する */
 export function track(type: string, data: Record<string, string | number | null | undefined> = {}) {
+  bumpLocal(type, data);
   try {
     const body = JSON.stringify({ type, ...data, device: matchMedia('(orientation: portrait)').matches ? 'portrait' : 'landscape', mode: document.documentElement.dataset.mode ?? 'web', ts: new Date().toISOString() });
     if (!NO_API && navigator.sendBeacon) navigator.sendBeacon('/api/analytics', new Blob([body], { type: 'application/json' }));

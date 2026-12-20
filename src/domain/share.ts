@@ -53,6 +53,15 @@ export function parseShareHash(hash: string): ShareParams | null {
 const GMODE: Record<Mode, string> = { car: 'driving', walk: 'walking', bike: 'bicycling' };
 const AMODE: Record<Mode, string> = { car: 'd', walk: 'w', bike: 'd' };
 
+/** コース用：経由地つきの Google マップ経路（外部地図で再計算される） */
+export function googleMapsCourseUrl(stops: { lat: number; lng: number }[], mode: Mode, origin?: { lat: number; lng: number } | null): string {
+  const last = stops[stops.length - 1];
+  const q = new URLSearchParams({ api: '1', destination: `${last.lat},${last.lng}`, travelmode: GMODE[mode] });
+  if (origin) q.set('origin', `${origin.lat},${origin.lng}`);
+  if (stops.length > 1) q.set('waypoints', stops.slice(0, -1).map((s) => `${s.lat},${s.lng}`).join('|'));
+  return `https://www.google.com/maps/dir/?${q.toString()}`;
+}
+
 export function googleMapsDirUrl(dest: { lat: number; lng: number }, mode: Mode, origin?: { lat: number; lng: number } | null): string {
   const q = new URLSearchParams({ api: '1', destination: `${dest.lat},${dest.lng}`, travelmode: GMODE[mode] });
   if (origin) q.set('origin', `${origin.lat},${origin.lng}`);

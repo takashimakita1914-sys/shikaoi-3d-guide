@@ -95,8 +95,13 @@ export function evaluateHours(spec: HoursSpec | null | undefined, now: Date): Ho
     status, label: LABELS[status][0], label_en: LABELS[status][1], todayRanges,
     uncertain: !!spec?.irregular || status === 'unknown', reason, basis,
   });
-  if (!spec || (spec.rules.length === 0 && spec.special.length === 0 && !spec.holidaysOpenRule)) return mk('unknown', [], '営業時間の登録なし');
+  if (!spec) return mk('unknown', [], '営業時間の登録なし');
   const { date, minutes } = jstParts(now);
+  if (spec.rules.length === 0 && spec.special.length === 0 && !spec.holidaysOpenRule) {
+    // 営業期間だけ分かっている店：期間外は季節休業、期間内は時間が分からないので「未確認」
+    if (spec.seasonalOpen && !inSeason(date, spec.seasonalOpen)) return mk('seasonal_closed', [], '営業期間の設定', '営業期間外');
+    return mk('unknown', [], '営業時間の登録なし');
+  }
 
   // 前日からの深夜跨ぎ区間
   const y = rangesForDate(spec, addDays(date, -1));

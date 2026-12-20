@@ -99,3 +99,13 @@ describe('営業時間判定', () => {
     expect(r.uncertain).toBe(true);
   });
 });
+
+describe('営業期間だけ分かっている店', () => {
+  const spec = { text: '営業期間 12月〜4月', rules: [], closed: [], special: [], seasonalOpen: { from: '12-01', to: '04-30' } };
+  it('期間外は季節休業', () => {
+    expect(evaluateHours(spec, new Date('2027-07-10T03:00:00Z')).status).toBe('seasonal_closed');
+  });
+  it('期間内は時間が分からないので未確認（営業中と断定しない）', () => {
+    expect(evaluateHours(spec, new Date('2027-01-10T03:00:00Z')).status).toBe('unknown');
+  });
+});

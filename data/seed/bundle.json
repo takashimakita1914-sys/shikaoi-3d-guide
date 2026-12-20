@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T06:17:50.707Z",
+ "generated_at": "2026-12-20T06:50:07.756Z",
  "data_version": 1,
  "places": [
   {
@@ -179,7 +179,8 @@
       "ko": {
        "name": "뷔페 플랜 (지역 식재료 반찬・고기 요리・수제 디저트)"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -373,7 +374,8 @@
        "note": "10시 개점 시 약 25종, 품절 시 종료",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shikaoi-roku--roll-cake",
@@ -402,7 +404,8 @@
        "name": "롤케이크",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shikaoi-roku--macaron",
@@ -435,7 +438,8 @@
        "note": "선물용 5개입 1,050엔・10개입 1,980엔",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shikaoi-roku--caramel",
@@ -463,7 +467,8 @@
        "name": "캐러멜 (바닐라・소금・초콜릿・딸기・라즈베리)",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shikaoi-roku--roku-gift",
@@ -496,7 +501,8 @@
        "note": "10개입 2,000엔／15개입 3,000엔／18개입 3,500엔／20개입 4,000엔. 예약 가능",
        "section": "선물 세트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shikaoi-roku--cookie-gift",
@@ -529,7 +535,8 @@
        "note": "3개입 460엔・680엔／5개입 1,000엔／7개입 1,350엔",
        "section": "선물 세트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "meal": [
@@ -561,7 +568,8 @@
        "name": "팬케이크",
        "section": "카페 공간 (전날까지 예약제)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "meal": [
@@ -593,7 +601,8 @@
        "name": "팬케이크 (생크림 포함)",
        "section": "카페 공간 (전날까지 예약제)"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -891,7 +900,10 @@
        "name": "숯불 닭구이",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--karaage",
@@ -919,7 +931,10 @@
        "name": "가라아게 (닭튀김)",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--d003",
@@ -947,7 +962,10 @@
        "name": "순살 바삭 치킨",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--d004",
@@ -975,7 +993,10 @@
        "name": "와사비 간장 찐닭",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--d005",
@@ -1003,7 +1024,10 @@
        "name": "닭고기 꼬치 (2개)",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--d006",
@@ -1031,7 +1055,10 @@
        "name": "닭 모래주머니 꼬치 (2개)",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--d007",
@@ -1059,7 +1086,10 @@
        "name": "닭 비장 꼬치 (2개)",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--d008",
@@ -1087,7 +1117,10 @@
        "name": "닭껍질 꼬치 (2개)",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--d009",
@@ -1115,7 +1148,10 @@
        "name": "닭 간 꼬치 (2개)",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--d010",
@@ -1143,7 +1179,10 @@
        "name": "닭 안심 꼬치 (2개)",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--d011",
@@ -1171,7 +1210,10 @@
        "name": "쓰쿠네 (닭고기 완자) 꼬치",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--d012",
@@ -1199,7 +1241,10 @@
        "name": "치즈 쓰쿠네",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "torisei-shikaoi--d013",
@@ -1227,7 +1272,11 @@
        "name": "매운 쓰쿠네",
        "section": "구이・튀김"
       }
-     }
+     },
+     "marks": [
+      "chicken",
+      "spicy"
+     ]
     },
     {
      "id": "torisei-shikaoi--d014",
@@ -1253,7 +1302,8 @@
        "name": "감자튀김",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "torisei-shikaoi--d015",
@@ -1279,7 +1329,8 @@
        "name": "우엉 스틱 튀김",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "torisei-shikaoi--d016",
@@ -1305,7 +1356,8 @@
        "name": "단호박 고로케",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "torisei-shikaoi--d017",
@@ -1331,7 +1383,8 @@
        "name": "풋콩 (에다마메)",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "torisei-shikaoi--d018",
@@ -1357,7 +1410,8 @@
        "name": "츠케모노 (절임 채소)",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "torisei-shikaoi--d019",
@@ -1383,7 +1437,8 @@
        "name": "히야얏코 (차가운 두부)",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "torisei-shikaoi--d020",
@@ -1409,7 +1464,8 @@
        "name": "오토시 (자릿세 안주)",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "torisei-shikaoi--d021",
@@ -1435,7 +1491,8 @@
        "name": "채소 샐러드",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "torisei-shikaoi--d022",
@@ -1461,7 +1518,8 @@
        "name": "해초 샐러드",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "torisei-shikaoi--d023",
@@ -1487,7 +1545,8 @@
        "name": "양파 샐러드",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "torisei-shikaoi--d024",
@@ -1513,7 +1572,10 @@
        "name": "주먹밥 (매실・가다랑어・연어)",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "torisei-shikaoi--d025",
@@ -1539,7 +1601,10 @@
        "name": "주먹밥 (명란・연어알)",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "torisei-shikaoi--d026",
@@ -1565,7 +1630,10 @@
        "name": "오차즈케 (매실・연어)",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "torisei-shikaoi--d027",
@@ -1591,7 +1659,10 @@
        "name": "오차즈케 (명란)",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "torisei-shikaoi--d028",
@@ -1617,7 +1688,8 @@
        "name": "공기밥",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "torisei-shikaoi--d029",
@@ -1643,7 +1715,8 @@
        "name": "수프",
        "section": "일품 요리・밥"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [],
@@ -1792,7 +1865,10 @@
       "ko": {
        "name": "니기리 초밥"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "bikkuri-sushi--chirashi",
@@ -1819,7 +1895,10 @@
       "ko": {
        "name": "나마 지라시 (회덮밥 초밥)"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     }
    ],
    "tags": [],
@@ -2013,7 +2092,10 @@
       "ko": {
        "name": "니코미 징기스칸 (양고기 전골)"
       }
-     }
+     },
+     "marks": [
+      "lamb"
+     ]
     },
     {
      "id": "osakaya--d001",
@@ -2041,7 +2123,10 @@
        "name": "생맥주 (중)",
        "section": "음료"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "osakaya--d002",
@@ -2069,7 +2154,10 @@
        "name": "병맥주 (중・삿포로)",
        "section": "음료"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "osakaya--d003",
@@ -2097,7 +2185,10 @@
        "name": "소주 (고도)",
        "section": "음료"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "osakaya--d004",
@@ -2125,7 +2216,10 @@
        "name": "소주 (경월)",
        "section": "음료"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "osakaya--d005",
@@ -2153,7 +2247,10 @@
        "name": "보리 소주 (니카이도)",
        "section": "음료"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "osakaya--d006",
@@ -2181,7 +2278,10 @@
        "name": "고구마 소주 (구로키리시마)",
        "section": "음료"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "osakaya--d007",
@@ -2209,7 +2309,10 @@
        "name": "사케",
        "section": "음료"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "osakaya--d008",
@@ -2237,7 +2340,10 @@
        "name": "냉주 (2홉)",
        "section": "음료"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "osakaya--d009",
@@ -2265,7 +2371,10 @@
        "name": "도카치 와인 (하프 보틀)",
        "section": "음료"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "osakaya--d010",
@@ -2293,7 +2402,10 @@
        "name": "하이볼",
        "section": "음료"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "osakaya--d011",
@@ -2321,7 +2433,10 @@
        "name": "사와 (거봉・라임・레몬・매실・카시스)",
        "section": "음료"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "osakaya--d012",
@@ -2347,7 +2462,8 @@
        "name": "무알코올 맥주",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d013",
@@ -2373,7 +2489,8 @@
        "name": "무알코올 사와 (레몬・거봉)",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d014",
@@ -2399,7 +2516,8 @@
        "name": "우롱차",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d015",
@@ -2425,7 +2543,8 @@
        "name": "오렌지 주스",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d016",
@@ -2451,7 +2570,8 @@
        "name": "소켄비차",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d017",
@@ -2477,7 +2597,8 @@
        "name": "콜라",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d018",
@@ -2503,7 +2624,8 @@
        "name": "사이다",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d019",
@@ -2529,7 +2651,8 @@
        "name": "칼피스",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d020",
@@ -2555,7 +2678,8 @@
        "name": "진저에일",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d021",
@@ -2583,7 +2707,10 @@
        "name": "징기스칸 (양고기 구이)",
        "section": "식사"
       }
-     }
+     },
+     "marks": [
+      "lamb"
+     ]
     },
     {
      "id": "osakaya--d022",
@@ -2611,7 +2738,8 @@
        "name": "호르몬 (상)",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d023",
@@ -2639,7 +2767,8 @@
        "name": "호르몬 (보통)",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d024",
@@ -2667,7 +2796,10 @@
        "name": "돼지 혀",
        "section": "식사"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "osakaya--d025",
@@ -2693,7 +2825,8 @@
        "name": "공기밥 (대)",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d026",
@@ -2719,7 +2852,8 @@
        "name": "공기밥 (중)",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d027",
@@ -2745,7 +2879,8 @@
        "name": "공기밥 (소)",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d028",
@@ -2771,7 +2906,8 @@
        "name": "된장국",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d029",
@@ -2799,7 +2935,8 @@
        "name": "우동 사리",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d030",
@@ -2825,7 +2962,8 @@
        "name": "두부",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d031",
@@ -2851,7 +2989,8 @@
        "name": "채소 (부추・숙주)",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d032",
@@ -2878,7 +3017,8 @@
        "name": "츠케모노 (절임 채소)",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d033",
@@ -2907,7 +3047,10 @@
        "name": "규동 (된장국 포함)",
        "section": "식사"
       }
-     }
+     },
+     "marks": [
+      "beef"
+     ]
     },
     {
      "id": "osakaya--d034",
@@ -2935,7 +3078,8 @@
        "name": "나베야키 우동 (11〜3월)",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d035",
@@ -2963,7 +3107,8 @@
        "name": "가케 우동",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "osakaya--d036",
@@ -2992,7 +3137,8 @@
        "name": "튀김 우동",
        "section": "식사"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -3181,7 +3327,8 @@
        "name": "블렌드 커피",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d002",
@@ -3209,7 +3356,8 @@
        "name": "카페오레",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d003",
@@ -3235,7 +3383,8 @@
        "name": "홍차 (다즐링)",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d004",
@@ -3261,7 +3410,8 @@
        "name": "우롱차",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d005",
@@ -3287,7 +3437,8 @@
        "name": "콜라",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d006",
@@ -3313,7 +3464,8 @@
        "name": "허브티 (포트)",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d007",
@@ -3341,7 +3493,8 @@
        "name": "하야카와 라멘",
        "section": "면 요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d008",
@@ -3369,7 +3522,10 @@
        "name": "아주 매운 라멘",
        "section": "면 요리"
       }
-     }
+     },
+     "marks": [
+      "spicy"
+     ]
     },
     {
      "id": "hayakawa--d009",
@@ -3398,7 +3554,10 @@
        "name": "자루 (소바・우동)",
        "section": "면 요리"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "hayakawa--d010",
@@ -3428,7 +3587,10 @@
        "name": "우엉튀김 (소바・우동)",
        "section": "면 요리"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "hayakawa--d011",
@@ -3458,7 +3620,11 @@
        "name": "새우튀김 (소바・우동)",
        "section": "면 요리"
       }
-     }
+     },
+     "marks": [
+      "seafood",
+      "soba"
+     ]
     },
     {
      "id": "hayakawa--d012",
@@ -3484,7 +3650,8 @@
        "name": "면 곱빼기 추가",
        "section": "면 요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d013",
@@ -3512,7 +3679,10 @@
        "name": "부타동 (돼지고기 덮밥)",
        "section": "덮밥・경식"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "hayakawa--d014",
@@ -3540,7 +3710,10 @@
        "name": "가츠동 (돈가스 덮밥)",
        "section": "덮밥・경식"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "hayakawa--d015",
@@ -3568,7 +3741,8 @@
        "name": "카레라이스",
        "section": "덮밥・경식"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d016",
@@ -3596,7 +3770,10 @@
        "name": "가츠 카레",
        "section": "덮밥・경식"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "hayakawa--d017",
@@ -3625,7 +3802,8 @@
        "name": "함박스테이크 카레",
        "section": "덮밥・경식"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d018",
@@ -3651,7 +3829,8 @@
        "name": "곱빼기 추가",
        "section": "덮밥・경식"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d019",
@@ -3679,7 +3858,10 @@
        "name": "돼지고기 생강구이",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "hayakawa--d020",
@@ -3708,7 +3890,8 @@
        "name": "수제 함박스테이크",
        "section": "정식"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d021",
@@ -3736,7 +3919,10 @@
        "name": "로스카츠 (돼지 등심 돈가스)",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "hayakawa--d022",
@@ -3765,7 +3951,8 @@
        "name": "치리치리 (돼지고기 볶음)",
        "section": "정식"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d023",
@@ -3794,7 +3981,8 @@
        "name": "수제 소시지 (3개)",
        "section": "정식"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hayakawa--d024",
@@ -3823,7 +4011,10 @@
        "name": "돼지고기 징기스칸",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "hayakawa--d025",
@@ -3852,7 +4043,10 @@
        "name": "양고기 징기스칸",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "lamb"
+     ]
     },
     {
      "id": "hayakawa--shikajin",
@@ -3880,7 +4074,10 @@
        "name": "사슴고기 징기스칸",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "venison"
+     ]
     },
     {
      "id": "hayakawa--d027",
@@ -3910,7 +4107,10 @@
        "name": "수제 사슴고기 함박스테이크",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "venison"
+     ]
     },
     {
      "id": "hayakawa--d028",
@@ -3939,7 +4139,10 @@
        "name": "수제 사슴고기 소시지 (3개)",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "venison"
+     ]
     },
     {
      "id": "hayakawa--d029",
@@ -3967,7 +4170,8 @@
        "name": "밥 곱빼기 추가",
        "section": "정식"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [],
@@ -4119,7 +4323,8 @@
        "name": "핫 커피",
        "section": "음료・디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d002",
@@ -4147,7 +4352,8 @@
        "name": "아메리칸 커피",
        "section": "음료・디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d003",
@@ -4175,7 +4381,8 @@
        "name": "아이스 커피",
        "section": "음료・디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d004",
@@ -4201,7 +4408,8 @@
        "name": "우롱차",
        "section": "음료・디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d005",
@@ -4227,7 +4435,8 @@
        "name": "오렌지 주스",
        "section": "음료・디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d006",
@@ -4253,7 +4462,8 @@
        "name": "콜라",
        "section": "음료・디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d007",
@@ -4281,7 +4491,8 @@
        "name": "핫케이크",
        "section": "음료・디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d008",
@@ -4310,7 +4521,8 @@
        "name": "핫케이크 커피 세트",
        "section": "음료・디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d009",
@@ -4338,7 +4550,10 @@
        "name": "가케 소바",
        "section": "소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d010",
@@ -4366,7 +4581,11 @@
        "name": "닭고기 소바",
        "section": "소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "chicken",
+      "soba"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d011",
@@ -4395,7 +4614,10 @@
        "name": "카레 소바",
        "section": "소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d012",
@@ -4423,7 +4645,10 @@
        "name": "자루 소바",
        "section": "소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d013",
@@ -4451,7 +4676,10 @@
        "name": "붓카케 소바",
        "section": "소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d014",
@@ -4479,7 +4707,8 @@
        "name": "나폴리탄 스파게티",
        "section": "스파게티・면・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d015",
@@ -4507,7 +4736,8 @@
        "name": "일식 버섯 스파게티",
        "section": "스파게티・면・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d016",
@@ -4535,7 +4765,10 @@
        "name": "돈가스 스파게티",
        "section": "스파게티・면・밥"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d017",
@@ -4563,7 +4796,10 @@
        "name": "새우튀김 스파게티",
        "section": "스파게티・면・밥"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d018",
@@ -4591,7 +4827,8 @@
        "name": "스폿 특제 라멘",
        "section": "스파게티・면・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d019",
@@ -4617,7 +4854,8 @@
        "name": "공기밥",
        "section": "스파게티・면・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d020",
@@ -4643,7 +4881,8 @@
        "name": "공기밥 (대)",
        "section": "스파게티・면・밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d021",
@@ -4671,7 +4910,10 @@
        "name": "비프 카레",
        "section": "카레 (샐러드 포함)"
       }
-     }
+     },
+     "marks": [
+      "beef"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d022",
@@ -4699,7 +4941,10 @@
        "name": "가츠 카레",
        "section": "카레 (샐러드 포함)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d023",
@@ -4727,7 +4972,10 @@
        "name": "새우튀김 카레",
        "section": "카레 (샐러드 포함)"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d024",
@@ -4755,7 +5003,8 @@
        "name": "구운 치즈 카레",
        "section": "카레 (샐러드 포함)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d025",
@@ -4783,7 +5032,10 @@
        "name": "구운 치즈 가츠 카레",
        "section": "카레 (샐러드 포함)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d026",
@@ -4811,7 +5063,10 @@
        "name": "부타동 (돼지고기 덮밥)",
        "section": "덮밥・추가"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "shokujidokoro-spot--katsudon",
@@ -4843,7 +5098,10 @@
        "name": "가츠동 (돈가스 덮밥)",
        "section": "덮밥・추가"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d028",
@@ -4871,7 +5129,10 @@
        "name": "소스 가츠동",
        "section": "덮밥・추가"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d029",
@@ -4899,7 +5160,10 @@
        "name": "새우 달걀 덮밥",
        "section": "덮밥・추가"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d030",
@@ -4927,7 +5191,10 @@
        "name": "오야코동 (닭고기 달걀 덮밥)",
        "section": "덮밥・추가"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d031",
@@ -4955,7 +5222,8 @@
        "name": "달걀 덮밥",
        "section": "덮밥・추가"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d032",
@@ -4983,7 +5251,10 @@
        "name": "생강구이 덮밥",
        "section": "덮밥・추가"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d033",
@@ -5011,7 +5282,10 @@
        "name": "하프 소바",
        "section": "덮밥・추가"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d034",
@@ -5037,7 +5311,8 @@
        "name": "샐러드 세트 (추가)",
        "section": "덮밥・추가"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d035",
@@ -5065,7 +5340,10 @@
        "name": "돈가스 정식",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d036",
@@ -5093,7 +5371,10 @@
        "name": "새우튀김 정식",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d037",
@@ -5122,7 +5403,10 @@
        "name": "가라아게 정식",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "shokujidokoro-spot--misoyaki",
@@ -5150,7 +5434,10 @@
        "name": "돼지 등심 된장구이 정식",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d039",
@@ -5178,7 +5465,10 @@
        "name": "돼지 등심 생강구이 정식",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d040",
@@ -5207,7 +5497,10 @@
        "name": "소바 정식",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "shokujidokoro-spot--d041",
@@ -5236,7 +5529,8 @@
        "name": "우동 정식",
        "section": "정식"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shokujidokoro-spot--d042",
@@ -5265,7 +5559,10 @@
        "name": "돼지고기 스테이크 정식",
        "section": "정식"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     }
    ],
    "tags": [
@@ -5453,7 +5750,8 @@
        "name": "5품 정식",
        "section": "정식"
       }
-     }
+     },
+     "marks": []
     },
     {
      "meal": [
@@ -5485,7 +5783,8 @@
        "name": "4품 정식",
        "section": "정식"
       }
-     }
+     },
+     "marks": []
     },
     {
      "meal": [
@@ -5517,7 +5816,8 @@
        "name": "3품 정식",
        "section": "정식"
       }
-     }
+     },
+     "marks": []
     },
     {
      "meal": [
@@ -5549,7 +5849,11 @@
        "name": "시카리베쓰 연어 가라아게 정식",
        "section": "단품 정식"
       }
-     }
+     },
+     "marks": [
+      "chicken",
+      "seafood"
+     ]
     },
     {
      "meal": [
@@ -5581,7 +5885,10 @@
        "name": "야마베 프라이 정식",
        "section": "단품 정식"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "meal": [
@@ -5613,7 +5920,10 @@
        "name": "회 정식",
        "section": "단품 정식"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "yamabe-en--yamabe-fry",
@@ -5641,7 +5951,10 @@
        "name": "야마베 프라이",
        "section": "야마베(산천어) 요리"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "yamabe-en--yamabe-karaage",
@@ -5669,7 +5982,11 @@
        "name": "야마베 가라아게",
        "section": "야마베(산천어) 요리"
       }
-     }
+     },
+     "marks": [
+      "chicken",
+      "seafood"
+     ]
     },
     {
      "id": "yamabe-en--yamabe-shioyaki",
@@ -5697,7 +6014,10 @@
        "name": "야마베 소금구이",
        "section": "야마베(산천어) 요리"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "yamabe-en--oshorokoma-shioyaki",
@@ -5725,7 +6045,10 @@
        "name": "오쇼로코마 소금구이",
        "section": "시카리베쓰호산 오쇼로코마(곤들매기) 요리"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "yamabe-en--oshorokoma-karaage",
@@ -5753,7 +6076,11 @@
        "name": "오쇼로코마 가라아게",
        "section": "시카리베쓰호산 오쇼로코마(곤들매기) 요리"
       }
-     }
+     },
+     "marks": [
+      "chicken",
+      "seafood"
+     ]
     },
     {
      "id": "yamabe-en--salmon-sashimi",
@@ -5781,7 +6108,10 @@
        "name": "시카리베쓰 연어 회",
        "section": "시카리베쓰 연어(무지개송어) 요리"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "yamabe-en--salmon-shioyaki",
@@ -5809,7 +6139,10 @@
        "name": "시카리베쓰 연어 소금구이 (중)",
        "section": "시카리베쓰 연어(무지개송어) 요리"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "yamabe-en--salmon-karaage",
@@ -5837,7 +6170,11 @@
        "name": "시카리베쓰 연어 가라아게 (중)",
        "section": "시카리베쓰 연어(무지개송어) 요리"
       }
-     }
+     },
+     "marks": [
+      "chicken",
+      "seafood"
+     ]
     },
     {
      "id": "yamabe-en--salmon-fry",
@@ -5865,7 +6202,10 @@
        "name": "시카리베쓰 연어 프라이",
        "section": "시카리베쓰 연어(무지개송어) 요리"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "yamabe-en--onigiri",
@@ -5891,7 +6231,8 @@
        "name": "오니기리 (가쓰오・매실)",
        "section": "기타"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "yamabe-en--rice",
@@ -5917,7 +6258,8 @@
        "name": "공깃밥",
        "section": "기타"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "yamabe-en--dashi",
@@ -5943,7 +6285,8 @@
        "name": "다시 국물",
        "section": "기타"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "yamabe-en--fishing",
@@ -5974,7 +6317,8 @@
        "note": "잡은 물고기 포장: 야마베 100g당 250엔・무지개송어 100g당 200엔, 조리비 100g당 250엔",
        "section": "낚시터"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "yamabe-en--fishing-plan",
@@ -6007,7 +6351,8 @@
        "note": "1인 2,000엔 전후 (잡은 물고기 무게에 따라 다름)",
        "section": "낚시터"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -6186,7 +6531,8 @@
       "ko": {
        "name": "소프트아이스크림 (저온살균 우유)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--pudding",
@@ -6209,7 +6555,8 @@
       "ko": {
        "name": "푸딩"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--burger",
@@ -6234,7 +6581,8 @@
       "ko": {
        "name": "특제 햄버거"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--ham",
@@ -6256,7 +6604,8 @@
       "ko": {
        "name": "수제 햄・소시지"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d001",
@@ -6284,7 +6633,8 @@
        "name": "후케이 우유",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d002",
@@ -6312,7 +6662,8 @@
        "name": "블렌드 커피",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d003",
@@ -6338,7 +6689,8 @@
        "name": "홍차",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d004",
@@ -6364,7 +6716,8 @@
        "name": "멜론 소다",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d005",
@@ -6390,7 +6743,8 @@
        "name": "블루 하와이 소다",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d006",
@@ -6416,7 +6770,8 @@
        "name": "사과 주스",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d007",
@@ -6442,7 +6797,8 @@
        "name": "병 콜라",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d008",
@@ -6468,7 +6824,8 @@
        "name": "병 진저에일",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d009",
@@ -6494,7 +6851,8 @@
        "name": "밀크 코코아",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d010",
@@ -6522,7 +6880,8 @@
        "name": "카페라테",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d011",
@@ -6550,7 +6909,8 @@
        "name": "헤이즐넛 라테",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d012",
@@ -6578,7 +6938,8 @@
        "name": "캐러멜 라테",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d013",
@@ -6606,7 +6967,8 @@
        "name": "카페모카",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d014",
@@ -6635,7 +6997,8 @@
        "name": "우유",
        "section": "소프트아이스크림 토핑 (매장 한정)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d015",
@@ -6663,7 +7026,8 @@
        "name": "멜론 소다",
        "section": "소프트아이스크림 토핑 (매장 한정)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d016",
@@ -6691,7 +7055,8 @@
        "name": "블루 하와이 소다",
        "section": "소프트아이스크림 토핑 (매장 한정)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d017",
@@ -6719,7 +7084,8 @@
        "name": "코코아",
        "section": "소프트아이스크림 토핑 (매장 한정)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d018",
@@ -6748,7 +7114,8 @@
        "name": "카페라테",
        "section": "소프트아이스크림 토핑 (매장 한정)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d019",
@@ -6777,7 +7144,8 @@
        "name": "헤이즐넛 라테",
        "section": "소프트아이스크림 토핑 (매장 한정)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "country-home-fukei--d020",
@@ -6806,7 +7174,8 @@
        "name": "아이스 커피",
        "section": "소프트아이스크림 토핑 (매장 한정)"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -6995,7 +7364,10 @@
       "ko": {
        "name": "도카치 소고기 스테이크"
       }
-     }
+     },
+     "marks": [
+      "beef"
+     ]
     },
     {
      "id": "mori-no-kitchen-kawai--hamburg",
@@ -7017,7 +7389,8 @@
       "ko": {
        "name": "함박스테이크"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -7161,7 +7534,8 @@
       "ko": {
        "name": "수제 피자 (시카오이산 모차렐라)"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -7483,7 +7857,8 @@
       "ko": {
        "name": "소프트아이스크림"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "michinoeki-urimaku--nikujaga-manju",
@@ -7505,7 +7880,8 @@
       "ko": {
        "name": "니쿠자가 만쥬 (고기감자조림 찐빵)"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -7811,7 +8187,10 @@
       "ko": {
        "name": "니하치 소바 (메밀 80%)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d001",
@@ -7839,7 +8218,10 @@
        "name": "가케 소바",
        "section": "따뜻한 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d002",
@@ -7867,7 +8249,10 @@
        "name": "다누키 소바 (튀김 부스러기)",
        "section": "따뜻한 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d003",
@@ -7895,7 +8280,10 @@
        "name": "쓰키미 소바 (날달걀)",
        "section": "따뜻한 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--gobouten",
@@ -7928,7 +8316,10 @@
        "name": "우엉튀김 소바",
        "section": "따뜻한 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d005",
@@ -7957,7 +8348,10 @@
        "name": "튀김 달걀 소바",
        "section": "따뜻한 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d006",
@@ -7985,7 +8379,10 @@
        "name": "달걀 소바",
        "section": "따뜻한 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d007",
@@ -8013,7 +8410,11 @@
        "name": "닭고기 소바",
        "section": "따뜻한 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "chicken",
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d008",
@@ -8042,7 +8443,10 @@
        "name": "튀김 소바",
        "section": "따뜻한 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d009",
@@ -8070,7 +8474,11 @@
        "name": "오야코 소바 (닭고기・달걀)",
        "section": "따뜻한 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "chicken",
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d010",
@@ -8099,7 +8507,10 @@
        "name": "카레 소바",
        "section": "따뜻한 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d011",
@@ -8127,7 +8538,10 @@
        "name": "모리 소바 (차가운 소바)",
        "section": "차가운 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d012",
@@ -8155,7 +8569,10 @@
        "name": "자루 소바",
        "section": "차가운 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d013",
@@ -8184,7 +8601,10 @@
        "name": "냉 우엉튀김 소바 (붓카케)",
        "section": "차가운 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d014",
@@ -8213,7 +8633,10 @@
        "name": "냉 튀김 소바 (붓카케)",
        "section": "차가운 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d015",
@@ -8242,7 +8665,10 @@
        "name": "튀김 자루 소바",
        "section": "차가운 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d016",
@@ -8270,7 +8696,10 @@
        "name": "도로로 소바 (마즙)",
        "section": "차가운 소바 (우동 변경 가능)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d017",
@@ -8298,7 +8727,10 @@
        "name": "부타동 세트",
        "section": "세트 (소바는 가케・모리 중 선택)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d018",
@@ -8327,7 +8759,8 @@
        "name": "채소 튀김덮밥 세트",
        "section": "세트 (소바는 가케・모리 중 선택)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "tokachi-shikaoi-soba--d019",
@@ -8356,7 +8789,10 @@
        "name": "새우 튀김덮밥 세트",
        "section": "세트 (소바는 가케・모리 중 선택)"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d020",
@@ -8384,7 +8820,10 @@
        "name": "부부 세트 (가케＋모리)",
        "section": "세트"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d021",
@@ -8414,7 +8853,11 @@
        "name": "부부 스페셜 (가케＋모리＋부타동 또는 텐동)",
        "section": "세트"
       }
-     }
+     },
+     "marks": [
+      "pork",
+      "soba"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d022",
@@ -8440,7 +8883,8 @@
        "name": "공기밥",
        "section": "밥・단품・추가"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "tokachi-shikaoi-soba--d023",
@@ -8466,7 +8910,8 @@
        "name": "공기밥 (대)",
        "section": "밥・단품・추가"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "tokachi-shikaoi-soba--d024",
@@ -8494,7 +8939,10 @@
        "name": "부타동 (돼지고기 덮밥)",
        "section": "밥・단품・추가"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d025",
@@ -8523,7 +8971,10 @@
        "name": "새우 튀김덮밥",
        "section": "밥・단품・추가"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d026",
@@ -8551,7 +9002,10 @@
        "name": "병맥주",
        "section": "밥・단품・추가"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d027",
@@ -8577,7 +9031,10 @@
        "name": "홋카이 양계 달걀",
        "section": "밥・단품・추가"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d028",
@@ -8603,7 +9060,10 @@
        "name": "새우튀김 1마리",
        "section": "밥・단품・추가"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "tokachi-shikaoi-soba--d029",
@@ -8631,7 +9091,8 @@
        "name": "우엉튀김 (작은 것 3장)",
        "section": "밥・단품・추가"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "tokachi-shikaoi-soba--d030",
@@ -8657,7 +9118,8 @@
        "name": "면 곱빼기 추가",
        "section": "밥・단품・추가"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -10493,7 +10955,8 @@
       "ko": {
        "name": "가키아게 덮밥"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shinki-itten--tempura",
@@ -10519,7 +10982,8 @@
       "ko": {
        "name": "덴푸라 (튀김)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shinki-itten--butadon",
@@ -10541,7 +11005,10 @@
       "ko": {
        "name": "부타동 (돼지고기 덮밥)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "shinki-itten--katsudon",
@@ -10563,7 +11030,10 @@
       "ko": {
        "name": "가쓰동"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     }
    ],
    "tags": [],
@@ -10749,7 +11219,8 @@
       "ko": {
        "name": "식빵・단과자빵・하드 계열 빵 (도카치산 밀)"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -11137,7 +11608,8 @@
       "ko": {
        "name": "피자"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mahalo--parfait",
@@ -11162,7 +11634,8 @@
       "ko": {
        "name": "이달의 파르페"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mahalo--bento",
@@ -11185,7 +11658,11 @@
       "ko": {
        "name": "테이크아웃 도시락 (시카오이산 소고기・돼지고기)"
       }
-     }
+     },
+     "marks": [
+      "pork",
+      "beef"
+     ]
     },
     {
      "id": "cafe-mahalo--d001",
@@ -11213,7 +11690,8 @@
        "name": "화덕 나폴리탄 스파게티",
        "section": "파스타"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mahalo--d002",
@@ -11241,7 +11719,8 @@
        "name": "버섯 크림 파스타",
        "section": "파스타"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mahalo--d003",
@@ -11269,7 +11748,8 @@
        "name": "A세트 (샐러드＆셔벗)",
        "section": "파스타"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -11473,7 +11953,8 @@
       "ko": {
        "name": "모차렐라 치즈"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shikaoi-cheese--cheddar",
@@ -11495,7 +11976,8 @@
       "ko": {
        "name": "체다 치즈"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "shikaoi-cheese--gouda",
@@ -11517,7 +11999,8 @@
       "ko": {
        "name": "고다 치즈"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -11950,7 +12433,8 @@
       "ko": {
        "name": "이탈리안 파스타"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d001",
@@ -11978,7 +12462,8 @@
        "name": "스페셜 블렌드 커피",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d002",
@@ -12006,7 +12491,8 @@
        "name": "아메리칸 커피",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d003",
@@ -12034,7 +12520,8 @@
        "name": "에스프레소",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d004",
@@ -12062,7 +12549,8 @@
        "name": "아이스 커피",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d005",
@@ -12090,7 +12578,8 @@
        "name": "카페라테 (핫／아이스)",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d006",
@@ -12116,7 +12605,8 @@
        "name": "다즐링 홍차",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d007",
@@ -12142,7 +12632,8 @@
        "name": "얼그레이 홍차",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d008",
@@ -12170,7 +12661,8 @@
        "name": "허니 바닐라 티",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d009",
@@ -12196,7 +12688,8 @@
        "name": "아이스티",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d010",
@@ -12222,7 +12715,8 @@
        "name": "주스 (사과・오렌지・콜라)",
        "section": "음료"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d011",
@@ -12250,7 +12744,8 @@
        "name": "쌀가루 시폰 케이크",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d012",
@@ -12278,7 +12773,8 @@
        "name": "가토 쇼콜라",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d013",
@@ -12306,7 +12802,8 @@
        "name": "단호박 치즈케이크",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d014",
@@ -12334,7 +12831,8 @@
        "name": "말차 파르페",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d015",
@@ -12362,7 +12860,8 @@
        "name": "망고 파르페",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d016",
@@ -12390,7 +12889,8 @@
        "name": "초콜릿 파르페",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d017",
@@ -12418,7 +12918,8 @@
        "name": "밤 단팥죽 세트",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d018",
@@ -12446,7 +12947,8 @@
        "name": "차가운 단팥죽 세트 (여름)",
        "section": "디저트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d019",
@@ -12474,7 +12976,8 @@
        "name": "쌀가루 시폰 케이크 (음료 포함)",
        "section": "케이크 세트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d020",
@@ -12502,7 +13005,8 @@
        "name": "가토 쇼콜라 (음료 포함)",
        "section": "케이크 세트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d021",
@@ -12530,7 +13034,8 @@
        "name": "단호박 치즈케이크 (음료 포함)",
        "section": "케이크 세트"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d022",
@@ -12556,7 +13061,8 @@
        "name": "샌드위치 (단품)",
        "section": "런치"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d023",
@@ -12582,7 +13088,8 @@
        "name": "샌드위치 세트",
        "section": "런치"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d024",
@@ -12610,7 +13117,10 @@
        "name": "페스카토레 (해산물 토마토 파스타)",
        "section": "파스타 세트 (샐러드・음료 포함)"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "cafe-enju--d025",
@@ -12638,7 +13148,10 @@
        "name": "명란 새우 크림 파스타",
        "section": "파스타 세트 (샐러드・음료 포함)"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "cafe-enju--d026",
@@ -12666,7 +13179,8 @@
        "name": "까르보나라",
        "section": "파스타 세트 (샐러드・음료 포함)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d027",
@@ -12694,7 +13208,8 @@
        "name": "제노베제 (바질 페스토 파스타)",
        "section": "파스타 세트 (샐러드・음료 포함)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d028",
@@ -12722,7 +13237,8 @@
        "name": "엔주식 나폴리탄 스파게티",
        "section": "파스타 세트 (샐러드・음료 포함)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d029",
@@ -12750,7 +13266,11 @@
        "name": "새우 아스파라거스 페페론치노",
        "section": "파스타 세트 (샐러드・음료 포함)"
       }
-     }
+     },
+     "marks": [
+      "seafood",
+      "spicy"
+     ]
     },
     {
      "id": "cafe-enju--d030",
@@ -12778,7 +13298,10 @@
        "name": "비프 카레",
        "section": "라이스 플레이트 세트 (샐러드・음료 포함)"
       }
-     }
+     },
+     "marks": [
+      "beef"
+     ]
     },
     {
      "id": "cafe-enju--d031",
@@ -12806,7 +13329,10 @@
        "name": "해산물 카레",
        "section": "라이스 플레이트 세트 (샐러드・음료 포함)"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "cafe-enju--d032",
@@ -12834,7 +13360,8 @@
        "name": "무즙 일식 함박스테이크",
        "section": "라이스 플레이트 세트 (샐러드・음료 포함)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-enju--d033",
@@ -12862,7 +13389,8 @@
        "name": "데미글라스 치즈 함박스테이크",
        "section": "라이스 플레이트 세트 (샐러드・음료 포함)"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -13529,7 +14057,8 @@
       "ko": {
        "name": "자가제 효모빵"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -14071,7 +14600,10 @@
        "name": "베이글 비프스튜",
        "section": "요리"
       }
-     }
+     },
+     "marks": [
+      "beef"
+     ]
     },
     {
      "id": "cafe-mubanchi--yaki-curry",
@@ -14099,7 +14631,8 @@
        "name": "야키 카레 (구운 카레)",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d003",
@@ -14127,7 +14660,8 @@
        "name": "나폴리탄 스파게티",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d004",
@@ -14155,7 +14689,8 @@
        "name": "따끈따끈 피자",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d005",
@@ -14183,7 +14718,8 @@
        "name": "감자 피자",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d006",
@@ -14211,7 +14747,8 @@
        "name": "카망베르 꿀 피자",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d007",
@@ -14237,7 +14774,8 @@
        "name": "오븐 감자와 갈릭 토스트",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--french-toast",
@@ -14265,7 +14803,8 @@
        "name": "베이글 프렌치토스트",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d009",
@@ -14293,7 +14832,8 @@
        "name": "도카치 팬케이크 (2장)",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d010",
@@ -14321,7 +14861,8 @@
        "name": "도카치 팬케이크 (1장)",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d011",
@@ -14347,7 +14888,8 @@
        "name": "수프 (콩소메・콘포타주)",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d012",
@@ -14373,7 +14915,8 @@
        "name": "베이글 (단품)",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d013",
@@ -14401,7 +14944,8 @@
        "name": "소프트아이스크림",
        "section": "요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d014",
@@ -14429,7 +14973,8 @@
        "name": "커피",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d015",
@@ -14457,7 +15002,8 @@
        "name": "카페오레",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d016",
@@ -14483,7 +15029,8 @@
        "name": "홍차",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d017",
@@ -14509,7 +15056,8 @@
        "name": "도카치 라씨 (요구르트 음료)",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d018",
@@ -14535,7 +15083,8 @@
        "name": "레모네이드",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d019",
@@ -14561,7 +15110,8 @@
        "name": "드라이 진저에일",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d020",
@@ -14587,7 +15137,8 @@
        "name": "콜라",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d021",
@@ -14613,7 +15164,8 @@
        "name": "멜론 소다",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d022",
@@ -14639,7 +15191,8 @@
        "name": "사과 주스",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d023",
@@ -14665,7 +15218,8 @@
        "name": "포도 주스",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d024",
@@ -14693,7 +15247,8 @@
        "name": "진저 바닐라 밀크",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d025",
@@ -14721,7 +15276,8 @@
        "name": "우유",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "cafe-mubanchi--d026",
@@ -14749,7 +15305,10 @@
        "name": "하트랜드 맥주 (330ml)",
        "section": "음료 (스킬릿 요리와 함께 주문 시 100엔 할인, 맥주 제외)"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     }
    ],
    "tags": [
@@ -15136,7 +15695,8 @@
        "description": "기타아카리 감자 카레 고로케, 조림, 무침, 채소 등 10종",
        "section": "추천"
       }
-     }
+     },
+     "marks": []
     },
     {
      "meal": [
@@ -15172,7 +15732,8 @@
        "description": "시카오이산 프리미엄 달걀 사용",
        "section": "추천"
       }
-     }
+     },
+     "marks": []
     },
     {
      "meal": [
@@ -15204,7 +15765,8 @@
        "name": "오므라이스 & 함박스테이크",
        "section": "추천"
       }
-     }
+     },
+     "marks": []
     },
     {
      "meal": [
@@ -15240,7 +15802,10 @@
        "description": "간장 베이스의 달콤 매콤한 비법 소스",
        "section": "추천"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "meal": [
@@ -15276,7 +15841,8 @@
        "description": "소・돼지 혼합 다짐육. 곁들임 채소도 시카오이산",
        "section": "추천"
       }
-     }
+     },
+     "marks": []
     },
     {
      "meal": [
@@ -15312,7 +15878,8 @@
        "description": "간장・마늘 일본식 소스, 무즙 곁들임",
        "section": "추천"
       }
-     }
+     },
+     "marks": []
     },
     {
      "meal": [
@@ -15348,7 +15915,8 @@
        "description": "시카오이산 돼지 등심 사용",
        "section": "추천"
       }
-     }
+     },
+     "marks": []
     },
     {
      "meal": [
@@ -15379,7 +15947,10 @@
        "name": "허브 치킨구이",
        "section": "추천"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "meal": [
@@ -15415,7 +15986,10 @@
        "description": "큰 새우 3마리",
        "section": "추천"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "meal": [
@@ -15452,7 +16026,10 @@
        "description": "두툼하게 썬 시카오이산 돼지 등심",
        "section": "추천"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     }
    ],
    "tags": [
@@ -15672,7 +16249,10 @@
        "name": "시카오이 소고기 스테이크 세트",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": [
+      "beef"
+     ]
     },
     {
      "id": "nizen--d002",
@@ -15700,7 +16280,8 @@
        "name": "오늘의 세트",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "nizen--d003",
@@ -15728,7 +16309,8 @@
        "name": "모둠 튀김 세트",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "nizen--d004",
@@ -15756,7 +16338,10 @@
        "name": "히레카츠 세트",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "nizen--d005",
@@ -15784,7 +16369,10 @@
        "name": "히레카츠 세트 (상)",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "nizen--d006",
@@ -15812,7 +16400,10 @@
        "name": "히레카츠 세트 (특)",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "nizen--d007",
@@ -15841,7 +16432,10 @@
        "name": "가라아게 세트",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "nizen--d008",
@@ -15870,7 +16464,10 @@
        "name": "가라아게 세트 (특)",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "nizen--d009",
@@ -15898,7 +16495,10 @@
        "name": "치킨 난반 세트",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "nizen--d010",
@@ -15926,7 +16526,10 @@
        "name": "치킨 난반 세트 (특)",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "nizen--d011",
@@ -15954,7 +16557,10 @@
        "name": "돼지고기 생강구이 세트",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "nizen--d012",
@@ -15982,7 +16588,10 @@
        "name": "돼지고기 생강구이 세트 (특)",
        "section": "런치 세트 (밥・국・반찬 포함)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     }
    ],
    "tags": [],
@@ -16170,7 +16779,10 @@
       "ko": {
        "name": "우설 (소 혀)"
       }
-     }
+     },
+     "marks": [
+      "beef"
+     ]
     },
     {
      "id": "yakiniku-maruyoshi--sagari",
@@ -16195,7 +16807,8 @@
       "ko": {
        "name": "사가리 (안창살)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "yakiniku-maruyoshi--kalbi",
@@ -16224,7 +16837,8 @@
       "ko": {
        "name": "갈비"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "yakiniku-maruyoshi--mino",
@@ -16249,7 +16863,8 @@
       "ko": {
        "name": "미노 (양)"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [],
@@ -16691,7 +17306,8 @@
       "ko": {
        "name": "두툼한 달걀말이"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "izakaya-shinmachi--okonomiyaki",
@@ -16720,7 +17336,8 @@
       "ko": {
        "name": "오코노미야키"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "izakaya-shinmachi--butakushi",
@@ -16750,7 +17367,10 @@
       "ko": {
        "name": "돼지고기 꼬치"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "izakaya-shinmachi--gyoza",
@@ -16775,7 +17395,8 @@
       "ko": {
        "name": "교자 (만두)"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [],
@@ -17046,7 +17667,10 @@
       "ko": {
        "name": "보탄 소바 (소토니하치・수타)"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d001",
@@ -17074,7 +17698,11 @@
        "name": "닭고기 우엉 쓰케소바",
        "section": "쓰케소바"
       }
-     }
+     },
+     "marks": [
+      "chicken",
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d002",
@@ -17102,7 +17730,10 @@
        "name": "모리 소바",
        "section": "차가운 소바"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d003",
@@ -17130,7 +17761,10 @@
        "name": "야마와사비 소바",
        "section": "차가운 소바"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d004",
@@ -17158,7 +17792,10 @@
        "name": "도로로 소바 (마즙)",
        "section": "차가운 소바"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d005",
@@ -17186,7 +17823,10 @@
        "name": "가케 소바",
        "section": "따뜻한 소바"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d006",
@@ -17214,7 +17854,10 @@
        "name": "쓰키미 소바 (날달걀)",
        "section": "따뜻한 소바"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d007",
@@ -17242,7 +17885,10 @@
        "name": "도로로 소바 (마즙)",
        "section": "따뜻한 소바"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d008",
@@ -17270,7 +17916,11 @@
        "name": "닭고기 소바",
        "section": "따뜻한 소바"
       }
-     }
+     },
+     "marks": [
+      "chicken",
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d009",
@@ -17299,7 +17949,10 @@
        "name": "튀김 소바",
        "section": "따뜻한 소바"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d010",
@@ -17327,7 +17980,10 @@
        "name": "달걀 소바",
        "section": "따뜻한 소바"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d011",
@@ -17355,7 +18011,11 @@
        "name": "오야코 소바 (닭고기・달걀)",
        "section": "따뜻한 소바"
       }
-     }
+     },
+     "marks": [
+      "chicken",
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d012",
@@ -17384,7 +18044,10 @@
        "name": "튀김 달걀 소바",
        "section": "따뜻한 소바"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d013",
@@ -17412,7 +18075,10 @@
        "name": "다네고미 소바 (모둠 고명)",
        "section": "따뜻한 소바"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d014",
@@ -17440,7 +18106,8 @@
        "name": "우엉튀김",
        "section": "튀김"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "soba-kato--d015",
@@ -17468,7 +18135,10 @@
        "name": "새우튀김 2개",
        "section": "튀김"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "soba-kato--d016",
@@ -17496,7 +18166,10 @@
        "name": "튀김 모둠 (새우 1개와 제철 채소)",
        "section": "튀김"
       }
-     }
+     },
+     "marks": [
+      "seafood"
+     ]
     },
     {
      "id": "soba-kato--d017",
@@ -17522,7 +18195,8 @@
        "name": "공기밥",
        "section": "밥 요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "soba-kato--d018",
@@ -17550,7 +18224,10 @@
        "name": "부타동 (돼지고기 덮밥)",
        "section": "밥 요리"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "soba-kato--d019",
@@ -17579,7 +18256,8 @@
        "name": "텐동 (튀김덮밥)",
        "section": "밥 요리"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "soba-kato--d020",
@@ -17608,7 +18286,10 @@
        "name": "닭튀김 덮밥",
        "section": "밥 요리"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "soba-kato--d021",
@@ -17636,7 +18317,10 @@
        "name": "부타동 세트",
        "section": "세트 (소바는 가케・모리 중 선택)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "soba-kato--d022",
@@ -17665,7 +18349,8 @@
        "name": "텐동 세트",
        "section": "세트 (소바는 가케・모리 중 선택)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "soba-kato--d023",
@@ -17694,7 +18379,10 @@
        "name": "닭튀김 덮밥 세트",
        "section": "세트 (소바는 가케・모리 중 선택)"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "soba-kato--d024",
@@ -17722,7 +18410,10 @@
        "name": "소바가키 (메밀 반죽)",
        "section": "기타"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d025",
@@ -17750,7 +18441,10 @@
        "name": "병맥주",
        "section": "기타"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "soba-kato--d026",
@@ -17778,7 +18472,10 @@
        "name": "사케",
        "section": "기타"
       }
-     }
+     },
+     "marks": [
+      "alcohol"
+     ]
     },
     {
      "id": "soba-kato--d027",
@@ -17806,7 +18503,10 @@
        "name": "소바 곱빼기 추가",
        "section": "기타"
       }
-     }
+     },
+     "marks": [
+      "soba"
+     ]
     },
     {
      "id": "soba-kato--d028",
@@ -17832,7 +18532,8 @@
        "name": "밥 곱빼기 추가",
        "section": "기타"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [
@@ -18020,7 +18721,10 @@
       "ko": {
        "name": "부타동 (홋카이도산 돼지고기)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "bouzuyama--d001",
@@ -18048,7 +18752,8 @@
        "name": "라멘",
        "section": "라멘 (소금・간장. 된장은 50엔 추가)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "bouzuyama--d002",
@@ -18076,7 +18781,8 @@
        "name": "미니 라멘",
        "section": "라멘 (소금・간장. 된장은 50엔 추가)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "bouzuyama--d003",
@@ -18104,7 +18810,10 @@
        "name": "매콤한 파 라멘",
        "section": "라멘 (소금・간장. 된장은 50엔 추가)"
       }
-     }
+     },
+     "marks": [
+      "spicy"
+     ]
     },
     {
      "id": "bouzuyama--d004",
@@ -18132,7 +18841,8 @@
        "name": "멘마 라멘 (죽순)",
        "section": "라멘 (소금・간장. 된장은 50엔 추가)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "bouzuyama--d005",
@@ -18160,7 +18870,8 @@
        "name": "미역 라멘",
        "section": "라멘 (소금・간장. 된장은 50엔 추가)"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "bouzuyama--butabara-ramen",
@@ -18192,7 +18903,10 @@
        "name": "삼겹살 라멘",
        "section": "라멘 (소금・간장. 된장은 50엔 추가)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "bouzuyama--d007",
@@ -18220,7 +18934,10 @@
        "name": "차슈 라멘",
        "section": "라멘 (소금・간장. 된장은 50엔 추가)"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "bouzuyama--d008",
@@ -18248,7 +18965,8 @@
        "name": "된장 토마토 라멘",
        "section": "라멘"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "bouzuyama--d009",
@@ -18276,7 +18994,8 @@
        "name": "된장 호르몬 라멘",
        "section": "라멘"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "bouzuyama--d010",
@@ -18304,7 +19023,10 @@
        "name": "매운 된장 호르몬 라멘",
        "section": "라멘"
       }
-     }
+     },
+     "marks": [
+      "spicy"
+     ]
     },
     {
      "id": "bouzuyama--d011",
@@ -18332,7 +19054,10 @@
        "name": "돈코츠 라멘 (소금・간장)",
        "section": "라멘"
       }
-     }
+     },
+     "marks": [
+      "pork"
+     ]
     },
     {
      "id": "bouzuyama--d012",
@@ -18360,7 +19085,10 @@
        "name": "토핑 올인원 라멘 (매운 된장 호르몬 베이스)",
        "section": "라멘"
       }
-     }
+     },
+     "marks": [
+      "spicy"
+     ]
     },
     {
      "id": "bouzuyama--d013",
@@ -18386,7 +19114,8 @@
        "name": "곱빼기",
        "section": "추가 요금"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "bouzuyama--d014",
@@ -18412,7 +19141,8 @@
        "name": "특곱빼기",
        "section": "추가 요금"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "bouzuyama--d015",
@@ -18438,7 +19168,10 @@
        "name": "닭 백탕 수프로 변경",
        "section": "추가 요금"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     }
    ],
    "tags": [],
@@ -18623,7 +19356,8 @@
       "ko": {
        "name": "치즈케이크"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hareruya--pudding",
@@ -18648,7 +19382,10 @@
       "ko": {
        "name": "푸딩 (지역 양계장 달걀)"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "hareruya--bread",
@@ -18670,7 +19407,8 @@
       "ko": {
        "name": "수제 빵"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hareruya--pizza",
@@ -18692,7 +19430,8 @@
       "ko": {
        "name": "피자"
       }
-     }
+     },
+     "marks": []
     },
     {
      "id": "hareruya--hotdog",
@@ -18714,7 +19453,8 @@
       "ko": {
        "name": "핫도그"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [],
@@ -18881,7 +19621,10 @@
       "ko": {
        "name": "닭 가라아게"
       }
-     }
+     },
+     "marks": [
+      "chicken"
+     ]
     },
     {
      "id": "kuma-sakaba--gyopao",
@@ -18906,7 +19649,8 @@
       "ko": {
        "name": "교파오 (교자 찐빵)"
       }
-     }
+     },
+     "marks": []
     }
    ],
    "tags": [],
@@ -19662,6 +20406,16 @@
    "url": null,
    "summary": "いちご農場 Bell Veggy が冬（12月〜4月）に営業する、まちなかのお店。",
    "summary_en": "Winter shop (December to April) run by Bell Veggy, a local strawberry farm.",
+   "hours": {
+    "text": "営業期間 12月〜4月（営業日・時間は未確認）",
+    "rules": [],
+    "closed": [],
+    "special": [],
+    "seasonalOpen": {
+     "from": "12-01",
+     "to": "04-30"
+    }
+   },
    "source": {
     "id": "client:calcal-machinaka",
     "url": "https://maps.app.goo.gl/PmYrZ6oVPCv9wGTy9",
@@ -19669,7 +20423,6 @@
     "retrieved_at": "2026-12-20"
    },
    "tags": [],
-   "hours": null,
    "area": "town"
   },
   {
@@ -21673,6 +22426,136 @@
      "body": "예년 1월 하순~3월 하순, 얼어붙은 호수 위에 얼음 마을이 나타납니다. 2027년 일정은 공식 발표를 확인하세요."
     }
    }
+  }
+ ],
+ "courses": [
+  {
+   "id": "lake-drive",
+   "status": "review",
+   "mode": "car",
+   "title": [
+    "天空の湖・然別湖ドライブ",
+    "Drive to Lake Shikaribetsu, the \"lake in the sky\"",
+    "天空之湖・然別湖自駕",
+    "天空之湖・然别湖自驾",
+    "하늘의 호수・시카리베쓰호 드라이브"
+   ],
+   "summary": [
+    "展望台で十勝平野を見下ろし、標高約800mの然別湖へ。湖畔の温泉で日帰り入浴。",
+    "See the Tokachi Plain from a lookout, then head up to Lake Shikaribetsu (about 800 m). Finish with a day-use lakeside hot spring.",
+    "在展望台俯瞰十勝平原，前往標高約800公尺的然別湖，最後在湖畔溫泉泡湯。",
+    "在展望台俯瞰十胜平原，前往海拔约800米的然别湖，最后在湖畔温泉泡汤。",
+    "전망대에서 도카치 평야를 내려다보고 해발 약 800m의 시카리베쓰호로. 호숫가 온천에서 당일 입욕."
+   ],
+   "stops": [
+    {
+     "place_id": "ougigahara-observatory",
+     "stay_min": 20
+    },
+    {
+     "place_id": "lake-shikaribetsu",
+     "stay_min": 60
+    },
+    {
+     "place_id": "hotel-fusui",
+     "stay_min": 60,
+     "note": [
+      "日帰り入浴（受付時間を確認）",
+      "Day-use bath (check reception hours)",
+      "純泡湯（請確認受理時間）",
+      "纯泡汤（请确认受理时间）",
+      "당일 입욕 (접수 시간 확인)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "town-art-sweets",
+   "status": "review",
+   "mode": "car",
+   "title": [
+    "まちなかアートとスイーツ",
+    "Art and sweets in town",
+    "市區藝術與甜點",
+    "市区艺术与甜点",
+    "시내 아트와 디저트"
+   ],
+   "summary": [
+    "美術館で絵画を鑑賞し、併設のカフェでランチ。十勝の素材のケーキを味わい、道の駅でおみやげを。",
+    "Enjoy paintings at the art museum and lunch at its café, taste cakes made with Tokachi ingredients, then shop for souvenirs at the roadside station.",
+    "在美術館欣賞畫作，於附設咖啡廳享用午餐，品嚐十勝食材蛋糕，再到道之驛買伴手禮。",
+    "在美术馆欣赏画作，于附设咖啡厅享用午餐，品尝十胜食材蛋糕，再到道之驿买伴手礼。",
+    "미술관에서 그림을 감상하고 병설 카페에서 점심. 도카치 식재료 케이크를 맛보고 휴게소에서 기념품 쇼핑."
+   ],
+   "stops": [
+    {
+     "place_id": "fukuhara-art-museum",
+     "stay_min": 60
+    },
+    {
+     "place_id": "cafe-enju",
+     "stay_min": 50,
+     "note": [
+      "美術館と同じ建物",
+      "In the same building as the museum",
+      "與美術館同一棟建築",
+      "与美术馆同一栋建筑",
+      "미술관과 같은 건물"
+     ]
+    },
+    {
+     "place_id": "shikaoi-roku",
+     "stay_min": 30
+    },
+    {
+     "place_id": "michinoeki-shikaoi",
+     "stay_min": 30
+    }
+   ]
+  },
+  {
+   "id": "urimaku-horse-farm",
+   "status": "review",
+   "mode": "car",
+   "title": [
+    "瓜幕 馬と牧場めぐり",
+    "Horses and farms of Urimaku",
+    "瓜幕 馬與牧場之旅",
+    "瓜幕 马与牧场之旅",
+    "우리마쿠 말과 목장 둘러보기"
+   ],
+   "summary": [
+    "馬の道の駅とライディングパーク、酪農家のファームレストラン、湧き水のチーズ工房をめぐる。",
+    "Visit the horse-themed roadside station and riding park, a dairy farm's restaurant, and a cheese workshop using spring water.",
+    "造訪以馬為主題的道之驛與騎馬公園、酪農家的農場餐廳，以及使用湧泉的起司工房。",
+    "造访以马为主题的道之驿与骑马公园、酪农家的农场餐厅，以及使用涌泉的芝士工房。",
+    "말을 테마로 한 휴게소와 승마 공원, 낙농가의 팜 레스토랑, 용천수를 쓰는 치즈 공방을 둘러본다."
+   ],
+   "stops": [
+    {
+     "place_id": "riding-park",
+     "stay_min": 60,
+     "note": [
+      "乗馬体験は日によって異なります（要確認）",
+      "Riding sessions vary by day (please check)",
+      "騎馬體驗依日期而異（請確認）",
+      "骑马体验依日期而异（请确认）",
+      "승마 체험은 날짜에 따라 다름 (확인 필요)"
+     ]
+    },
+    {
+     "place_id": "michinoeki-urimaku",
+     "stay_min": 20
+    },
+    {
+     "place_id": "country-home-fukei",
+     "stay_min": 60
+    },
+    {
+     "place_id": "shikaoi-cheese",
+     "stay_min": 20
+    }
+   ]
   }
  ],
  "alerts": [

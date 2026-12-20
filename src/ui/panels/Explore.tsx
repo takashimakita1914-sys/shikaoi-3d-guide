@@ -143,18 +143,3 @@ export function UsefulInfo() {
     </div>
   );
 }
-
-export function Courses() {
-  const app = useApp();
-  return (
-    <div className="panel-scroll">
-      <PanelHeader title={app.T.courses} onBack={() => app.go('/')} />
-      <div className="empty-state">
-        <Icon name="route" />
-        <h3>{app.T.coursesPending}</h3>
-        <p>{app.T.coursesHint}</p>
-        <button type="button" className="btn btn-primary" onClick={() => app.go('/explore')}><Icon name="see" /> {app.T.explore}</button>
-      </div>
-    </div>
-  );
-}

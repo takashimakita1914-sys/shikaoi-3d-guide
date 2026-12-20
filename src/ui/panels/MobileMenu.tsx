@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../ctx.tsx';
-import { Icon, Photo, StatusBadge, menuText, pickPhoto } from '../common.tsx';
+import { Icon, Marks, Photo, StatusBadge, menuText, pickPhoto } from '../common.tsx';
 import { evaluateHours } from '../../domain/hours.ts';
 import { DEFAULT_FOOD_CATEGORIES } from '../../domain/search.ts';
 import { isPlaceId } from '../../domain/share.ts';
@@ -91,6 +91,7 @@ export function MobileMenu({ id, locale, setLocale }: { id: string; locale: Loca
         {p.notice && <div className="notice notice-warning">{p.notice}</div>}
         {p.menu.some((m) => m.draft) && <p className="mm-draft" data-testid="mm-menu-draft"><Icon name="info" /> {T.menuDraft}</p>}
         {draft && <p className="mm-draft" data-testid="mm-draft"><Icon name="info" /> {T.menuTrDraft}</p>}
+        {p.menu.some((m) => m.marks?.length) && <p className="mm-draft mm-marks-note" data-testid="mm-marks-note"><Icon name="info" /> {T.marksNote}</p>}
 
         {groups.length > 1 && (
           <nav className="mm-sections" aria-label={T.menu}>
@@ -115,6 +116,7 @@ export function MobileMenu({ id, locale, setLocale }: { id: string; locale: Loca
                         <span className="mm-item-name">{t.name}</span>
                         {t.tr && <span className="mm-item-ja" lang="ja">{m.name}</span>}
                         {(t.description || t.note) && <span className="mm-item-note">{[t.description, t.note].filter(Boolean).join(' ')}</span>}
+                        <Marks m={m} locale={locale} />
                         <span className="mm-item-foot">
                           <span className="mm-tags">{tags.map((c) => <span key={c!.id} className="mm-tag">{c!.icon} {pick(locale, c!.label, c!.label_en, c!.label_i18n)}</span>)}</span>
                           <span className={`mm-price${m.price_yen == null ? ' is-unknown' : ''}`}>{price(m, locale, T.priceAsk, T.priceFrom)}</span>

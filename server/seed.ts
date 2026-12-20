@@ -28,6 +28,11 @@ export function seedIfEmpty(store: Store, opts: { bundlePath?: string; quiet?: b
     });
     if (!opts.quiet) console.log(`[seed] 初期データを投入しました（施設 ${b.places.length}件）`);
   }
+  // モデルコース（後から追加した項目）。既存DBにも未登録なら初期データから入れる
+  if (!store.getSetting('courses')) {
+    const b = JSON.parse(readFileSync(opts.bundlePath ?? join(ROOT, 'data/seed/bundle.json'), 'utf8')) as PublicBundle;
+    if (b.courses?.length) store.db.prepare('INSERT INTO settings (key, data) VALUES (?, ?) ON CONFLICT(key) DO NOTHING').run('courses', JSON.stringify(b.courses));
+  }
   if (!users) {
     const auth = new Auth(store);
     const fromEnv = process.env.ADMIN_INITIAL_PASSWORD;

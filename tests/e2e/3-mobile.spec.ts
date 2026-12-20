@@ -40,3 +40,16 @@ test('スマホ用メニューは不正な施設IDでは表示しない', async 
   await expect(page.getByTestId('mobile-menu')).toBeVisible();
   await expect(page.locator('.mm-item')).toHaveCount(0);
 });
+
+test('お店に置くタブレット（?kiosk=1&shop=）：そのお店の多言語メニューだけを表示し、食材マークと注意書きを出す', async ({ page }) => {
+  await page.goto('/?kiosk=1&shop=soba-kato');
+  await expect(page.getByTestId('shop-kiosk')).toBeVisible();
+  await expect(page.getByTestId('mobile-menu')).toBeVisible();
+  await expect(page.getByTestId('signage')).toHaveCount(0);
+  await expect(page.locator('.maplibregl-map')).toHaveCount(0);
+  await expect(page.getByTestId('mm-marks-note')).toBeVisible();
+  await expect(page.getByTestId('mm-menu-draft')).toBeVisible();
+  await expect(page.locator('.mm-item').filter({ hasText: 'かしわ' }).first().locator('.mark-soba')).toBeVisible();
+  await page.locator('.mm-langs [data-lang="ko"]').click();
+  await expect(page.locator('.mm-langs [data-lang="ko"]')).toHaveAttribute('aria-checked', 'true');
+});

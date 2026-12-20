@@ -5,8 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { CURATION, EXCLUDE, EXTRA_PLACES } from '../data/curation/places.curation.mjs';
 import { EVENTS, GIFTS, SIGNAGE, ALERTS, RESTRICTIONS, KIOSK } from '../data/curation/content.curation.mjs';
+import { COURSES } from '../data/curation/courses.curation.mjs';
 import { toPublicBundle } from '../src/domain/publish.ts';
 import { DEFAULT_FOOD_CATEGORIES } from '../src/domain/search.ts';
+import { marksOf } from './lib/menu-marks.mjs';
 import { ITEM_TR as ITEM_TR_BASE, SECTION_TR as SECTION_TR_BASE, MENU_TR_META } from '../data/curation/menu-translations.mjs';
 import { ITEM_TR_2026, SECTION_TR_2026 } from '../data/curation/menu-translations-2026.mjs';
 const ITEM_TR = { ...ITEM_TR_BASE, ...ITEM_TR_2026 };
@@ -46,7 +48,9 @@ const withTr = (items) => items.map((it) => {
   ].filter(([, v]) => v))]));
   return out;
 });
-const menuOf = (id, base) => withTr(withPhoto(id, menuRaw(id, base)));
+// 主な食材・注意（目安）。menus.json の品目に marks があればそれを正とする（店舗確認で直したもの）
+const withMarks = (id, items) => items.map((it) => ({ ...it, marks: it.marks ?? marksOf(it, id) }));
+const menuOf = (id, base) => withMarks(id, withTr(withPhoto(id, menuRaw(id, base))));
 const menuRaw = (id, base) => {
   const mm = MENUS[id];
   if (!mm) return base;
@@ -162,6 +166,7 @@ for (const p of places) {
   }
 }
 for (const ev of EVENTS) if (ev.place_id && !ids.has(ev.place_id)) errors.push(`イベントの施設ID不明 ${ev.id} -> ${ev.place_id}`);
+for (const c of COURSES) for (const st of c.stops) if (!ids.has(st.place_id)) errors.push(`コースの立寄り先不明 ${c.id}: ${st.place_id}`);
 for (const s of SIGNAGE) { const m = s.target?.match(/^#\/place\/(.+)$/); if (m && !ids.has(m[1])) errors.push(`サイネージ遷移先不明 ${s.id}`); }
 
 for (const k of Object.keys(ITEM_TR)) if (!usedTr.has(k)) errors.push(`メニュー訳の品目が存在しない ${k}`);
@@ -170,7 +175,7 @@ if (errors.length) { console.error('検証エラー:\n' + errors.join('\n')); pr
 const bundle = {
   generated_at: new Date().toISOString(),
   data_version: 1,
-  places, events: EVENTS, gifts: GIFTS, food_categories: FOOD_CATEGORIES, signage: SIGNAGE, alerts: ALERTS, restrictions: RESTRICTIONS, kiosk: KIOSK,
+  places, events: EVENTS, gifts: GIFTS, food_categories: FOOD_CATEGORIES, signage: SIGNAGE, courses: COURSES, alerts: ALERTS, restrictions: RESTRICTIONS, kiosk: KIOSK,
   sources: [
     { id: 'shikaoi-net', url: 'https://www.shikaoi.net/', publisher: '鹿追町観光協会', retrieved_at: extract.retrieved_at },
     { id: 'gsi', url: 'https://maps.gsi.go.jp/development/ichiran.html', publisher: '国土地理院', retrieved_at: '2026-12-19' },

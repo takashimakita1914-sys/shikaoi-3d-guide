@@ -12,13 +12,17 @@ import { FoodPicker, Results } from './panels/Food.tsx';
 import { PlaceDetail } from './panels/PlaceDetail.tsx';
 import { RoutePanel } from './panels/RoutePanel.tsx';
 import { EventsList, EventDetail, EventCalendar } from './panels/Events.tsx';
-import { PlaceList, Furusato, UsefulInfo, Courses } from './panels/Explore.tsx';
+import { PlaceList, Furusato, UsefulInfo } from './panels/Explore.tsx';
+import { Courses } from './panels/Courses.tsx';
 import { MobileGo } from './panels/MobileGo.tsx';
 import { MobileMenu } from './panels/MobileMenu.tsx';
 import { PositionEditor } from './panels/PositionEditor.tsx';
 import { Signage } from './Signage.tsx';
 
 const VIS_KEY = 'shikaoi.visibility';
+import { ShopKiosk } from './panels/ShopKiosk.tsx';
+import { isPlaceId } from '../domain/share.ts';
+import { StatsPanel } from './panels/StatsPanel.tsx';
 import { QrModal } from './QrModal.tsx';
 
 function parseHash(): { path: string; query: URLSearchParams } {
@@ -211,9 +215,10 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
     case 'souvenir': panel = <PlaceList listKey="souvenir" />; break;
     case 'furusato': panel = <Furusato />; break;
     case 'info': panel = <UsefulInfo />; break;
-    case 'courses': panel = <Courses />; break;
+    case 'courses': panel = <Courses id={seg[1]} />; break;
     case 'go': panel = <MobileGo />; break;
     case 'pos': panel = <PositionEditor />; break; // 管理用：ピンの位置調整（リンクなし）
+    case 'stats': panel = <StatsPanel />; break; // 管理用：利用状況（この端末の集計、リンクなし）
     default: panel = <Home />;
   }
   // 管理用の画面では非表示の施設も地図に出す（位置の確認・表示の切り替えのため）
@@ -221,6 +226,11 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
   const listFallback = !mapOk;
   const activeBottom = BOTTOM.find((b) => route.path.startsWith(b.path) || (b.key === 'gourmet' && (route.path.startsWith('/results'))))?.key;
 
+  // お店に置くタブレット（?kiosk=1&shop=<施設ID>）：そのお店の多言語メニューだけを表示
+  const shopId = url.get('shop');
+  if (isKiosk && shopId && isPlaceId(shopId)) {
+    return <Ctx.Provider value={ctx}><ShopKiosk id={shopId} locale={locale} setLocale={setLocale} home={bundle.kiosk.default_locale && isLocale(bundle.kiosk.default_locale) ? bundle.kiosk.default_locale : 'ja'} /></Ctx.Provider>;
+  }
   // スマホ用メニュー（店舗のQR）：地図を読み込まず単独の画面で表示
   if (seg[0] === 'm' && !isKiosk) {
     return <Ctx.Provider value={ctx}><MobileMenu id={seg[1] ?? ''} locale={locale} setLocale={setLocale} /></Ctx.Provider>;

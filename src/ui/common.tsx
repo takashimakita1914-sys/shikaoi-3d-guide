@@ -7,6 +7,7 @@ import { ICONS, kindMeta, kindLabel, areaLabel, statusLabel } from './meta.ts';
 import { useApp } from './ctx.tsx';
 import { STATIC_TRIAL } from '../app/data.ts';
 import { DEFAULT_FOOD_CATEGORIES } from '../domain/search.ts';
+import { MARKS, markLabel } from '../domain/marks.ts';
 import { isBanner, photoFit } from './photo.ts';
 export { isBanner, photoFit };
 
@@ -201,4 +202,10 @@ export function SourceNote({ p }: { p: Place }) {
 export function todayHoursText(p: Place, now: Date): string {
   const h = evaluateHours(p.hours, now);
   return h.todayRanges.length ? formatRanges(h.todayRanges) : '';
+}
+
+/** 主な食材・注意（目安）のマーク */
+export function Marks({ m, locale }: { m: { marks?: import('../domain/types.ts').MenuMark[] }; locale: import('../app/i18n.ts').Locale }) {
+  if (!m.marks?.length) return null;
+  return <span className="marks">{m.marks.map((k) => <span key={k} className={`mark mark-${k}`} title={markLabel(k, locale)}><span aria-hidden="true">{MARKS[k].icon}</span>{markLabel(k, locale)}</span>)}</span>;
 }
