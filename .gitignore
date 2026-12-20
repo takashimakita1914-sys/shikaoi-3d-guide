@@ -10,3 +10,4 @@ test-results/
 playwright-report/
 dist-trial/
 dist-pages/
+dist-check/
