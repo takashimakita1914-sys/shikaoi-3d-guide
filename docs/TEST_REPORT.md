@@ -140,3 +140,7 @@
 ## スポットの表示・非表示を追加後（2026-12-20）
 - `npm run typecheck`：エラー0／`npm test`：67件合格／`npm run test:e2e -- --trace off`：39件合格（3.4分、表示・非表示の試験を2画面サイズで追加。CalCal 追加後に再実行し39件合格）
 - 手元の Pages ビルドで撮影確認（スイッチ、非表示の薄い表示、件数）。実機（iPad）は未確認。
+
+## 非表示10件・位置2件の反映後（2026-12-20）
+- `npm run typecheck`：エラー0／`npm test`：67件合格／`npm run test:e2e -- --trace off`：39件合格（3.3分）
+- 公開データで hidden=10件、Hot air・CalCal の座標が指定どおりであることを確認。実機（iPad）は未確認。

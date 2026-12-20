@@ -32,7 +32,7 @@ export const CURATION = {
     summary_en: 'Patisserie next to Daisougen no Chiisana Ie; cakes made with domestic wheat and Tokachi ingredients, with an eat-in corner.',
     food: ['cake', 'cafe'], menu: [m('cakes', 'ケーキ（国産小麦・十勝の食材）', ['cake'], { meal: ['cafe'] })],
     hours: H('営業時間 10:00〜18:00／定休日 木曜日', [r('10:00', '18:00')], [C(4)]), tags: ['local_ingredients'] },
-  6: { id: 'nishikami-keiei-kumiai', pos: [142.945701, 43.1674], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['shop'], kana: 'にしかみけいえいくみあい',
+  6: { id: 'nishikami-keiei-kumiai', hidden: true /* 発注者が案内画面で非表示を選択（2026-12-20） */, pos: [142.945701, 43.1674], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['shop'], kana: 'にしかみけいえいくみあい',
     summary: '高原の畑で育てた作物を製品化する農家の生産組合。受注後に石臼で挽くそば粉や、無着色の切干大根など。',
     food: [], menu: [], hours: null, tags: ['product', 'soba_flour', 'local_ingredients'] },
   7: { id: 'torisei-shikaoi', kinds: ['eat'], kana: 'とりせいしかおいてん', name_en: 'Torisei Shikaoi',
@@ -141,7 +141,7 @@ export const CURATION = {
     summary: '然別湖でカヌーなどのアウトドアプログラムを提供するプロガイド集団。家族・グループ・修学旅行にも対応。',
     summary_en: 'Professional guides offering canoeing and outdoor programs on Lake Shikaribetsu.', hours: null, tags: ['lake', 'canoe', 'reservation_required'] },
   // 位置：発注者が位置確認画面（#/pos）で確認済み（OK、2026-12-20）
-  36: { id: 'lake-shikaribetsu', kinds: ['see', 'play'], kana: 'しかりべつこ', name_en: 'Lake Shikaribetsu',
+  36: { id: 'lake-shikaribetsu', hidden: true /* 発注者が案内画面で非表示を選択（2026-12-20） */, kinds: ['see', 'play'], kana: 'しかりべつこ', name_en: 'Lake Shikaribetsu',
     summary: '標高約800m、北海道で最も高所にある自然湖「天空の湖」。透明度が高く、固有種ミヤベイワナが生息。カヌー・遊覧船・冬のしかりべつ湖コタン。',
     summary_en: 'At about 800 m, Hokkaido\'s highest natural lake — the "lake in the sky". Canoeing, cruises, and the winter ice village.',
     hours: null, stay_minutes: 90, tags: ['lake', 'nature', 'geopark', 'scenic'] },
@@ -160,7 +160,7 @@ export const CURATION = {
   44: { id: 'boreal-forest', pos: [143.104999, 43.273561], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['play'], kana: 'ぼれあるふぉれすと', name_en: 'Boreal Forest',
     summary: '然別湖周辺を中心にカヌー・登山・自然観察のツアーを行うガイド。', summary_en: 'Guided canoe, hiking and nature tours around Lake Shikaribetsu.', hours: null, notice: 'ツアーの集合場所は然別湖です（地図のピンは集合場所、住所は事務所）。', // 発注者より（2026-12-20）
     tags: ['canoe', 'trekking', 'reservation_required'] },
-  45: { id: 'hot-air', kinds: ['play'], kana: 'ほっとえあー', name_en: 'Hot air (balloon)',
+  45: { id: 'hot-air', pos: [143.025755, 43.169663], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['play'], kana: 'ほっとえあー', name_en: 'Hot air (balloon)',
     summary: '熱気球体験。集合場所は道の駅うりまく駐車場。', summary_en: 'Hot-air balloon experience. Meeting point: Roadside Station Urimaku parking.', hours: null, tags: ['sky', 'reservation_required'] },
   47: { id: 'my-stable', pos: [142.987759, 43.126404], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['play'], kana: 'まいすてーぶる', name_en: 'My Stable',
     summary: '屋内馬場での初心者レッスンから「馬の道」での野外ホーストレッキングまで、技量に合わせた乗馬プラン。',
@@ -180,7 +180,7 @@ export const CURATION = {
     summary_en: 'Neighborhood bakery using Tokachi wheat; certified Tokachi Brand shop.',
     food: ['bread', 'takeout'], menu: [m('bread', '食パン・菓子パン・ハード系パン（十勝産小麦）', ['bread', 'takeout'])],
     hours: H('営業時間 10:00〜18:00／定休日 月・火（火曜は不定休）', [r('10:00', '18:00')], [C(1), C(2)], { irregular: true }), tags: ['local_ingredients'] },
-  51: { id: 'senjo-kuzure', kinds: ['see'], kana: 'せんじょうくずれ', name_en: 'Senjo-kuzure',
+  51: { id: 'senjo-kuzure', hidden: true /* 発注者が案内画面で非表示を選択（2026-12-20） */, kinds: ['see'], kana: 'せんじょうくずれ', name_en: 'Senjo-kuzure',
     summary: '溶岩の塊が崩れて重なり合った広大な岩場。高山植物が育ち、ナキウサギが生息する。',
     summary_en: 'Vast field of collapsed lava boulders, home to alpine plants and pikas.', hours: null, stay_minutes: 15, tags: ['geopark', 'nature', 'scenic'] },
   // 位置：発注者が位置確認画面（#/pos）で確認済み（OK、2026-12-20）
@@ -188,7 +188,7 @@ export const CURATION = {
     summary: '北海道三大秘湖のひとつ。然別湖の東、原生林の奥にある周囲約1kmの湖で、徒歩でしか行けない。',
     summary_en: 'One of Hokkaido\'s three "secret lakes"; reachable only on foot through primeval forest.',
     hours: null, notice: '車では行けません。然別湖畔から徒歩約1時間30分。登山の装備と最新の登山道情報を確認してください。', walk_only: true, tags: ['nature', 'trekking'] },
-  53: { id: 'shikaribetsu-kyo', kinds: ['see'], kana: 'しかりべつきょう', name_en: 'Shikaribetsu Gorge',
+  53: { id: 'shikaribetsu-kyo', hidden: true /* 発注者が案内画面で非表示を選択（2026-12-20） */, kinds: ['see'], kana: 'しかりべつきょう', name_en: 'Shikaribetsu Gorge',
     summary: '然別湖と背中合わせの山峡。自然林の景観が楽しめるドライブルートで、秘境の露天風呂も人気。',
     summary_en: 'Mountain gorge behind Lake Shikaribetsu — a scenic forest drive with secluded open-air baths.', hours: null, tags: ['nature', 'onsen', 'scenic'] },
   55: { id: 'cafe-mahalo', pos: [142.99416, 43.098333], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['eat'], kana: 'かふぇまはろ', name_en: 'Cafe Mahalo',
@@ -203,7 +203,7 @@ export const CURATION = {
     summary_en: 'Cheese workshop using Daisetsuzan spring water: mozzarella, cheddar, aged gouda.',
     food: ['dairy'], menu: [m('mozzarella', 'モッツァレラチーズ', ['dairy']), m('cheddar', 'チェダーチーズ', ['dairy']), m('gouda', 'ゴーダチーズ', ['dairy'])], hours: null, tags: ['product', 'dairy'] },
   // 位置：発注者が位置確認画面（#/pos）で確認済み（OK、2026-12-20）
-  61: { id: 'shikaribetsu-onsen', kinds: ['onsen'], kana: 'しかりべつこおんせん', name_en: 'Lake Shikaribetsu Onsen',
+  61: { id: 'shikaribetsu-onsen', hidden: true /* 発注者が案内画面で非表示を選択（2026-12-20） */, kinds: ['onsen'], kana: 'しかりべつこおんせん', name_en: 'Lake Shikaribetsu Onsen',
     summary: 'ホテル風水の源泉100％かけ流しの大浴場・露天風呂。遊覧船乗り場の奥に足湯。冬はコタン期間中に湖上露天風呂。',
     summary_en: 'Free-flowing hot spring at Hotel Fusui; footbath near the cruise pier; ice-top open-air bath during the winter Kotan.',
     hours: null, tags: ['lake', 'onsen'] },
@@ -211,7 +211,7 @@ export const CURATION = {
   63: { id: 'shikaribetsu-river-park-golf', kinds: ['play'], kana: 'しかりべつがわこうえんぱーくごるふじょう',
     summary: 'しかりべつ川公園のパークゴルフ場。料金 大人300円・高校生200円・小中学生100円。',
     hours: H('利用時間 9:00〜17:00／定休日 火曜日（冬期の営業は要確認）', [r('09:00', '17:00')], [C(2)], { note: '冬期の営業有無は出典に記載がありません' }), fees: [{ label: '大人', yen: 300 }, { label: '高校生', yen: 200 }, { label: '小中学生', yen: 100 }], tags: ['kids_activity'] },
-  65: { id: 'sakura-promenade', kinds: ['see'], kana: 'さくらなみきのゆうほどう', name_en: 'Cherry Blossom Promenade',
+  65: { id: 'sakura-promenade', hidden: true /* 発注者が案内画面で非表示を選択（2026-12-20） */, kinds: ['see'], kana: 'さくらなみきのゆうほどう', name_en: 'Cherry Blossom Promenade',
     summary: '然別川の堤防に約18kmにわたって続くエゾヤマザクラの並木道。例年5月中旬が見頃。',
     summary_en: 'An 18 km avenue of Ezo mountain cherry trees on the Shikaribetsu River embankment; best around mid-May.',
     hours: null, location_accuracy: 'estimated', tags: ['spring', 'walking', 'cycling'] },
@@ -241,7 +241,7 @@ export const CURATION = {
     hours: null, notice: '出典の冬季営業情報が古い（2020年）ため、営業日は公式サイトで確認してください。', tags: ['onsen', 'nature'] },
   76: { id: 'shikaoi-sausage-factory', pos: [142.982936, 43.090288], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['shop'], kana: 'しかおいそーせーじふぁくとりー', name_en: 'Shikaoi Sausage Factory',
     summary: '十勝産豚を使い添加物を最小限にした手作りソーセージ工房。', summary_en: 'Small workshop making additive-minimal sausages from Tokachi pork.', food: [], menu: [], hours: null, tags: ['product', 'local_ingredients'] },
-  78: { id: 'bell-veggy', pos: [143.013583, 43.172713], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['shop'], kana: 'べるべじー', summary: '夏秋いちごを自家栽培する農場。イベントではキッチンカーでいちごスムージーを販売。', hours: null,
+  78: { id: 'bell-veggy', hidden: true /* 発注者が案内画面で非表示を選択（2026-12-20） */, pos: [143.013583, 43.172713], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['shop'], kana: 'べるべじー', summary: '夏秋いちごを自家栽培する農場。イベントではキッチンカーでいちごスムージーを販売。', hours: null,
     notice: '12月〜4月は「CalCal まちなか店」（新町3丁目）で営業しています。農場（掲載住所）の店舗は、キッチンカー出店が中心のため、ほとんど営業していません。', // 発注者より（2026-12-20）
     tags: ['strawberry', 'product'] },
   // 位置：発注者が位置確認画面（#/pos）で確認済み（OK、2026-12-20）
@@ -252,7 +252,7 @@ export const CURATION = {
     hours: H('営業時間 10:00〜16:00 夏期営業・不定休', [], [], { irregular: true, note: '夏期営業の期間が出典に記載されていないため、営業判定は行わず「要確認」と表示します' }),
     tags: ['lake', 'scenic'] },
   // 位置：発注者が位置確認画面（#/pos）で確認済み（OK、2026-12-20）
-  81: { id: 'asano-seika', kinds: ['shop'], kana: 'あさのせいか', summary: '極太切干大根や乾燥焙煎十勝ごぼうの生産者。道の駅しかおい等で販売。', hours: null, tags: ['product'] },
+  81: { id: 'asano-seika', hidden: true /* 発注者が案内画面で非表示を選択（2026-12-20） */, kinds: ['shop'], kana: 'あさのせいか', summary: '極太切干大根や乾燥焙煎十勝ごぼうの生産者。道の駅しかおい等で販売。', hours: null, tags: ['product'] },
   // 位置：発注者が位置確認画面（#/pos）で確認済み（OK、2026-12-20）
   82: { id: 'shirakaba-to-kaze', kinds: ['stay'], kana: 'しらかばとかぜ', name_en: 'B&B Shirakaba to Kaze', summary: '白樺林の中のB&B。', hours: null },
   83: { id: 'country-papa', pos: [142.983782, 43.115627], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['eat', 'stay'], kana: 'かんとりーぱぱ', name_en: 'Country Papa',
@@ -272,7 +272,7 @@ export const CURATION = {
     food: ['meat'], menu: [m('tan', '牛タン', ['meat'], { meal: ['dinner'] }), m('sagari', 'サガリ', ['meat'], { meal: ['dinner'] }), m('kalbi', 'カルビ', ['meat'], { meal: ['dinner'] }), m('mino', 'ミノ', ['meat'], { meal: ['dinner'] })],
     hours: H('営業時間 17:00〜22:00／定休日 月曜日・火曜日', [r('17:00', '22:00')], [C(1), C(2)]) },
   88: { id: 'tomaru-cafe', pos: [142.982457, 43.091122], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['stay'], kana: 'とまるかふぇしかおい', summary: '古民家をリノベーションした一軒貸しの宿（カフェは休業中・イベント時のみ）。', hours: null },
-  89: { id: 'yukiakari-kurobuta', pos: [142.990421, 43.126382], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['shop'], kana: 'ゆきあかり とかちほうぼくくろぶた', name_en: 'Yukiakari (Tokachi free-range black pork)',
+  89: { id: 'yukiakari-kurobuta', hidden: true /* 発注者が案内画面で非表示を選択（2026-12-20） */, pos: [142.990421, 43.126382], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['shop'], kana: 'ゆきあかり とかちほうぼくくろぶた', name_en: 'Yukiakari (Tokachi free-range black pork)',
     summary: '十勝産の小麦やじゃがいもを餌に約12か月放牧で育てる「十勝放牧黒豚」の生産・販売。',
     summary_en: 'Producer of Tokachi free-range black pork raised about 12 months on local feed.',
     food: [], menu: [], hours: H('営業時間 9:00〜17:00／定休日 日曜日', [r('09:00', '17:00')], [C(0)]), tags: ['product', 'local_ingredients'] },
@@ -310,7 +310,7 @@ export const CURATION = {
   98: { id: 'fujita-farm', pos: [143.02672, 43.186231], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['play', 'see', 'stay'], kana: 'かんとりーふぁーまーずふじたぼくじょう', name_en: 'Country Farmers Fujita Farm',
     summary: '1913年から続く酪農家の体験型観光牧場（酪農教育ファーム認定）。牧場見学や乳しぼり体験、コテージ宿泊。',
     summary_en: 'Dairy farm since 1913 offering farm tours, milking experiences and cottages.', hours: null, tags: ['dairy_farm', 'kids_activity'] },
-  99: { id: 'shikaoi-gama', pos: [142.990016, 43.09736], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['shop', 'see'], kana: 'しかおいがま', name_en: 'Shikaoi-gama (pottery)',
+  99: { id: 'shikaoi-gama', hidden: true /* 発注者が案内画面で非表示を選択（2026-12-20） */, pos: [142.990016, 43.09736], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['shop', 'see'], kana: 'しかおいがま', name_en: 'Shikaoi-gama (pottery)',
     summary: '良質な地元の粘土から1975年に始まった郷土工芸「鹿追焼」の窯（鹿追町陶芸工作館）。', hours: null, tags: ['craft', 'rainy_day'] },
   100: { id: 'pika-shikaoi', pos: [142.990686, 43.104524], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['stay'], kana: 'ぴかしかおい', name_en: 'Pika Shikaoi', summary: '元喫茶店を改装した一棟貸しの宿（KISSA・ANNEX）。チェックイン15:00〜／チェックアウト11:00。', hours: null },
   101: { id: 'cafe-oshaberi-shashinkan', pos: [142.991411, 43.10334], pos_note: '発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）', kinds: ['eat'], kana: 'かふぇおしゃべりなしゃしんかん',
@@ -332,13 +332,13 @@ export const EXTRA_PLACES = [
   },
   {
     // 発注者より（2026-12-20）：Bell Veggy が12月〜4月に営業する店舗。住所は発注者が共有した Google マップの店舗情報による。
-    // 座標は国土地理院の地名検索（新町三丁目の代表点）で、建物は未特定 → 位置確認画面（#/pos）で発注者が指定する。
+    // 座標は発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）。
     id: 'calcal-machinaka', name: 'CalCal まちなか店', kana: 'かるかるまちなかてん', name_en: 'CalCal Machinaka',
-    kinds: ['shop'], lng: 142.992691, lat: 43.105789, location_role: 'center', location_accuracy: 'estimated',
+    kinds: ['shop'], lng: 142.992598, lat: 43.105795, location_role: 'center', location_accuracy: 'estimated',
     address: '北海道河東郡鹿追町新町3丁目27-1', phone: null, url: null,
     summary: 'いちご農場 Bell Veggy が冬（12月〜4月）に営業する、まちなかのお店。',
     summary_en: 'Winter shop (December to April) run by Bell Veggy, a local strawberry farm.',
-    notice: '営業は12月〜4月。営業日・時間は未確認です。ピンの位置は新町3丁目の目安です。',
+    notice: '営業は12月〜4月。営業日・時間は未確認です。',
     source: { id: 'client:calcal-machinaka', url: 'https://maps.app.goo.gl/PmYrZ6oVPCv9wGTy9', publisher: '発注者（店舗情報の共有）', retrieved_at: '2026-12-20' },
     tags: [], hours: null,
   },

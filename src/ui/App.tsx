@@ -118,6 +118,8 @@ export function App({ bundle, from, syncedAt }: { bundle: PublicBundle; from: st
   // 表示・非表示：データの hidden に、この端末での切り替え（管理用の画面）を重ねる
   const [visOverride, setVisOverride] = useState<Record<string, boolean>>(() => { try { return JSON.parse(localStorage.getItem(VIS_KEY) ?? '{}') as Record<string, boolean>; } catch { return {}; } });
   useEffect(() => { try { localStorage.setItem(VIS_KEY, JSON.stringify(visOverride)); } catch { /* noop */ } }, [visOverride]);
+  // データに反映済み（データと同じ設定）になった切り替えは外す
+  useEffect(() => { setVisOverride((v) => { const same = Object.keys(v).filter((id) => allPlaceById.has(id) && v[id] === !allPlaceById.get(id)!.hidden); if (!same.length) return v; const n = { ...v }; for (const id of same) delete n[id]; return n; }); }, [allPlaceById]);
   const isHidden = useCallback((id: string) => { const o = visOverride[id]; return o === undefined ? !!allPlaceById.get(id)?.hidden : !o; }, [visOverride, allPlaceById]);
   const setShown = useCallback((id: string, shown: boolean | null) => setVisOverride((v) => {
     const n = { ...v };

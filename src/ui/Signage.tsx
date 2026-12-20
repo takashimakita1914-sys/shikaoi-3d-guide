@@ -21,8 +21,10 @@ export function Signage({ onStart }: { onStart(target: string | null): void }) {
         visual: 'image', image_url: g.media.find((m) => m.rights === 'approved' || m.rights === 'licensed_open')?.url ?? null, publication_status: 'published',
         gift_amount: g.amount_yen, credit: g.media[0]?.credit,
       } as SignageItem & { gift_amount: number | null; credit?: string }));
-    return buildPlaylist([...app.bundle.signage, ...gifts], app.bundle.kiosk.signage_mix, app.now, { online: app.online, alerts: app.bundle.alerts });
-  }, [app.bundle, app.online]);
+    // 非表示にしたスポットへ案内するスライドは出さない
+    const shown = app.bundle.signage.filter((sg) => { const m = sg.target?.match(/^#\/place\/([\w-]+)/); return !m || app.placeById.has(m[1]); });
+    return buildPlaylist([...shown, ...gifts], app.bundle.kiosk.signage_mix, app.now, { online: app.online, alerts: app.bundle.alerts });
+  }, [app.bundle, app.online, app.placeById]);
   const [i, setI] = useState(0);
   const item: SignageItem | undefined = list[i % Math.max(1, list.length)];
   const [qr, setQr] = useState<string | null>(null);

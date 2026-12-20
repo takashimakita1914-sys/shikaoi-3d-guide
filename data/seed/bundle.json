@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T02:24:09.300Z",
+ "generated_at": "2026-12-20T02:42:45.700Z",
  "data_version": 1,
  "places": [
   {
@@ -751,7 +751,7 @@
    "walk_only": false,
    "furusato_listed": true,
    "notice": null,
-   "hidden": false,
+   "hidden": true,
    "media": [
     {
      "id": "nishikami-keiei-kumiai--photo1",
@@ -4558,7 +4558,7 @@
    "furusato_listed": false,
    "stay_minutes": 90,
    "notice": null,
-   "hidden": false,
+   "hidden": true,
    "media": [
     {
      "id": "lake-shikaribetsu--photo1",
@@ -5128,10 +5128,10 @@
     "play"
    ],
    "area": "urimaku",
-   "lng": 143.025025,
-   "lat": 43.16976,
+   "lng": 143.025755,
+   "lat": 43.169663,
    "location_role": "center",
-   "location_accuracy": "source_pin",
+   "location_accuracy": "estimated",
    "address": "【集合場所】北海道河東郡鹿追町瓜幕西３丁目（道の駅 うりまく駐車場）",
    "phone": "0156-66-3535",
    "url": "https://www.hotair-h.com",
@@ -5960,7 +5960,7 @@
    "furusato_listed": false,
    "stay_minutes": 15,
    "notice": null,
-   "hidden": false,
+   "hidden": true,
    "media": [
     {
      "id": "senjo-kuzure--photo1",
@@ -6099,7 +6099,7 @@
    "walk_only": false,
    "furusato_listed": false,
    "notice": null,
-   "hidden": false,
+   "hidden": true,
    "media": [
     {
      "id": "shikaribetsu-kyo--photo1",
@@ -6620,7 +6620,7 @@
    "walk_only": false,
    "furusato_listed": false,
    "notice": null,
-   "hidden": false,
+   "hidden": true,
    "media": [
     {
      "id": "shikaribetsu-onsen--photo1",
@@ -6823,7 +6823,7 @@
    "walk_only": false,
    "furusato_listed": false,
    "notice": null,
-   "hidden": false,
+   "hidden": true,
    "media": [
     {
      "id": "sakura-promenade--photo1",
@@ -8051,7 +8051,7 @@
    "walk_only": false,
    "furusato_listed": false,
    "notice": "12月〜4月は「CalCal まちなか店」（新町3丁目）で営業しています。農場（掲載住所）の店舗は、キッチンカー出店が中心のため、ほとんど営業していません。",
-   "hidden": false,
+   "hidden": true,
    "media": [
     {
      "id": "bell-veggy--photo1",
@@ -8357,7 +8357,7 @@
    "walk_only": false,
    "furusato_listed": true,
    "notice": null,
-   "hidden": false,
+   "hidden": true,
    "media": [
     {
      "id": "asano-seika--photo1",
@@ -9699,7 +9699,7 @@
    "walk_only": false,
    "furusato_listed": false,
    "notice": null,
-   "hidden": false,
+   "hidden": true,
    "media": [
     {
      "id": "yukiakari-kurobuta--photo1",
@@ -11159,7 +11159,7 @@
    "walk_only": false,
    "furusato_listed": false,
    "notice": null,
-   "hidden": false,
+   "hidden": true,
    "media": [
     {
      "id": "shikaoi-gama--photo1",
@@ -11614,7 +11614,7 @@
    "media": [],
    "fees": null,
    "walk_only": false,
-   "notice": "営業は12月〜4月。営業日・時間は未確認です。ピンの位置は新町3丁目の目安です。",
+   "notice": "営業は12月〜4月。営業日・時間は未確認です。",
    "publication_status": "published",
    "version": 1,
    "verified_at": "2026-12-20",
@@ -11626,8 +11626,8 @@
    "kinds": [
     "shop"
    ],
-   "lng": 142.992691,
-   "lat": 43.105789,
+   "lng": 142.992598,
+   "lat": 43.105795,
    "location_role": "center",
    "location_accuracy": "estimated",
    "address": "北海道河東郡鹿追町新町3丁目27-1",
