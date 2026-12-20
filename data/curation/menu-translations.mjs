@@ -45,9 +45,6 @@ export const ITEM_TR = {
 
   'shokujidokoro-spot--katsudon': { name: ['Katsudon (Shikaoi pork loin cutlet on rice)', '豬排丼（鹿追產豬里肌）', '猪排盖饭（鹿追产猪里脊）', '가쓰동 (시카오이산 돼지 등심)'] },
   'shokujidokoro-spot--misoyaki': { name: ['Miso-grilled pork', '味噌燒', '味噌烧', '된장구이'] },
-  'shokujidokoro-spot--butadon': { name: ['Butadon (grilled pork on rice)', '豬肉丼', '猪肉盖饭', '부타동 (돼지고기 덮밥)'] },
-  'shokujidokoro-spot--tonkatsu': { name: ['Tonkatsu (pork cutlet)', '炸豬排', '炸猪排', '돈가스'] },
-  'shokujidokoro-spot--shogayaki': { name: ['Ginger pork', '薑燒豬肉', '姜烧猪肉', '생강구이 (쇼가야키)'] },
 
   'yamabe-en--teishoku-5': { name: ['5-dish set meal', '5品定食', '5品定食', '5품 정식'] },
   'yamabe-en--teishoku-4': { name: ['4-dish set meal', '4品定食', '4品定食', '4품 정식'] },
@@ -93,7 +90,6 @@ export const ITEM_TR = {
 
   'hananeko-bakery--bread': { name: ['Sliced bread, sweet breads, crusty breads (Tokachi wheat)', '吐司・甜麵包・硬式麵包（十勝產小麥）', '吐司・甜面包・硬式面包（十胜产小麦）', '식빵・단과자빵・하드 계열 빵 (도카치산 밀)'] },
 
-  'cafe-mahalo--pasta': { name: ['Seasonal pasta', '季節義大利麵', '季节意大利面', '계절 파스타'] },
   'cafe-mahalo--pizza': { name: ['Pizza', '披薩', '披萨', '피자'] },
   'cafe-mahalo--parfait': { name: ['Monthly parfait', '每月限定聖代', '每月限定芭菲', '이달의 파르페'] },
   'cafe-mahalo--bento': { name: ['Takeout bento (Shikaoi beef and pork)', '外帶便當（鹿追產牛肉・豬肉）', '外带便当（鹿追产牛肉・猪肉）', '테이크아웃 도시락 (시카오이산 소고기・돼지고기)'] },
@@ -103,8 +99,6 @@ export const ITEM_TR = {
   'shikaoi-cheese--gouda': { name: ['Gouda cheese', '高達起司', '高达奶酪', '고다 치즈'] },
 
   'cafe-enju--pasta': { name: ['Italian pasta', '義大利麵', '意大利面', '이탈리안 파스타'] },
-  'cafe-enju--cake-set': { name: ['Homemade cake set', '手作蛋糕套餐', '手工蛋糕套餐', '수제 케이크 세트'] },
-  'cafe-enju--lunch-set': { name: ['Lunch set (with salad and drink)', '午間套餐（附沙拉・飲料）', '午市套餐（含沙拉・饮料）', '런치 세트 (샐러드・음료 포함)'] },
 
   'kamokudo--bread': { name: ['Natural-yeast bread', '自製酵母麵包', '自制酵母面包', '자가제 효모빵'] },
 
@@ -122,7 +116,6 @@ export const ITEM_TR = {
   'country-papa--ebi-fry': { name: ['Fried prawns', '炸蝦', '炸虾', '새우튀김'], description: ['Three large prawns', '3尾大蝦', '3只大虾', '큰 새우 3마리'] },
   'country-papa--pork-steak': { name: ['Pork steak', '豬排（煎）', '猪排（煎）', '포크 스테이크'], description: ['Thick-cut Shikaoi pork loin', '厚切鹿追產豬里肌', '厚切鹿追产猪里脊', '두툼하게 썬 시카오이산 돼지 등심'] },
 
-  'nizen--lunch': { name: ['Homemade lunch', '手作午餐', '手工午餐', '수제 런치'] },
 
   'yakiniku-maruyoshi--tan': { name: ['Beef tongue', '牛舌', '牛舌', '우설 (소 혀)'] },
   'yakiniku-maruyoshi--sagari': { name: ['Sagari (beef skirt)', '橫膈膜（Sagari）', '横膈膜（Sagari）', '사가리 (안창살)'] },

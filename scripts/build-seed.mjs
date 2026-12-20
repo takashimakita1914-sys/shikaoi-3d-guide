@@ -7,7 +7,10 @@ import { CURATION, EXCLUDE, EXTRA_PLACES } from '../data/curation/places.curatio
 import { EVENTS, GIFTS, SIGNAGE, ALERTS, RESTRICTIONS, KIOSK } from '../data/curation/content.curation.mjs';
 import { toPublicBundle } from '../src/domain/publish.ts';
 import { DEFAULT_FOOD_CATEGORIES } from '../src/domain/search.ts';
-import { ITEM_TR, SECTION_TR, MENU_TR_META } from '../data/curation/menu-translations.mjs';
+import { ITEM_TR as ITEM_TR_BASE, SECTION_TR as SECTION_TR_BASE, MENU_TR_META } from '../data/curation/menu-translations.mjs';
+import { ITEM_TR_2026, SECTION_TR_2026 } from '../data/curation/menu-translations-2026.mjs';
+const ITEM_TR = { ...ITEM_TR_BASE, ...ITEM_TR_2026 };
+const SECTION_TR = { ...SECTION_TR_BASE, ...SECTION_TR_2026 };
 
 const extract = JSON.parse(fs.readFileSync('data/import/shikaoi-net-extract.json', 'utf8'));
 // 観光協会サイトの写真（scripts/import-photos.py で取得。使用許諾済み）
@@ -48,7 +51,11 @@ const menuRaw = (id, base) => {
   const mm = MENUS[id];
   if (!mm) return base;
   // status 'draft'：店舗確認前の下書き（Googleマップ掲載写真などから作成）。価格・出典URLは公開せず、確認が済んだら status を外す
-  if (mm.status === 'draft') return mm.items.map(({ price_yen: _p, ...it }) => ({ meal: undefined, ...it, id: `${id}--${it.id}`, price_yen: null, price_checked_at: null, draft: true }));
+  // keep：出典（観光協会）由来の既存品目のうち残すもの（写真付きの紹介など）
+  if (mm.status === 'draft') return [
+    ...base.filter((b) => (mm.keep ?? []).includes(b.id.slice(id.length + 2))),
+    ...mm.items.map(({ price_yen: _p, tax: _t, price_note: _n, ...it }) => ({ meal: undefined, ...it, id: `${id}--${it.id}`, price_yen: null, price_checked_at: null, draft: true })),
+  ];
   return mm.items.map((it) => ({ meal: undefined, ...it, id: `${id}--${it.id}`, price_checked_at: it.price_yen != null ? mm.checked_at : null, source_url: mm.source_url }));
 };
 const i18nOf = (entry) => entry ? Object.fromEntries(LOCS.filter((l) => entry[l]).map((l) => [l, entry[l]])) : undefined;
