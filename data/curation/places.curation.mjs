@@ -334,7 +334,8 @@ export const EXTRA_PLACES = [
     // 発注者より（2026-12-20）：Bell Veggy が12月〜4月に営業する店舗。住所は発注者が共有した Google マップの店舗情報による。
     // 座標は発注者が位置確認画面（#/pos）で建物を指定（2026-12-20）。
     id: 'calcal-machinaka', name: 'CalCal まちなか店', kana: 'かるかるまちなかてん', name_en: 'CalCal Machinaka',
-    kinds: ['shop'], lng: 142.992598, lat: 43.105795, location_role: 'center', location_accuracy: 'estimated',
+    // 飲食店として掲載（発注者の指示、2026-12-20）。Bell Veggy（観光協会掲載）の店舗。料理の内容は未確認のため料理カテゴリーは付けない
+    kinds: ['eat'], lng: 142.992598, lat: 43.105795, location_role: 'center', location_accuracy: 'estimated',
     address: '北海道河東郡鹿追町新町3丁目27-1', phone: null, url: null,
     summary: 'いちご農場 Bell Veggy が冬（12月〜4月）に営業する、まちなかのお店。',
     summary_en: 'Winter shop (December to April) run by Bell Veggy, a local strawberry farm.',
