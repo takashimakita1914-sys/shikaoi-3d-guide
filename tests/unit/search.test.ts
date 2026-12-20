@@ -68,3 +68,22 @@ describe('料理検索（実データ）', () => {
     if (firstClosed >= 0 && lastOpen >= 0) expect(lastOpen).toBeLessThan(firstClosed);
   });
 });
+
+describe('食材で選ぶ（目安）', () => {
+  const NOW = new Date('2026-12-22T12:30:00+09:00');
+  it('豚肉なし：丼の店でも豚肉マークのない品だけを示し、豚丼は出さない', () => {
+    const r = searchPlaces(places, { food: ['don'], now: NOW });
+    const r2 = searchPlaces(places, { food: ['don'], now: NOW, filters: { avoid: ['pork'] } });
+    expect(r.hits.length).toBeGreaterThan(0);
+    for (const h of r2.hits) for (const m of h.matchedMenu) expect(m.marks ?? []).not.toContain('pork');
+    expect(r2.hits.length).toBeLessThan(r.hits.length);
+  });
+  it('肉なし：肉類のマークがある品は除き、メニューのない店は未確認として除外', () => {
+    const r = searchPlaces(places, { kinds: ['eat'], now: NOW, filters: { avoid: ['meat'] } });
+    expect(r.hits.length).toBeGreaterThan(0);
+    for (const h of r.hits) {
+      expect(h.place.menu.length).toBeGreaterThan(0);
+      for (const m of h.matchedMenu) expect((m.marks ?? []).some((x) => ['pork', 'beef', 'chicken', 'lamb', 'venison'].includes(x))).toBe(false);
+    }
+  });
+});

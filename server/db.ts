@@ -136,6 +136,7 @@ export class Store {
       kiosk: this.getSetting<KioskSettings>('kiosk')!,
       sources: this.getSetting<PublicBundle['sources']>('sources') ?? [],
       courses: this.getSetting<NonNullable<PublicBundle['courses']>>('courses') ?? [],
+      faq: this.getSetting<NonNullable<PublicBundle['faq']>>('faq') ?? [],
     };
   }
 

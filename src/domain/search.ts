@@ -1,4 +1,4 @@
-import type { FoodCategory, MenuItem, Place, Tri } from './types.ts';
+import type { FoodCategory, MenuItem, MenuMark, Place, Tri } from './types.ts';
 import { evaluateHours, isOpenish, type HoursResult } from './hours.ts';
 import { haversineM } from './geo.ts';
 
@@ -45,7 +45,21 @@ export interface SearchFilters {
   budgetMax?: number | null;
   maxKm?: number | null;
   attrs?: string[]; // parking, takeout, kids, solo, wheelchair, card, foreign_menu, vegetarian, local_ingredients
+  /** 避けたい食材（品名からの目安のマークで判定）。meat は肉類すべて */
+  avoid?: AvoidKey[];
 }
+
+export type AvoidKey = 'pork' | 'alcohol' | 'meat' | 'beef' | 'seafood';
+export const AVOID_KEYS: AvoidKey[] = ['pork', 'alcohol', 'meat', 'beef', 'seafood'];
+const AVOID_MARKS: Record<AvoidKey, MenuMark[]> = {
+  pork: ['pork'], alcohol: ['alcohol'], beef: ['beef'], seafood: ['seafood'],
+  meat: ['pork', 'beef', 'chicken', 'lamb', 'venison'],
+};
+/** 避けたい食材のマークを含まない品目か（マークは目安なので、表示側で必ず注意を添える） */
+export const avoidOk = (m: { marks?: MenuMark[] }, avoid: AvoidKey[]) => {
+  const bad = new Set(avoid.flatMap((a) => AVOID_MARKS[a]));
+  return !(m.marks ?? []).some((x) => bad.has(x));
+};
 
 export interface SearchInput {
   q?: string;
@@ -60,7 +74,7 @@ export interface SearchInput {
 export interface SearchHit {
   place: Place;
   score: number;
-  matchedMenu: (Pick<MenuItem, 'name' | 'name_en' | 'i18n'> & { price_yen: number | null; food: string[] })[];
+  matchedMenu: (Pick<MenuItem, 'name' | 'name_en' | 'i18n' | 'marks'> & { price_yen: number | null; food: string[] })[];
   matchedFood: string[];
   hours: HoursResult;
   straightM: number | null;
@@ -122,7 +136,7 @@ function textScore(p: Place, nq: string, cats: Set<string>, terms: string[]): { 
     const hitCat = m.food.some((f) => cats.has(f));
     const hitText = nq.length > 0 && normalize(m.name).includes(nq);
     if (hitCat || hitText) {
-      menu.push({ name: m.name, name_en: m.name_en, i18n: m.i18n, price_yen: m.price_yen, food: m.food });
+      menu.push({ name: m.name, name_en: m.name_en, i18n: m.i18n, price_yen: m.price_yen, food: m.food, marks: m.marks });
       score += hitText ? 12 : 6;
     }
   }
@@ -170,7 +184,16 @@ export function searchPlaces(places: Place[], input: SearchInput, cats: FoodCate
       const v = attrValue(p, a);
       if (v !== true) { fails.push('attr:' + a); if (v === null) unknownAttrs.push(a); }
     }
-    cands.push({ place: p, score: t.score, matchedMenu: t.menu, matchedFood: t.food, hours, straightM, unknownAttrs, fails });
+    let matchedMenu = t.menu;
+    if (f.avoid?.length) {
+      // 料理を選んでいればその料理の中で、選んでいなければメニュー全体から、避けたい食材のない品を探す
+      const pool = t.menu.length ? t.menu : p.menu.map((m) => ({ name: m.name, name_en: m.name_en, i18n: m.i18n, price_yen: m.price_yen, food: m.food, marks: m.marks }));
+      const ok = pool.filter((m) => avoidOk(m, f.avoid!));
+      if (!p.menu.length) { fails.push('avoid'); unknownAttrs.push('avoid'); }
+      else if (!ok.length) fails.push('avoid');
+      else matchedMenu = ok.slice(0, t.menu.length ? ok.length : 4);
+    }
+    cands.push({ place: p, score: t.score, matchedMenu, matchedFood: t.food, hours, straightM, unknownAttrs, fails });
   }
 
   const hits = cands.filter((c) => c.fails.length === 0);
@@ -187,7 +210,7 @@ export function searchPlaces(places: Place[], input: SearchInput, cats: FoodCate
   const relaxations: SearchResult['relaxations'] = [];
   if (hits.length === 0 && cands.length > 0) {
     const keys = new Set(cands.flatMap((c) => c.fails));
-    const LABEL: Record<string, string> = { openNow: '「営業中」を外す', meal: '食事の時間帯を外す', budget: '予算を外す', distance: '距離を外す' };
+    const LABEL: Record<string, string> = { openNow: '「営業中」を外す', meal: '食事の時間帯を外す', budget: '予算を外す', distance: '距離を外す', avoid: '食材の条件を外す' };
     for (const k of keys) {
       const count = cands.filter((c) => c.fails.every((x) => x === k)).length;
       relaxations.push({ key: k, label: LABEL[k] ?? `「${k.replace('attr:', '')}」を外す`, count });

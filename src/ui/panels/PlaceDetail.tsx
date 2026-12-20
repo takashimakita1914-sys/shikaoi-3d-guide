@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../ctx.tsx';
+import { SaveButton } from './SavedList.tsx';
 import { Icon, Marks, PanelHeader, Photo, PlaceThumb, SourceNote, StatusBadge, menuText, orderedPhotos, pickPhoto } from '../common.tsx';
 import { buildMenuUrl } from '../../domain/share.ts';
 import { evaluateHours, formatRanges, rangesForDate, jstParts } from '../../domain/hours.ts';
@@ -237,13 +238,14 @@ export function PlaceDetail({ id }: { id: string }) {
       )}
       <SourceNote p={p} />
       {p.location_accuracy !== 'field_verified' && <p className="hint">{T.positionNote}</p>}
-      {!p.walk_only && (
-        <div className="cta-bar">
+      <div className="cta-bar">
+        <SaveButton id={p.id} />
+        {!p.walk_only && (
           <button type="button" className="btn btn-route" data-testid="go-here" onClick={() => app.go(`/route/${p.id}`)}>
             <Icon name="route" /> {T.goHere}
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

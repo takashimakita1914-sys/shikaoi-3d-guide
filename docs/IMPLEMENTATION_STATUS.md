@@ -171,3 +171,17 @@
 | 8 | 利用状況 | 済（端末ごと）：`#/stats`。全端末の集計はサーバー版の分析画面 |
 
 - モデルコースはサーバー版では設定 `courses` に保存（既存DBにも起動時に初期データから追加）。管理画面での編集は未対応（データファイルで編集）。
+
+## 2026-12-21 追記：ブラッシュアップ第2弾（発注者「すべて進めてください」）
+| # | 項目 | 状態 |
+|---|---|---|
+| 1 | 食材で選ぶ（目安） | 済：`src/domain/search.ts`（`filters.avoid`）、料理の検索結果に表示 |
+| 2 | 行きたい所リスト→スマホ | 済：`src/ui/panels/SavedList.tsx`（端末側 `#/list`、スマホ側 `#/l/<id,…>`） |
+| 3 | モデルコースの追加・出し分け | 済（追加3件は確認待ち `review`）：`tags`・`months` |
+| 4 | 情報の点検（職員用） | 済：`#/fresh`（`src/domain/freshness.ts`） |
+| 5 | 店舗確認の取り込み | 済：`scripts/menu-confirm-sheet.mjs`・`scripts/menu-confirm-apply.mjs`（status `confirmed`） |
+| 6 | 訳文確認用の書き出し | 済：`scripts/export-translations.mjs` |
+| 7 | よくある質問 | 済（出典のある項目のみ）：`data/curation/faq.curation.mjs`。トイレ・駐車場は出典がなく未掲載 |
+| 8 | 見やすさ（大きい文字） | 済：ナビの「大きい文字」。色だけに頼る表示はない（ピンは形・アイコン、営業状態は文字つき） |
+
+- サーバー版は起動時に `courses`・`faq` をデータファイルと同期する。

@@ -53,3 +53,15 @@ test('お店に置くタブレット（?kiosk=1&shop=）：そのお店の多言
   await page.locator('.mm-langs [data-lang="ko"]').click();
   await expect(page.locator('.mm-langs [data-lang="ko"]')).toHaveAttribute('aria-checked', 'true');
 });
+
+test('行きたい所リストのQRをスマホで開くと、各施設の道案内とメニューに進める', async ({ browser }) => {
+  const ctx = await browser.newContext({ locale: 'en-US', viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto('/#/l/osakaya,country-home-fukei,%3Cbad%3E?lang=en&src=qr');
+  await expect(page.getByTestId('mobile-list')).toBeVisible();
+  await expect(page.locator('.ml-item')).toHaveCount(2);
+  await expect(page.locator('.ml-item[data-place="osakaya"]')).toContainText('大阪屋');
+  expect(await page.getByTestId('list-all').getAttribute('href')).toContain('waypoints=');
+  await page.screenshot({ path: 'docs/screenshots/phone-03-list.png' });
+  await ctx.close();
+});

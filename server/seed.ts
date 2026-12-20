@@ -28,12 +28,15 @@ export function seedIfEmpty(store: Store, opts: { bundlePath?: string; quiet?: b
     });
     if (!opts.quiet) console.log(`[seed] 初期データを投入しました（施設 ${b.places.length}件）`);
   }
-  // モデルコース：管理画面では編集しないため、起動時に初期データ（data/curation/courses.curation.mjs 由来）と同期する
+  // モデルコース・よくある質問：管理画面では編集しないため、起動時に初期データ（data/curation/courses.curation.mjs 由来）と同期する
   {
     const b = JSON.parse(readFileSync(opts.bundlePath ?? join(ROOT, 'data/seed/bundle.json'), 'utf8')) as PublicBundle;
-    const body = JSON.stringify(b.courses ?? []);
-    const cur = store.db.prepare('SELECT data FROM settings WHERE key = ?').get('courses') as { data: string } | undefined;
-    if (cur?.data !== body) store.db.prepare('INSERT INTO settings (key, data) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET data=excluded.data').run('courses', body);
+    // よくある質問（faq）も同じく初期データと同期する
+    for (const key of ['courses', 'faq'] as const) {
+      const body = JSON.stringify(b[key] ?? []);
+      const cur = store.db.prepare('SELECT data FROM settings WHERE key = ?').get(key) as { data: string } | undefined;
+      if (cur?.data !== body) store.db.prepare('INSERT INTO settings (key, data) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET data=excluded.data').run(key, body);
+    }
   }
   if (!users) {
     const auth = new Auth(store);

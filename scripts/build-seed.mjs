@@ -6,6 +6,7 @@ import path from 'node:path';
 import { CURATION, EXCLUDE, EXTRA_PLACES } from '../data/curation/places.curation.mjs';
 import { EVENTS, GIFTS, SIGNAGE, ALERTS, RESTRICTIONS, KIOSK } from '../data/curation/content.curation.mjs';
 import { COURSES } from '../data/curation/courses.curation.mjs';
+import { FAQ } from '../data/curation/faq.curation.mjs';
 import { toPublicBundle } from '../src/domain/publish.ts';
 import { DEFAULT_FOOD_CATEGORIES } from '../src/domain/search.ts';
 import { marksOf } from './lib/menu-marks.mjs';
@@ -37,6 +38,8 @@ const withTr = (items) => items.map((it) => {
   const t = ITEM_TR[it.id];
   const st = it.section ? SECTION_TR[it.section] : null;
   if (it.section && !st) warn.push(`区分の訳なし ${it.section}`);
+  // 店舗確認で品名が変わった品は、古い訳を使わない（訳し直すまで日本語で表示）
+  if (it.retranslate) { if (t) usedTr.add(it.id); warn.push(`品名が変わったため訳し直しが必要 ${it.id}`); return it; }
   if (!t) { warn.push(`メニューの訳なし ${it.id}`); return it; }
   usedTr.add(it.id);
   const out = { ...it, name_en: t.name[0], tr_status: MENU_TR_META.status };
@@ -59,6 +62,11 @@ const menuRaw = (id, base) => {
   if (mm.status === 'draft') return [
     ...base.filter((b) => (mm.keep ?? []).includes(b.id.slice(id.length + 2))),
     ...mm.items.map(({ price_yen: _p, tax: _t, price_note: _n, ...it }) => ({ meal: undefined, ...it, id: `${id}--${it.id}`, price_yen: null, price_checked_at: null, draft: true })),
+  ];
+  // status 'confirmed'：店舗に確認済み（scripts/menu-confirm-apply.mjs で反映）。価格は確認日つきで公開。出典URLはない（店舗確認）
+  if (mm.status === 'confirmed') return [
+    ...base.filter((b) => (mm.keep ?? []).includes(b.id.slice(id.length + 2))),
+    ...mm.items.map((it) => ({ meal: undefined, ...it, id: `${id}--${it.id}`, price_checked_at: it.price_yen != null ? mm.checked_at : null, source_url: null })),
   ];
   return mm.items.map((it) => ({ meal: undefined, ...it, id: `${id}--${it.id}`, price_checked_at: it.price_yen != null ? mm.checked_at : null, source_url: mm.source_url }));
 };
@@ -169,13 +177,15 @@ for (const ev of EVENTS) if (ev.place_id && !ids.has(ev.place_id)) errors.push(`
 for (const c of COURSES) for (const st of c.stops) if (!ids.has(st.place_id)) errors.push(`コースの立寄り先不明 ${c.id}: ${st.place_id}`);
 for (const s of SIGNAGE) { const m = s.target?.match(/^#\/place\/(.+)$/); if (m && !ids.has(m[1])) errors.push(`サイネージ遷移先不明 ${s.id}`); }
 
-for (const k of Object.keys(ITEM_TR)) if (!usedTr.has(k)) errors.push(`メニュー訳の品目が存在しない ${k}`);
+// 店舗確認で掲載をやめた品の訳は残っていても誤りではない（警告のみ）
+const confirmedShop = (k) => MENUS[k.split('--')[0]]?.status === 'confirmed';
+for (const k of Object.keys(ITEM_TR)) if (!usedTr.has(k)) (confirmedShop(k) ? warn : errors).push(`メニュー訳の品目が存在しない ${k}`);
 if (errors.length) { console.error('検証エラー:\n' + errors.join('\n')); process.exit(1); }
 
 const bundle = {
   generated_at: new Date().toISOString(),
   data_version: 1,
-  places, events: EVENTS, gifts: GIFTS, food_categories: FOOD_CATEGORIES, signage: SIGNAGE, courses: COURSES, alerts: ALERTS, restrictions: RESTRICTIONS, kiosk: KIOSK,
+  places, events: EVENTS, gifts: GIFTS, food_categories: FOOD_CATEGORIES, signage: SIGNAGE, courses: COURSES, faq: FAQ, alerts: ALERTS, restrictions: RESTRICTIONS, kiosk: KIOSK,
   sources: [
     { id: 'shikaoi-net', url: 'https://www.shikaoi.net/', publisher: '鹿追町観光協会', retrieved_at: extract.retrieved_at },
     { id: 'gsi', url: 'https://maps.gsi.go.jp/development/ichiran.html', publisher: '国土地理院', retrieved_at: '2026-12-19' },

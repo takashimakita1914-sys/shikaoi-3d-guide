@@ -73,3 +73,23 @@ export function appleMapsDirUrl(dest: { lat: number; lng: number }, mode: Mode, 
   if (name) q.set('q', name);
   return `https://maps.apple.com/?${q.toString()}`;
 }
+
+/** 行きたい所リストの上限（QRが読み取りやすい長さに抑える） */
+export const LIST_MAX = 10;
+
+/** 行きたい所リストのURL。施設IDの並びと言語のみ（個人情報・トークンは含めない） */
+export function buildListUrl(baseUrl: string, ids: string[], lang?: Locale): string {
+  const ok = ids.filter((id) => ID_RE.test(id)).slice(0, LIST_MAX);
+  if (!ok.length) throw new Error('empty list');
+  const u = new URL(baseUrl.replace(/\/+$/, '') + '/');
+  u.hash = '';
+  const q = new URLSearchParams();
+  if (lang && isLocale(lang)) q.set('lang', lang);
+  q.set('src', 'qr');
+  return `${u.toString()}#/l/${ok.join(',')}?${q.toString()}`;
+}
+
+/** #/l/<id>,<id> を検証つきで復元（不正なIDは捨てる） */
+export function parseListIds(seg: string | undefined): string[] {
+  return [...new Set((seg ?? '').split(',').filter((id) => ID_RE.test(id)))].slice(0, LIST_MAX);
+}

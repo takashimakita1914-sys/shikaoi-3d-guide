@@ -135,6 +135,36 @@ export function UsefulInfo() {
           <li><strong>0156-66-1135</strong><span>{app.T.infoDesk}</span></li>
         </ul>
       </section>
+      {!!app.bundle.faq?.length && (
+        <section className="section" data-testid="faq">
+          <h3 className="section-title">{app.T.faqTitle}</h3>
+          <div className="faq">
+            {app.bundle.faq.map((f) => (
+              <details key={f.id} className="faq-item" data-faq={f.id} onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) track('place_view', { kind: 'faq', faq: f.id }); }}>
+                <summary><Icon name={f.icon as 'info'} /> <span>{txt5(f.q, app.locale)}</span></summary>
+                <div className="faq-body">
+                  <p>{txt5(f.a, app.locale)}</p>
+                  <ul className="faq-entries">
+                    {f.entries.map((e) => (
+                      <li key={e.name} lang="ja">
+                        <strong>{e.name}</strong>
+                        {e.tel && <a className="faq-tel" href={`tel:${e.tel}`}>☎ {e.tel}</a>}
+                        {e.hours && <span className="faq-sub">{e.hours}</span>}
+                        {e.address && <span className="faq-sub">{e.address}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                  {f.links?.map((l) => (
+                    <button key={l.url} type="button" className="btn btn-ghost" onClick={() => { track('qr_shown', { kind: 'faq', faq: f.id }); app.showQr(l.url, txt5(l.label, app.locale)); }}><Icon name="qr" /> {txt5(l.label, app.locale)}（{app.T.faqOpenLink}）</button>
+                  ))}
+                  <p className="faq-src">{app.T.faqSource}：{[...new Set([f.source, ...f.entries.map((e) => e.source).filter((x) => !!x)].map((x) => `${x!.label}（${x!.checked_at} ${app.T.faqChecked}）`))].join('／')}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+          <p className="hint">{app.T.faqNote}</p>
+        </section>
+      )}
       <section className="section">
         <h3 className="section-title">{app.T.facilitiesTitle}</h3>
         <div className="list">{services.map((p) => <PlaceCard key={p.id} p={p} />)}</div>
@@ -143,3 +173,6 @@ export function UsefulInfo() {
     </div>
   );
 }
+
+const TXT_IDX = { ja: 0, en: 1, 'zh-Hant': 2, 'zh-Hans': 3, ko: 4 } as const;
+const txt5 = (t: readonly string[], l: keyof typeof TXT_IDX) => t[TXT_IDX[l]] || t[1] || t[0];

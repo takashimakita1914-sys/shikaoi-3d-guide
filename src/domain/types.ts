@@ -60,8 +60,8 @@ export interface MenuItem {
   food: string[];          // food category ids
   price_yen: number | null; // 未確認は null
   price_checked_at?: string | null;
-  draft?: boolean;
-  marks?: MenuMark[];        // 主な食材・注意（目安。含むものだけ示す。アレルギー表示ではない）           // 店舗確認前の下書き（掲載写真などから作成）。価格は公開しない
+  draft?: boolean;           // 店舗確認前の下書き（掲載写真などから作成）。価格は公開しない
+  marks?: MenuMark[];        // 主な食材・注意（目安。含むものだけ示す。アレルギー表示ではない）
   meal?: ('breakfast' | 'lunch' | 'dinner' | 'cafe')[];
   note?: string;
   section?: string;          // メニュー内の区分（例：定食・麺類・ドリンク）
@@ -261,9 +261,22 @@ export interface Course {
   id: string;
   status: 'review' | 'published' | 'archived'; // review＝確認前（プレビュー時だけ表示）
   mode: 'car' | 'walk' | 'bike';
+  tags?: ('short' | 'rainy' | 'family' | 'winter')[];
+  months?: number[]; // おすすめの月（省略＝通年）
   title: Text5;
   summary: Text5;
   stops: { place_id: string; stay_min: number; note?: Text5 }[];
+}
+
+export interface FaqSource { url: string; label: string; checked_at: string }
+export interface Faq {
+  id: string;
+  icon: string;
+  q: Text5;
+  a: Text5;
+  source: FaqSource;
+  entries: { name: string; address?: string; tel?: string; hours?: string; source?: FaqSource }[];
+  links?: { label: Text5; url: string }[];
 }
 
 export interface PublicBundle {
@@ -275,6 +288,7 @@ export interface PublicBundle {
   gifts: ReturnGift[];
   signage: SignageItem[];
   courses?: Course[];
+  faq?: Faq[];
   alerts: Alert[];
   restrictions: RoadRestriction[];
   kiosk: KioskSettings;

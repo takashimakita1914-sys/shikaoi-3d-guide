@@ -223,3 +223,65 @@ test('モデルコース：公開済みの3コースを表示し、所要時間�
   const url = await page.getByTestId('qr-url').textContent();
   expect(url).toContain('waypoints=');
 });
+
+test('食材で選ぶ：「豚肉なし」で豚肉マークの品を出さず、目安である注意を表示する', async ({ page }) => {
+  await page.goto(`/?now=${NOW}#/food/don`);
+  const before = Number(await page.getByTestId('result-count').textContent());
+  await page.getByTestId('avoid').getByRole('button', { name: '豚肉なし' }).click();
+  await expect(page.getByTestId('avoid-note')).toContainText('お店に確認');
+  const after = Number(await page.getByTestId('result-count').textContent());
+  expect(after).toBeLessThan(before);
+  await expect(page.locator('.panel .list')).not.toContainText('豚丼');
+  await shot(page, '13-avoid');
+});
+
+test('行きたい所リスト：施設を追加してQRでスマホへまとめて送れる', async ({ page }) => {
+  await page.goto(`/?now=${NOW}#/place/osakaya`);
+  await page.getByTestId('save-toggle').click();
+  await page.goto(`/?now=${NOW}#/place/country-home-fukei`);
+  await page.getByTestId('save-toggle').click();
+  await expect(page.getByTestId('saved-fab')).toContainText('2');
+  await page.getByTestId('saved-fab').click();
+  await expect(page.getByTestId('saved-list')).toContainText('大阪屋');
+  await expect(page.getByTestId('saved-list')).toContainText('カントリーホーム風景');
+  await shot(page, '14-saved');
+  await page.getByTestId('saved-qr').click();
+  const url = await page.getByTestId('qr-url').textContent();
+  expect(url).toContain('#/l/osakaya,country-home-fukei');
+});
+
+test('大きい文字：切り替えると右パネルの文字が大きくなる', async ({ page }) => {
+  await page.goto(`/?now=${NOW}#/place/osakaya`);
+  await page.getByTestId('text-size').click();
+  await expect(page.locator('.app')).toHaveClass(/text-big/);
+  await expect(page.getByTestId('text-size')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('モデルコース：種類で絞り込め、確認前の追加コースはプレビューだけで表示する', async ({ page }) => {
+  // 12月：冬のコース（1〜3月）はまだ季節外として「おすすめの時期」を示す
+  await page.goto(`/?now=${NOW}&preview=1#/courses`);
+  await expect(page.locator('[data-course]')).toHaveCount(6);
+  await expect(page.locator('[data-course="winter-kotan"]')).toContainText('1〜3月');
+  // 2月：冬のコースを「今の季節におすすめ」として先頭に
+  await page.goto(`/?now=2027-02-10T10:00:00%2B09:00#/courses`);
+  await expect(page.locator('[data-course]').first()).toHaveAttribute('data-course', 'winter-kotan');
+  await expect(page.getByTestId('in-season')).toHaveCount(1);
+  await page.getByRole('button', { name: '家族で', exact: true }).click();
+  await expect(page.locator('[data-course]')).toHaveCount(1);
+  await page.evaluate(() => localStorage.removeItem('shikaoi.preview'));
+});
+
+test('情報の点検（管理用 #/fresh）：店舗確認前のメニューなど要確認の項目を一覧にする', async ({ page }) => {
+  await page.goto(`/?now=${NOW}#/fresh`);
+  await expect(page.getByTestId('fresh')).toBeVisible();
+  await page.getByRole('button', { name: /メニュー店舗確認前/ }).click();
+  await expect(page.locator('.fresh-list [data-place="soba-kato"]')).toContainText('メニュー店舗確認前');
+});
+
+test('よくある質問：タクシー・バスなどを出典つきで表示する', async ({ page }) => {
+  await page.goto(`/?now=${NOW}#/info`);
+  await page.locator('[data-faq="taxi"] summary').click();
+  await expect(page.locator('[data-faq="taxi"]')).toContainText('0156-66-2525');
+  await expect(page.locator('[data-faq="taxi"]')).toContainText('出典');
+  await shot(page, '15-faq');
+});

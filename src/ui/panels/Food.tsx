@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useApp } from '../ctx.tsx';
 import { Chip, Icon, PanelHeader, Photo, PlaceCard } from '../common.tsx';
 import { STATIC_TRIAL } from '../../app/data.ts';
-import { DEFAULT_FOOD_CATEGORIES, searchPlaces, type SearchFilters } from '../../domain/search.ts';
+import { AVOID_KEYS, DEFAULT_FOOD_CATEGORIES, searchPlaces, type AvoidKey, type SearchFilters } from '../../domain/search.ts';
+
+const AVOID_LABEL: Record<AvoidKey, 'avoidPork' | 'avoidAlcohol' | 'avoidMeat' | 'avoidBeef' | 'avoidSeafood'> = { pork: 'avoidPork', alcohol: 'avoidAlcohol', meat: 'avoidMeat', beef: 'avoidBeef', seafood: 'avoidSeafood' };
 import { track } from '../../app/data.ts';
 
 export function FoodPicker() {
@@ -100,6 +102,16 @@ export function Results({ food }: { food?: string }) {
       <div className="chips" role="group" aria-label={app.T.filters}>
         {FILTERS.map((f) => <Chip key={f.key} on={f.on(s.filters)} onClick={() => setFilters(f.apply)}>{app.T[f.label]}</Chip>)}
       </div>
+      <div className="avoid-row" role="group" aria-label={app.T.avoidTitle} data-testid="avoid">
+        <span className="avoid-title">{app.T.avoidTitle}</span>
+        <div className="chips">
+          {AVOID_KEYS.map((k) => {
+            const on = !!s.filters.avoid?.includes(k);
+            return <Chip key={k} on={on} onClick={() => { if (!on) track('category_search', { category: 'avoid:' + k }); setFilters((f) => ({ ...f, avoid: on ? f.avoid?.filter((x) => x !== k) : [...(f.avoid ?? []), k] })); }}>{app.T[AVOID_LABEL[k]]}</Chip>;
+          })}
+        </div>
+        {!!s.filters.avoid?.length && <p className="notice notice-warning avoid-note" data-testid="avoid-note">{app.T.avoidNote}</p>}
+      </div>
       <div className="results-meta" aria-live="polite">
         <span><strong data-testid="result-count">{res.hits.length}</strong> {app.T.results}</span>
         <div className="seg small sort-seg" role="group" aria-label={app.T.sortBasis}>
@@ -120,6 +132,7 @@ export function Results({ food }: { food?: string }) {
               else if (r.key === 'meal') setFilters((f) => ({ ...f, meal: null }));
               else if (r.key === 'budget') setFilters((f) => ({ ...f, budgetMax: null }));
               else if (r.key === 'distance') setFilters((f) => ({ ...f, maxKm: null }));
+              else if (r.key === 'avoid') setFilters((f) => ({ ...f, avoid: [] }));
               else if (r.key.startsWith('attr:')) setFilters((f) => ({ ...f, attrs: f.attrs?.filter((a) => a !== r.key.slice(5)) }));
             }}>{relaxLabel(r.key, r.label)}（{r.count}）</button>
           ))}

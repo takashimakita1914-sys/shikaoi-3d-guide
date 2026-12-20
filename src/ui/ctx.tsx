@@ -42,6 +42,10 @@ export interface AppCtx {
   route: RouteState | null;
   setRoute(r: RouteState | null): void;
   showQr(url: string, title: string, note?: string): void;
+  /** 行きたい所リスト（案内端末では待機に戻ると消える） */
+  saved: string[];
+  toggleSaved(id: string): void;
+  clearSaved(): void;
   name(p: Place): string;
   summary(p: Place): string;
   /** 構造化ラベルの言語選択（ja / en / 追加言語の訳。訳がなければ英語） */

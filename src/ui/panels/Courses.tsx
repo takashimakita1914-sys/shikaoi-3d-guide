@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Chip } from '../common.tsx';
 import { useApp } from '../ctx.tsx';
 import { Icon, PanelHeader, PlaceThumb } from '../common.tsx';
 import type { Course } from '../../domain/types.ts';
@@ -55,18 +56,45 @@ export function Courses({ id }: { id?: string }) {
       </div>
     );
   }
+  return <CourseList list={list} />;
+}
+
+const TAGS = [['short', 'courseTagShort'], ['rainy', 'courseTagRainy'], ['family', 'courseTagFamily'], ['winter', 'courseTagWinter']] as const;
+const monthsText = (ms: number[], l: Locale) => {
+  const a = Math.min(...ms), b = Math.max(...ms);
+  return l === 'en' ? `${new Date(2026, a - 1).toLocaleString('en', { month: 'short' })}–${new Date(2026, b - 1).toLocaleString('en', { month: 'short' })}` : l === 'ko' ? `${a}~${b}월` : `${a}〜${b}月`;
+};
+
+function CourseList({ list }: { list: Course[] }) {
+  const app = useApp();
+  const [tag, setTag] = useState<string | null>(null);
+  const month = Number(app.now.toLocaleString('en', { month: 'numeric', timeZone: 'Asia/Tokyo' }));
+  const inSeason = (c: Course) => !c.months?.length || c.months.includes(month);
+  // 今の季節のコースを上に。季節限定で今が旬のものをいちばん上に
+  const shown = list.filter((c) => !tag || c.tags?.includes(tag as 'short')).map((c, i) => ({ c, i }))
+    .sort((a, b) => Number(!inSeason(a.c)) - Number(!inSeason(b.c)) || Number(!a.c.months?.length) - Number(!b.c.months?.length) || a.i - b.i).map((x) => x.c);
+  const tags = TAGS.filter(([k]) => list.some((c) => c.tags?.includes(k)));
   return (
     <div className="panel-scroll" data-testid="courses">
       <PanelHeader title={app.T.courses} onBack={() => app.go('/')} />
+      {tags.length > 0 && (
+        <div className="chips" role="group" aria-label={app.T.filters}>
+          <Chip on={!tag} onClick={() => setTag(null)}>{app.T.courseAll}</Chip>
+          {tags.map(([k, label]) => <Chip key={k} on={tag === k} onClick={() => setTag(tag === k ? null : k)}>{app.T[label]}</Chip>)}
+        </div>
+      )}
       <ul className="course-list">
-        {list.map((c) => {
+        {shown.map((c) => {
           const stops = c.stops.map((s) => app.placeById.get(s.place_id)!);
           return (
             <li key={c.id}>
               <button type="button" className="course-card" onClick={() => app.go(`/courses/${c.id}`)} data-course={c.id}>
                 <span className="course-thumbs">{stops.slice(0, 3).map((p) => <PlaceThumb key={p.id} p={p} />)}</span>
                 <span className="course-body">
-                  {c.status === 'review' && <span className="badge badge-draft">{app.T.courseDraft}</span>}
+                  <span className="course-badges">
+                    {c.status === 'review' && <span className="badge badge-draft">{app.T.courseDraft}</span>}
+                    {!!c.months?.length && (inSeason(c) ? <span className="badge badge-season" data-testid="in-season">{app.T.courseInSeason}</span> : <span className="badge badge-off">{app.T.courseMonths} {monthsText(c.months, app.locale)}</span>)}
+                  </span>
                   <span className="course-title">{tx(c.title, app.locale)}</span>
                   <span className="course-summary">{tx(c.summary, app.locale)}</span>
                   <span className="course-meta">{stops.length} {app.T.courseStops}・{stops.map((p) => app.name(p)).join(' → ')}</span>

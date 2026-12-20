@@ -700,3 +700,78 @@ a { color: var(--lake); }
 .tl-warn { font-size: 13px; color: #9a3412; font-weight: 600; }
 .course-timeline li.is-closed .tl-stop { border-color: #f1b38b; background: #fff8f2; }
 .course-warnings { margin: 0 0 14px; padding: 10px 14px 10px 30px; border-radius: 14px; background: #fff6e8; font-size: 13px; line-height: 1.6; color: #6b4a12; }
+
+/* 食材で選ぶ（目安） */
+.avoid-row { display: grid; gap: 6px; margin: 4px 0 8px; }
+.avoid-title { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.avoid-note { margin: 0; font-size: 13px; }
+
+/* 行きたい所リスト */
+.btn-save { gap: 6px; }
+.btn-save.is-on { background: #fde8e4; color: #a3321f; border-color: #f2b8ab; }
+.btn-save .icon, .btn-save svg { color: #c2412d; }
+.saved-fab { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: 999px; border: 0; background: #fff; color: var(--forest); font-weight: 700; font-size: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.25); cursor: pointer; }
+.saved-fab svg { color: #c2412d; }
+.saved-fab b { min-width: 26px; height: 26px; display: grid; place-items: center; border-radius: 13px; background: #c2412d; color: #fff; font-size: 14px; }
+.saved-row { position: relative; }
+.saved-remove { position: absolute; top: 6px; right: 6px; min-width: 48px; min-height: 48px; padding: 0; background: rgba(255,255,255,.92); }
+.ml-list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 12px; }
+.ml-item { display: flex; gap: 12px; padding: 12px; border-radius: 16px; background: #fff; border: 1px solid var(--line-2); }
+.ml-item .thumb-sm { width: 96px; }
+.ml-body { display: grid; gap: 4px; min-width: 0; }
+.ml-name { margin: 0; font-size: 18px; color: var(--forest); }
+.ml-ja, .ml-addr { margin: 0; font-size: 13px; color: var(--ink-2); }
+.ml-hours { margin: 0; font-size: 13px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.ml-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.ml-actions .btn { min-height: 44px; }
+
+/* 文字サイズ（大きい文字） */
+.text-btn { display: grid; justify-items: center; gap: 2px; width: 100%; min-height: 56px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; border-radius: 14px; padding: 6px 4px; }
+.text-btn.is-on { background: rgba(255,255,255,.18); }
+.text-btn .nav-label { font-size: 11px; }
+.is-compact .text-btn { width: auto; min-width: 48px; min-height: 48px; }
+.is-compact .text-btn .nav-label { display: none; }
+.app.text-big .panel { zoom: 1.2; }
+.app.text-big .saved-fab, .app.text-big .map-areas { zoom: 1.15; }
+.cta-bar:has(.btn-route) { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); }
+.cta-bar .btn-save { min-height: 64px; border-radius: 18px; background: #fff; border: 1.5px solid var(--line-2); font-size: 15px; }
+.cta-bar .btn-save.is-on { background: #fde8e4; border-color: #f2b8ab; }
+.course-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.course-badges:empty { display: none; }
+.badge-season { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #e3f1e6; color: #1e5b33; }
+.badge-off { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eef0ef; color: #56635c; }
+
+/* 情報の点検（管理用） */
+.fresh-list { list-style: none; margin: 10px 0 14px; padding: 0; display: grid; gap: 8px; }
+.fresh-list li { display: grid; gap: 4px; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line-2); }
+.fresh-list li.is-ok { opacity: .6; }
+.fresh-name { justify-self: start; border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--forest); cursor: pointer; min-height: 32px; }
+.fresh-meta { font-size: 12.5px; color: var(--ink-2); }
+.fresh-issues { display: flex; gap: 6px; flex-wrap: wrap; }
+.fi { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #fff1e0; color: #7a4a00; }
+.fi-stale, .fi-no_hours { background: #fde4e1; color: #8a2a1c; }
+.fi-ok { background: #e3f1e6; color: #1e5b33; }
+
+/* よくある質問 */
+.faq { display: grid; gap: 8px; }
+.faq-item { border-radius: 16px; background: #fff; border: 1px solid var(--line-2); overflow: hidden; }
+.faq-item summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 16px; font-weight: 700; color: var(--forest); cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '＋'; margin-left: auto; color: var(--ink-2); }
+.faq-item[open] summary::after { content: '－'; }
+.faq-body { padding: 0 16px 14px; display: grid; gap: 8px; }
+.faq-body > p { margin: 0; line-height: 1.7; }
+.faq-entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.faq-entries li { display: grid; gap: 2px; padding: 8px 10px; border-radius: 12px; background: var(--paper); }
+.faq-tel { font-weight: 700; color: var(--route); text-decoration: none; font-variant-numeric: tabular-nums; }
+.faq-sub { font-size: 13px; color: var(--ink-2); }
+.faq-src { font-size: 12px; color: var(--ink-2); margin: 0; }
+.ml-item { align-items: flex-start; }
+.ml-item .thumb-sm { width: 96px; height: auto; aspect-ratio: 1 / 1; align-self: flex-start; }
+.cta-bar:has(.btn-route) { grid-template-columns: auto minmax(0, 1fr); }
+.cta-bar .btn-save { white-space: nowrap; padding: 0 14px; font-size: 14px; }
+.ml-actions { display: grid; grid-template-columns: 1fr 1fr; }
+.ml-actions .btn { padding: 0 8px; font-size: 14px; white-space: nowrap; }
+.cta-bar:has(.btn-route) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.cta-bar .btn-route { white-space: nowrap; padding: 0 12px; }
+.cta-bar .btn-save { padding: 0 8px; }
