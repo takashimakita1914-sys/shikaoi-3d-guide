@@ -132,6 +132,7 @@ const M = {
   menuSourceNote: ['出典に掲載されている料理です。', 'Items listed by the source.', '為資料來源刊登的料理。', '为资料来源刊登的料理。', '출처에 게재된 요리입니다.'],
   menuOfficial: ['店舗公式サイト掲載のメニュー', 'Menu as listed on the shop’s website', '店家官網刊登的菜單', '店铺官网刊登的菜单', '가게 공식 사이트 게재 메뉴'],
   priceFrom: ['〜', '+', '起', '起', '~'],
+  menuDraft: ['このメニューは店舗の確認前の下書きです（掲載写真をもとに作成）。品目が変わっている場合があり、価格は確認が済むまで表示しません。', 'This menu is a draft made from posted photos and not yet checked by the shop. Items may have changed; prices are shown after confirmation.', '此菜單為根據網路照片製作、尚未經店家確認的草稿。品項可能已變更，價格待確認後顯示。', '此菜单为根据网络照片制作、尚未经店铺确认的草稿。品项可能已变更，价格待确认后显示。', '이 메뉴는 게시된 사진을 바탕으로 만든, 가게 확인 전 초안입니다. 품목이 바뀌었을 수 있으며 가격은 확인 후 표시합니다.'],
   menuTrDraft: ['料理名の訳は店舗の確認前です。注文のときは日本語の品名をお店の人に見せてください。', 'Translations are drafts not yet checked by the shop. When ordering, show the Japanese name to the staff.', '菜名翻譯尚未經店家確認。點餐時請向店員出示日文菜名。', '菜名翻译尚未经店铺确认。点餐时请向店员出示日文菜名。', '메뉴 번역은 가게 확인 전 초안입니다. 주문할 때는 일본어 메뉴명을 직원에게 보여 주세요.'],
   showStaff: ['お店の人に見せる', 'Show to staff', '出示給店員', '出示给店员', '직원에게 보여 주기'],
   showStaffNote: ['この画面をお店の人に見せてください。', 'Please show this screen to the staff.', '請將此畫面出示給店員。', '请将此画面出示给店员。', '이 화면을 직원에게 보여 주세요.'],

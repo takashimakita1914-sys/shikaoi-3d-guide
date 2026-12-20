@@ -141,7 +141,7 @@ export const CURATION = {
     summary: '然別湖でカヌーなどのアウトドアプログラムを提供するプロガイド集団。家族・グループ・修学旅行にも対応。',
     summary_en: 'Professional guides offering canoeing and outdoor programs on Lake Shikaribetsu.', hours: null, tags: ['lake', 'canoe', 'reservation_required'] },
   // 位置：発注者が位置確認画面（#/pos）で確認済み（OK、2026-12-20）
-  36: { id: 'lake-shikaribetsu', hidden: true /* 発注者が案内画面で非表示を選択（2026-12-20） */, kinds: ['see', 'play'], kana: 'しかりべつこ', name_en: 'Lake Shikaribetsu',
+  36: { id: 'lake-shikaribetsu', /* 発注者が一度非表示にしたのち、表示に戻す（2026-12-20） */ kinds: ['see', 'play'], kana: 'しかりべつこ', name_en: 'Lake Shikaribetsu',
     summary: '標高約800m、北海道で最も高所にある自然湖「天空の湖」。透明度が高く、固有種ミヤベイワナが生息。カヌー・遊覧船・冬のしかりべつ湖コタン。',
     summary_en: 'At about 800 m, Hokkaido\'s highest natural lake — the "lake in the sky". Canoeing, cruises, and the winter ice village.',
     hours: null, stay_minutes: 90, tags: ['lake', 'nature', 'geopark', 'scenic'] },

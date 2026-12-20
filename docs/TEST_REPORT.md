@@ -144,3 +144,7 @@
 ## 非表示10件・位置2件の反映後（2026-12-20）
 - `npm run typecheck`：エラー0／`npm test`：67件合格／`npm run test:e2e -- --trace off`：39件合格（3.3分）
 - 公開データで hidden=10件、Hot air・CalCal の座標が指定どおりであることを確認。実機（iPad）は未確認。
+
+## 然別湖を表示に戻した後・メニュー下書きの受け入れ追加後（2026-12-20）
+- `npm run typecheck`：エラー0／`npm test`：69件合格／`npm run test:e2e -- --trace off`：39件合格（3.3分）
+- 公開データの hidden は9件（然別湖は表示）。実機（iPad）は未確認。

@@ -89,6 +89,7 @@ export function MobileMenu({ id, locale, setLocale }: { id: string; locale: Loca
           {today && <span>{T.todayShort} {today}</span>}
         </div>
         {p.notice && <div className="notice notice-warning">{p.notice}</div>}
+        {p.menu.some((m) => m.draft) && <p className="mm-draft" data-testid="mm-menu-draft"><Icon name="info" /> {T.menuDraft}</p>}
         {draft && <p className="mm-draft" data-testid="mm-draft"><Icon name="info" /> {T.menuTrDraft}</p>}
 
         {groups.length > 1 && (

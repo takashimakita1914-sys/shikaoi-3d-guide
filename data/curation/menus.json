@@ -1,5 +1,6 @@
 {
   "_note": "店舗公式サイトに掲載されているメニュー（品名・価格は掲載どおり。税込/税別の表記がないものは tax=null）。checked_at は公式サイトで確認した日。価格は変わることがあるため、画面では確認日と『店舗にご確認ください』を併記する。",
+  "_note_draft": "status:'draft' は店舗確認前の下書き（Googleマップ掲載写真のスクリーンショット等を発注者から受領して文字起こし）。source_kind・photo_dates に出典を記録。価格は公開しない。店舗確認後に status を外し、checked_at と source_url（公式・店舗確認）を入れる。",
   "places": {
     "yamabe-en": {
       "source_url": "https://www.yamabe-en.com/",

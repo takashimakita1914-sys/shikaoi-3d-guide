@@ -58,6 +58,7 @@ export interface MenuItem {
   food: string[];          // food category ids
   price_yen: number | null; // 未確認は null
   price_checked_at?: string | null;
+  draft?: boolean;           // 店舗確認前の下書き（掲載写真などから作成）。価格は公開しない
   meal?: ('breakfast' | 'lunch' | 'dinner' | 'cafe')[];
   note?: string;
   section?: string;          // メニュー内の区分（例：定食・麺類・ドリンク）

@@ -44,3 +44,17 @@ describe('メニューの多言語訳', () => {
     expect(() => buildMenuUrl('https://example.jp/', '<script>')).toThrow();
   });
 });
+
+describe('店舗確認前のメニュー（下書き）', () => {
+  it('下書きの品目は価格・価格確認日・出典URLを公開しない', () => {
+    for (const m of items.filter((x) => x.draft)) {
+      expect(m.price_yen, m.id).toBeNull();
+      expect(m.price_checked_at ?? null, m.id).toBeNull();
+      expect(m.source_url ?? null, m.id).toBeNull();
+    }
+  });
+  it('menus.json の status は draft か未設定のどちらか', () => {
+    const src = JSON.parse(readFileSync('data/curation/menus.json', 'utf8')) as { places: Record<string, { status?: string }> };
+    for (const [id, mm] of Object.entries(src.places)) expect([undefined, 'draft'], id).toContain(mm.status);
+  });
+});

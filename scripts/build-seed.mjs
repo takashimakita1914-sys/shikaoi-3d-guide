@@ -47,6 +47,8 @@ const menuOf = (id, base) => withTr(withPhoto(id, menuRaw(id, base)));
 const menuRaw = (id, base) => {
   const mm = MENUS[id];
   if (!mm) return base;
+  // status 'draft'：店舗確認前の下書き（Googleマップ掲載写真などから作成）。価格・出典URLは公開せず、確認が済んだら status を外す
+  if (mm.status === 'draft') return mm.items.map(({ price_yen: _p, ...it }) => ({ meal: undefined, ...it, id: `${id}--${it.id}`, price_yen: null, price_checked_at: null, draft: true }));
   return mm.items.map((it) => ({ meal: undefined, ...it, id: `${id}--${it.id}`, price_checked_at: it.price_yen != null ? mm.checked_at : null, source_url: mm.source_url }));
 };
 const i18nOf = (entry) => entry ? Object.fromEntries(LOCS.filter((l) => entry[l]).map((l) => [l, entry[l]])) : undefined;

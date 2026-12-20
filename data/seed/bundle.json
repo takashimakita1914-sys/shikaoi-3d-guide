@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T02:42:45.700Z",
+ "generated_at": "2026-12-20T04:45:06.500Z",
  "data_version": 1,
  "places": [
   {
@@ -4558,7 +4558,7 @@
    "furusato_listed": false,
    "stay_minutes": 90,
    "notice": null,
-   "hidden": true,
+   "hidden": false,
    "media": [
     {
      "id": "lake-shikaribetsu--photo1",

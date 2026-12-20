@@ -80,6 +80,7 @@ function MenuSection({ p }: { p: Place }) {
   return (
     <section className="section" data-testid="menu">
       <h3 className="section-title">{app.T.menu}<span className="count">{p.menu.length}</span></h3>
+      {p.menu.some((m) => m.draft) && <p className="notice notice-info" data-testid="menu-draft">{app.T.menuDraft}</p>}
       {featured.length > 0 && (
         <div className={`dish-cards${featured.length === 1 ? ' is-single' : ''}`}>
           {featured.map((m) => (
