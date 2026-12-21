@@ -1,8 +1,8 @@
 // 案内デスクでよく聞かれること（便利情報の「よくある質問」）。
 // 出典に書かれている事業所・電話・時間だけを載せる（推測で補わない）。文言は [ja, en, zh-Hant, zh-Hans, ko]。
 // 事業所名・住所は日本語のまま表示する（現地の看板・電話で通じる表記）。
-const VISITOR = { url: 'https://www.shikaoi.net/contents/visitor/', label: '鹿追町観光協会「観光ビジター&タウン情報」', checked_at: '2026-12-21' };
-const ACCESS = { url: 'https://www.town.shikaoi.lg.jp/sightseeing/map_access/', label: '鹿追町「鹿追の地図と交通アクセス」', checked_at: '2026-12-21' };
+const VISITOR = { url: 'https://www.shikaoi.net/contents/visitor/', label: '鹿追町観光協会「観光ビジター&タウン情報」', checked_at: '2026-12-20' };
+const ACCESS = { url: 'https://www.town.shikaoi.lg.jp/sightseeing/map_access/', label: '鹿追町「鹿追の地図と交通アクセス」', checked_at: '2026-12-20' };
 
 export const FAQ = [
   {

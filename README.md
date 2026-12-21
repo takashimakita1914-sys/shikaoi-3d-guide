@@ -48,7 +48,7 @@ npm run build
 npm start
 ```
 
-`dist/` を同じサーバーが配信します（既定 `127.0.0.1:8787`）。環境変数は `.env.example` を参照してください（`.env` はコミットしません）。公開・配置の手順は `docs/DEPLOYMENT_GUIDE.md`。
+`dist/` を同じサーバーが配信します（既定 `127.0.0.1:8787`）。環境変数は `.env.example` を参照してください（`.env` はコミットしません）。公開・配置の手順は `docs/DEPLOYMENT_GUIDE.md`、サーバー構成の仕様は `docs/SERVER_SPEC.md`、引き継ぎは `docs/HANDOVER.md`、変更と公開の進め方（プルリクエストでの確認・反映）は `docs/WORKFLOW.md`。
 
 ### GitHub Pages 版（静的公開）
 

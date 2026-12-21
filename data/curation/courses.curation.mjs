@@ -1,10 +1,10 @@
 // モデルコース（案）。掲載中の施設だけで組み、移動時間は道路データで計算する（直線は使わない）。
 // status: 'review'＝発注者・観光協会の確認前（案内画面には出さず、?preview=1 のときだけ表示）。確認後に 'published'。
-// 2026-12-21：3コースとも発注者の承認により公開。
+// 2026-12-20：3コースとも発注者の承認により公開。
 // 文言は [ja, en, zh-Hant, zh-Hans, ko]。営業日・季節の注意は各施設の営業時間から画面で判定して表示する。
 // 作成 2026-12-20
 // tags: short（2時間ほど）・rainy（雨の日も）・family（家族向け）・winter（冬）。months：おすすめの月（画面で今の季節のものを上に出す）。省略＝通年。
-// 2026-12-21 追加の3コース（town-rainy・winter-kotan・family-urimaku）は確認前（review）。
+// 2026-12-20 追加の3コース（town-rainy・winter-kotan・family-urimaku）は確認前（review）。
 
 export const COURSES = [
   {

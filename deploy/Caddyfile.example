@@ -1,0 +1,23 @@
+# Caddy：HTTPS（証明書は Let's Encrypt から自動取得・自動更新）とリバースプロキシ（見本）
+# 配置：/etc/caddy/Caddyfile。guide.example.jp を実際のドメインに置き換える
+guide.example.jp {
+	encode zstd gzip
+
+	# 管理画面・管理APIを役場・観光協会の回線からだけ使えるようにする場合（任意）
+	# @admin_outside {
+	# 	path /admin.html /api/admin/*
+	# 	not remote_ip 203.0.113.0/24
+	# }
+	# respond @admin_outside 403
+
+	reverse_proxy 127.0.0.1:8787 {
+		header_up X-Forwarded-Proto https
+	}
+
+	log {
+		output file /var/log/caddy/shikaoi-access.log {
+			roll_size 20mb
+			roll_keep 10
+		}
+	}
+}

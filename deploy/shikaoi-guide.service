@@ -1,0 +1,27 @@
+# systemd：SHIKAOI 3D GUIDE サーバーを常駐させる（見本）
+# 配置：/etc/systemd/system/shikaoi-guide.service
+# 有効化：sudo systemctl daemon-reload && sudo systemctl enable --now shikaoi-guide
+[Unit]
+Description=SHIKAOI 3D GUIDE (kiosk guide server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=shikaoi
+Group=shikaoi
+WorkingDirectory=/opt/shikaoi-3d-guide
+# 秘密を含む設定は別ファイル（所有者 root、権限 600）。値はリポジトリに入れない
+EnvironmentFile=/etc/shikaoi/shikaoi.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server/index.ts
+Restart=on-failure
+RestartSec=5
+# 書き込みはデータベースのフォルダだけに限定
+ReadWritePaths=/var/lib/shikaoi
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

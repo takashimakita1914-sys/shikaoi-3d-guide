@@ -1,0 +1,15 @@
+# systemd：データベースのバックアップ（見本）。shikaoi-backup.timer から毎日起動
+# 配置：/etc/systemd/system/shikaoi-backup.service
+[Unit]
+Description=SHIKAOI 3D GUIDE database backup
+
+[Service]
+Type=oneshot
+User=shikaoi
+Group=shikaoi
+WorkingDirectory=/opt/shikaoi-3d-guide
+EnvironmentFile=/etc/shikaoi/shikaoi.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning scripts/backup-db.mjs /var/backups/shikaoi --keep=30
+ReadWritePaths=/var/backups/shikaoi /var/lib/shikaoi
+ProtectSystem=strict
+ProtectHome=true

@@ -1,0 +1,12 @@
+# systemd：毎日 3:15 にバックアップ（見本）
+# 配置：/etc/systemd/system/shikaoi-backup.timer
+# 有効化：sudo systemctl enable --now shikaoi-backup.timer
+[Unit]
+Description=Daily backup of SHIKAOI 3D GUIDE database
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

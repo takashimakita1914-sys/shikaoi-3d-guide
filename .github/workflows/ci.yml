@@ -1,0 +1,28 @@
+# 変更案（プルリクエスト）の自動試験
+# プルリクエストを出す・更新するたびに、型検査と試験を行う。結果はプルリクエストの画面に表示される。
+# 公開（Pages への配置）はしない。公開は main に取り込んだときに pages.yml が行う。
+name: Test pull request
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
